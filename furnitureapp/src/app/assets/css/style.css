@@ -1,0 +1,77 @@
+.bannerSlider > .slick-dots {
+  bottom: 21px !important;
+}
+.slick-dots li button::before {
+  font-size: 15px !important;
+  color: rgb(255, 184, 97) !important;
+}
+ol li {
+  list-style: decimal !important;
+  line-height: 30px !important;
+}
+.bestsell .slick-prev::before {
+  position: absolute !important;
+  top: -240px !important;
+  right: -1280px !important;
+  font-size: 20px !important;
+  color: black !important;
+  width: 30px !important;
+  height: 30px !important;
+  z-index: 999 !important;
+}
+.slick-list {
+  overflow: hidden !important;
+}
+.slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+}
+.slick-slide {
+  height: inherit !important;
+  display: flex !important;
+  margin-right: 15px !important;
+  flex-direction: column !important;
+}
+.slick-slide > div {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+.bestsell .slick-next::before {
+  position: absolute !important;
+  top: -240px !important;
+  font-size: 20px !important;
+  right: 15px !important;
+  color: black !important;
+  width: 30px !important;
+  height: 30px !important;
+  z-index: 999 !important;
+}
+.scrollprop::-webkit-scrollbar {
+  width: 4px !important;
+}
+.scrollprop::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3) !important;
+}
+.scrollprop::-webkit-scrollbar-thumb {
+  background-color: #c09578 !important;
+  outline: 1px solid #c09578 !important;
+}
+.progressbar {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+.progressbar::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 100% !important;
+  cursor: pointer !important;
+  color: #c09578 !important;
+  background-color: #c09578 !important;
+}
+.playfair-display {
+  font-family: "Playfair Display", serif !important;
+}
