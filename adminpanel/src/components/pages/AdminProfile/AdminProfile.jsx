@@ -22,7 +22,7 @@ export default function AdminProfile() {
   let { token } = useContext(usercontext)
 
   useEffect(() => {
-    axios.post("http://localhost:8000/api/admin/user/view-profile", {}, {
+    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/view-profile", {}, {
       headers: {
         "authorization": `Bearer ${token}`
       }
@@ -50,7 +50,7 @@ export default function AdminProfile() {
 
   let submiteditedprofile = (e) => {
     e.preventDefault()
-    axios.post("http://localhost:8000/api/admin/user/update-profile", e.target,
+    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/update-profile", e.target,
       {
         headers: {
           "authorization": `Bearer ${token}`
@@ -71,7 +71,7 @@ export default function AdminProfile() {
 
   let changepassword = (e) => {
     e.preventDefault()
-    axios.post("http://localhost:8000/api/admin/user/change-password", e.target,
+    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/change-password", e.target,
       {
         headers: {
           "authorization": `Bearer ${token}`

@@ -8,7 +8,7 @@ export default function Order() {
     let [orders, setorders] = useState([])
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/order/view-orders")
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/order/view-orders")
             .then((response) => {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
@@ -22,7 +22,7 @@ export default function Order() {
             })
     }, [])
     let changeStatus=(id,status)=>{
-        axios.post("http://localhost:8000/api/admin/order/change-order-status",{
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/order/change-order-status",{
             order_id:id,
             order_status:status
         }).then((response)=>{

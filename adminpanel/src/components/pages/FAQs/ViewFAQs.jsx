@@ -30,7 +30,7 @@ export default function ViewFAQs() {
     let [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/faq/view-faq", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/view-faq", {
             page: page,
             limit: limit,
             question,
@@ -75,7 +75,7 @@ export default function ViewFAQs() {
 
     let changeStatusFAQ = () => {
         setChangeStatus(!ChangeStatus)
-        axios.post("http://localhost:8000/api/admin/faq/change-status-faq", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/change-status-faq", {
             ids: checkedvalue,
             status: ChangeStatus
         }).then((response) => {
@@ -94,7 +94,7 @@ export default function ViewFAQs() {
     let deleteFAQs = () => {
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you sure want to delete these FAQs ?")) {
-                axios.post("http://localhost:8000/api/admin/faq/delete-faq", {
+                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/delete-faq", {
                     ids: checkedvalue,
                 })
                     .then((response) => {

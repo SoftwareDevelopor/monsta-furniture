@@ -74,7 +74,7 @@ export default function CompanyProfile() {
   }
 
   useEffect(() => {
-    axios.post("http://localhost:8000/api/admin/company-profile/view-company-profile", {
+    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/view-company-profile", {
       name: name
     }).then((response) => {
       if (response.data.status == true) {
@@ -94,10 +94,10 @@ export default function CompanyProfile() {
   var apiurl
   
   if (name) {
-    apiurl = `http://localhost:8000/api/admin/company-profile/update-company-profile/${name}`
+    apiurl = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/update-company-profile/${name}`
   }
   else {
-    apiurl = "http://localhost:8000/api/admin/company-profile/create-company-profile"
+    apiurl = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/create-company-profile"
   }
 
   let createcompany = (e) => {

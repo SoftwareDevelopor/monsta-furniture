@@ -13,15 +13,15 @@ export default function AddColor() {
 
   let url;
   if(id){
-    url = `http://localhost:8000/api/admin/color/update/${id}`;
+    url = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/update/${id}`;
   }
   else{
-    url = 'http://localhost:8000/api/admin/color/create';
+    url = 'https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/create';
   }
 
   useEffect(()=>{
     if(id){
-      axios.post('http://localhost:8000/api/admin/color/details',{
+      axios.post('https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/details',{
         id: id
       })
       .then((res)=>{

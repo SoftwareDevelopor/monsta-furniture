@@ -11,7 +11,7 @@ export default function AddFAQs() {
     let [faqs,setfaqs]=useState({})
 
     useEffect(()=>{
-        axios.post("http://localhost:8000/api/admin/faq/detail-faq",{id:id})
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/detail-faq",{id:id})
         .then((response)=>{
             if(response.data.status==true){
                 toast.success(response.data.msg)
@@ -28,10 +28,10 @@ export default function AddFAQs() {
 
     var apiurl
     if (id) {
-        apiurl = `http://localhost:8000/api/admin/faq/update-faq/${id}`
+        apiurl = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/update-faq/${id}`
     }
     else {
-        apiurl = "http://localhost:8000/api/admin/faq/create-faq"
+        apiurl = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/create-faq"
     }
     let handleSubmitFAQ = (e) => {
         e.preventDefault()

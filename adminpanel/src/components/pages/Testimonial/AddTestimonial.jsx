@@ -11,7 +11,7 @@ export default function AddTestimonial() {
   let [preview, setpreview] = useState("")
   let [testimonial, settestimonial] = useState({})
   useEffect(() => {
-    axios.post("http://localhost:8000/api/admin/testimonial/details-testimonial", { id: id })
+    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/details-testimonial", { id: id })
       .then((response) => {
         if (response.data.status == true) {
           toast.success(response.data.msg)
@@ -37,10 +37,10 @@ export default function AddTestimonial() {
   }
   var apiurl
   if (id) {
-    apiurl = `http://localhost:8000/api/admin/testimonial/update-testimonial/${id}`
+    apiurl = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/update-testimonial/${id}`
   }
   else {
-    apiurl = "http://localhost:8000/api/admin/testimonial/create-testimonial"
+    apiurl = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/create-testimonial"
   }
 
   let handleSubmitTestimonial = (e) => {

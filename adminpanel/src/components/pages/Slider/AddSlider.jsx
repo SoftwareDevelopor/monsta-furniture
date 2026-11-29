@@ -24,7 +24,7 @@ export default function AddSlider() {
     }
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/slider/details-slider", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/details-slider", {
             id: id
         })
             .then((response) => {
@@ -43,10 +43,10 @@ export default function AddSlider() {
 
     var apiurl
     if (id) {
-        apiurl = `http://localhost:8000/api/admin/slider/update-slider/${id}`
+        apiurl = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/update-slider/${id}`
     }
     else {
-        apiurl = "http://localhost:8000/api/admin/slider/create-slider"
+        apiurl = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/create-slider"
     }
 
     let handleSliderSubmit = (e) => {

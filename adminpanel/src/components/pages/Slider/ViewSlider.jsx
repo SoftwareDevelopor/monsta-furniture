@@ -29,7 +29,7 @@ export default function ViewSlider() {
     let [checkedvalue, setCheckedvalue] = useState([]);
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/slider/view-slider", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/view-slider", {
             page: page,
             title: title,
             limit: limit,
@@ -53,7 +53,7 @@ export default function ViewSlider() {
 
     let changeStatusSlider = () => {
         setChangeStatus(!ChangeStatus)
-        axios.post("http://localhost:8000/api/admin/slider/change-status", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/change-status", {
             ids: checkedvalue,
             status: ChangeStatus
         })
@@ -70,7 +70,7 @@ export default function ViewSlider() {
     }
 
     let deleteSlider = () => {
-        axios.post("http://localhost:8000/api/admin/slider/delete-slider", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/delete-slider", {
             ids: checkedvalue,
         })
             .then((response) => {

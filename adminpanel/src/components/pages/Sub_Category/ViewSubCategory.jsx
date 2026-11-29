@@ -24,7 +24,7 @@ export default function ViewSubCategory() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/category/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
         name: searchitem,
       })
       .then((res) => {
@@ -41,7 +41,7 @@ export default function ViewSubCategory() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/sub-category/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/view", {
         name: searchitem,
         parent_category_id: parentcategory,
         page: page,
@@ -94,7 +94,7 @@ export default function ViewSubCategory() {
   let Changestatus = () => {
     if (checkedvalue.length > 0) {
       axios
-        .put("http://localhost:8000/api/admin/sub-category/change-status", {
+        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/change-status", {
           id: checkedvalue,
         })
         .then((res) => {
@@ -119,7 +119,7 @@ export default function ViewSubCategory() {
         window.confirm("Are you sure you want to delete the selected color/s?")
       ) {
         axios
-          .post("http://localhost:8000/api/admin/sub-category/delete", {
+          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/delete", {
             id: checkedvalue,
           })
           .then((res) => {

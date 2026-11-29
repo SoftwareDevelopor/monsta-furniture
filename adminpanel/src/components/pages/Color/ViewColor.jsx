@@ -18,7 +18,7 @@ export default function ViewColor() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/color/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/view", {
         name: search,
       })
       .then((res) => {
@@ -64,7 +64,7 @@ export default function ViewColor() {
     setChangeStatus(!changeStatus);
     if (checkedvalue.length > 0) {
       axios
-        .put("http://localhost:8000/api/admin/color/change-status", {
+        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/change-status", {
           id: checkedvalue,
           status:changeStatus
         })
@@ -89,7 +89,7 @@ export default function ViewColor() {
         window.confirm("Are you sure you want to delete the selected color/s?")
       ) {
         axios
-          .post("http://localhost:8000/api/admin/color/delete", {
+          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/delete", {
             id: checkedvalue,
           })
           .then((res) => {

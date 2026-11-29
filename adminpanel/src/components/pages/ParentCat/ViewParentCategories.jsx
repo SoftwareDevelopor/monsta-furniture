@@ -20,7 +20,7 @@ export default function ViewParentCategories() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/category/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
         name: search,
         page: page,
         limit: limit,
@@ -76,7 +76,7 @@ export default function ViewParentCategories() {
   let Changestatus = () => {
     if (checkedvalue.length > 0) {
       axios
-        .put("http://localhost:8000/api/admin/category/change-status", {
+        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/change-status", {
           id: checkedvalue,
         })
         .then((res) => {
@@ -101,7 +101,7 @@ export default function ViewParentCategories() {
         window.confirm("Are you sure you want to delete the selected category/ies?")
       ) {
         axios
-          .post("http://localhost:8000/api/admin/category/delete", {
+          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/delete", {
             id: checkedvalue,
           })
           .then((res) => {
@@ -254,7 +254,7 @@ export default function ViewParentCategories() {
                   <ul className="grid grid-cols-4 text-md col justify-between items-center">
                     <li>
                       <img
-                        src={`http://localhost:8000/upload/categories/${categ.image}`}
+                        src={`https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/upload/categories/${categ.image}`}
                         alt={categ.name}
                         className="w-20 h-20 rounded-full object-cover"
                       />

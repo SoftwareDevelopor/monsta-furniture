@@ -36,7 +36,7 @@ export default function AddProduct() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/category/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
         page: page,
         limit: limit
       })
@@ -51,7 +51,7 @@ export default function AddProduct() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/sub-category/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/view", {
         page: page,
         limit: limit,
       })
@@ -66,7 +66,7 @@ export default function AddProduct() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/material/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/view", {
         page: page,
         limit: limit
       })
@@ -84,7 +84,7 @@ export default function AddProduct() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/color/view", {
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/view", {
         page: page,
         limit: limit
       })
@@ -99,7 +99,7 @@ export default function AddProduct() {
 
   useEffect(() => {
     axios
-      .post("http://localhost:8000/api/admin/sub-sub-category/view-all-sub-sub-categories")
+      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-sub-category/view-all-sub-sub-categories")
       .then((result) => {
         setSubSubCategories(result.data._data);
       })
@@ -125,7 +125,7 @@ export default function AddProduct() {
   useEffect(() => {
     if (id) {
       axios
-        .post("http://localhost:8000/api/admin/product/product-details", {
+        .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/product-details", {
           id: id,
         })
         .then((res) => {
@@ -146,9 +146,9 @@ export default function AddProduct() {
 
   let url;
   if (id) {
-    url = `http://localhost:8000/api/admin/product/update/${id}`;
+    url = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/update/${id}`;
   } else {
-    url = "http://localhost:8000/api/admin/product/create";
+    url = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/create";
   }
   let formhandle = (e) => {
     e.preventDefault();

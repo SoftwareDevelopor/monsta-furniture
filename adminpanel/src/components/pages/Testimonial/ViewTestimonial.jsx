@@ -28,7 +28,7 @@ export default function ViewTestimonial() {
     let [checkedvalue, setCheckedvalue] = useState([]);
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/testimonial/view-testimonial", {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/view-testimonial", {
             page: page,
             limit: limit,
 
@@ -54,7 +54,7 @@ export default function ViewTestimonial() {
         setChangeStatus(!ChangeStatus)
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you sure want to change the status ?")) {
-                axios.post("http://localhost:8000/api/admin/testimonial/change-status-testimonial", {
+                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/change-status-testimonial", {
                     id: checkedvalue,
                     status: ChangeStatus
                 }).then((response) => {
@@ -77,7 +77,7 @@ export default function ViewTestimonial() {
     let deleteTestimonial = () => {
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you sure want to delete this Testimonial ?")) {
-                axios.post("http://localhost:8000/api/admin/testimonial/delete-testimonial", {
+                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/testimonial/delete-testimonial", {
                     id: checkedvalue
                 }).then((response) => {
                     if (response.data.status == true) {

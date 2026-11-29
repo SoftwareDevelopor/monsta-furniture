@@ -38,7 +38,7 @@ export default function Register() {
 
     let registeradminUser = (event) => {
         event.preventDefault()
-        axios.post("http://localhost:8000/api/admin/user/register", event.target)
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/register", event.target)
             .then((response) => {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)

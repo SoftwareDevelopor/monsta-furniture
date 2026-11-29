@@ -18,7 +18,7 @@ export default function Header() {
     let [imagepath, setimage] = useState("")
 
     useEffect(() => {
-        axios.post("http://localhost:8000/api/admin/user/view-profile", {}, {
+        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/view-profile", {}, {
             headers: {
                 "authorization": `Bearer ${token}`
             }
