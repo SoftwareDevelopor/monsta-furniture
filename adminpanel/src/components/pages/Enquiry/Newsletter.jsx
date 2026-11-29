@@ -24,7 +24,7 @@ export default function Newsletter() {
     let [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/enquiry/newsletter/view", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/enquiry/newsletter/view`, {
             email: email,
             page: page,
             limit: limit

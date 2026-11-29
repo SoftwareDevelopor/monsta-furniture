@@ -38,12 +38,11 @@ export default function Register() {
 
     let registeradminUser = (event) => {
         event.preventDefault()
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/register", event.target)
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/register`, event.target)
             .then((response) => {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
                     settoken(response.data.token)
-                    console.log(response.data)
                     if(window.confirm("Are you want to register the new company")){
                         navigate('/company-profile')    
                     }else{

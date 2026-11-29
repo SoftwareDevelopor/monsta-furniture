@@ -30,7 +30,7 @@ export default function View_Why_Chhose_Us() {
     let [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/view", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/view`, {
             title,
             page: page,
             limit: limit,
@@ -57,7 +57,7 @@ export default function View_Why_Chhose_Us() {
     let deletewhychooseus = () => {
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you want to sure to delete this why choose us..?")) {
-                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/delete", {
+                axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/delete`, {
                     id: checkedvalue
                 })
                     .then((response) => {
@@ -103,7 +103,7 @@ export default function View_Why_Chhose_Us() {
     let changeStatus = () => {
         setChangeStatus(true)
         if (checkedvalue.length > 0) {
-            axios.put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/change-status", {
+            axios.put(`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/change-status`, {
                 id: checkedvalue,
                 status: ChangeStatus
             }).then((response) => {

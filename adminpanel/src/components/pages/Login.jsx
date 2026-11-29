@@ -22,7 +22,7 @@ export default function Login() {
             email: e.target.email.value,
             password: e.target.password.value
         }
-        axios.post('https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/login', obj)
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/login`, obj)
             .then((response) => {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
@@ -35,15 +35,13 @@ export default function Login() {
             }).catch(() => {
                 toast.error("Something went wrong...!")
             })
-
     }
 
     let handleforgotPassword=(e)=>{
         e.preventDefault()
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/forgot-password",e.target)
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/forgot-password`,e.target)
         .then((res)=>{
             if(res.data.status==true){
-        
                 toast.success(res.data.msg)
                 settoken(res.data.token)
             }

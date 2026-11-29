@@ -29,7 +29,7 @@ export default function AdminProfile() {
     let [imagePath, setimagePath] = useState("")
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/view-company-profile", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/company-profile/view-company-profile`, {
             name: company?.name
         }).then((response) => {
             if (response.data.status == true) {
@@ -48,7 +48,7 @@ export default function AdminProfile() {
     let changestatus = () => {
         setchangeStatus(!changeStatus)
         if (window.confirm("Are you sure want to deactivate this company ?")) {
-            axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/change-company-status", {
+            axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/company-profile/change-company-status`, {
                 name: companydetails?.name,
                 status: changeStatus
             }).then((response) => {
@@ -71,7 +71,7 @@ export default function AdminProfile() {
 
     let deleteCompany = () => {
         if (window.confirm("Are you sure want to delete your Company ?")) {
-            axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/company-profile/delete-company", {
+            axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/company-profile/delete-company`, {
                 name: companydetails?.name
             }).then((response) => {
                 if (response.data.status == true) {

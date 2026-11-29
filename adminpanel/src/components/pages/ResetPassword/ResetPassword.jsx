@@ -15,7 +15,7 @@ export default function ResetPassword() {
 
     let handleSubmit = (e) => {
         e.preventDefault();
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/user/reset-password", e.target, {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/reset-password`, e.target, {
             headers: {
                 'authorization': `Bearer ${token}`
             }

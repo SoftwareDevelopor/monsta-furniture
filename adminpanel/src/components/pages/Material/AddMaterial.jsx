@@ -12,10 +12,10 @@ export default function AddMaterial() {
 
   let url;
   if (id) {
-    url = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/update/${id}`;
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/material/update/${id}`;
   }
   else {
-    url = 'https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/create';
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/material/create`;
   }
 
 
@@ -23,7 +23,7 @@ export default function AddMaterial() {
   let [materialdetails, setMaterialdetails] = useState('')
   useEffect(() => {
     if (id) {
-      axios.post('https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/details', {
+      axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/material/details`, {
         id: id
       })
         .then((res) => {

@@ -26,7 +26,7 @@ export default function ViewSubSubCategory() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/view`, {
         name: searchitem,
       })
       .then((res) => {
@@ -43,7 +43,7 @@ export default function ViewSubSubCategory() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/view`, {
         name: searchitem,
       })
       .then((res) => {
@@ -60,7 +60,7 @@ export default function ViewSubSubCategory() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-sub-category/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/view`, {
         name: searchitem,
         parent_category_id: parentcategory,
         sub_category_id: subcategory,
@@ -116,7 +116,7 @@ export default function ViewSubSubCategory() {
   let Changestatus = () => {
     if (checkedvalue.length > 0) {
       axios
-        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/change-status", {
+        .put(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/change-status`, {
           id: checkedvalue,
           status:!changestatus
         })
@@ -142,7 +142,7 @@ export default function ViewSubSubCategory() {
         window.confirm("Are you sure you want to delete the selected color/s?")
       ) {
         axios
-          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/delete", {
+          .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/delete`, {
             id: checkedvalue,
           })
           .then((res) => {

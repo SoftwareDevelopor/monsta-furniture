@@ -26,7 +26,7 @@ export default function ViewProduct() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/product/view`, {
         name: searchname,
         parent_category_ids: search_parent_category,
         color_ids: search_color,
@@ -65,7 +65,7 @@ export default function ViewProduct() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {})
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/view`, {})
       .then((result) => {
         setcategories(result.data._data);
       })
@@ -76,7 +76,7 @@ export default function ViewProduct() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/view", {})
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/material/view`, {})
       .then((result) => {
         setmaterials(result.data._data);
       })
@@ -87,7 +87,7 @@ export default function ViewProduct() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/color/view", {})
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/color/view`, {})
       .then((result) => {
         setcolor(result.data._data);
       })
@@ -123,7 +123,7 @@ export default function ViewProduct() {
     if (checkedvalue.length > 0) {
       setChangeStatus(!changestatus)
       axios
-        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/change-status", {
+        .put(`${import.meta.env.VITE_API_BASE_URL}api/admin/product/change-status`, {
           id: checkedvalue,
           status: changestatus
         })
@@ -148,7 +148,7 @@ export default function ViewProduct() {
         window.confirm("Are you sure you want to delete the selected color/s?")
       ) {
         axios
-          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/product/delete", {
+          .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/product/delete`, {
             id: checkedvalue,
           })
           .then((res) => {

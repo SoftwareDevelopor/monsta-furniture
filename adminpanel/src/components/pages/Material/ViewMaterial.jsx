@@ -31,7 +31,7 @@ export default function ViewMaterial() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/material/view`, {
         name: search,
         page: page,
         limit: limit,
@@ -76,7 +76,7 @@ export default function ViewMaterial() {
   let checkstatus = () => {
     if (checkedvalue.length > 0) {
       axios
-        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/change-status", {
+        .put(`${import.meta.env.VITE_API_BASE_URL}api/admin/material/change-status`, {
           id: checkedvalue,
         })
         .then((res) => {
@@ -101,7 +101,7 @@ export default function ViewMaterial() {
         window.confirm("Are you sure you want to delete the selected color/s?")
       ) {
         axios
-          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/material/delete", {
+          .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/material/delete`, {
             id: checkedvalue,
           })
           .then((res) => {

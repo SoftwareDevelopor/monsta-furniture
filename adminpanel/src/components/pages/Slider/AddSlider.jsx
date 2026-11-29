@@ -24,7 +24,7 @@ export default function AddSlider() {
     }
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/details-slider", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/slider/details-slider`, {
             id: id
         })
             .then((response) => {
@@ -43,10 +43,10 @@ export default function AddSlider() {
 
     var apiurl
     if (id) {
-        apiurl = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/update-slider/${id}`
+        apiurl = `${import.meta.env.VITE_API_BASE_URL}api/admin/slider/update-slider/${id}`
     }
     else {
-        apiurl = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/slider/create-slider"
+        apiurl = `${import.meta.env.VITE_API_BASE_URL}api/admin/slider/create-slider`
     }
 
     let handleSliderSubmit = (e) => {
@@ -61,7 +61,6 @@ export default function AddSlider() {
                     else {
                         toast.info(response.data.msg)
                     }
-                    console.log(response.data)
                 }).catch(() => {
                     toast.error("Somethig went wrong...!")
                 })

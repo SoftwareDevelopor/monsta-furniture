@@ -38,7 +38,7 @@ export default function ContactEnquiry() {
     let [replysendmessage, setreplysendmessage] = useState("")
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/enquiry/contact-enquiry/view", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/enquiry/contact-enquiry/view`, {
             name: name,
             email: email,
             phone_number: phone_number,
@@ -89,7 +89,7 @@ export default function ContactEnquiry() {
     let contactenquirydelete = () => {
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you sure that you want to delete this contact enquiry..?")) {
-                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/enquiry/contact-enquiry/delete", {
+                axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/enquiry/contact-enquiry/delete`, {
                     ids: checkedvalue
                 }).then((response) => {
                     if (response.data.status == true) {
@@ -110,7 +110,7 @@ export default function ContactEnquiry() {
 
     let sendReplyMessage = (ReplyId) => {
         setChangeStatus(true)
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/enquiry/contact-enquiry/send-reply", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/enquiry/contact-enquiry/send-reply`, {
             id: ReplyId,
             replymessage: replysendmessage,
             status: ChangeStatus

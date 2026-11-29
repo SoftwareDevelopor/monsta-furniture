@@ -16,7 +16,7 @@ export default function User() {
     let [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/website/user/view-all-users", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/website/user/view-all-users`, {
             page: page,
             limit: limit
         })

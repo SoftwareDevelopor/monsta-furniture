@@ -1,11 +1,10 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { BsExclamationCircleFill, BsSearch } from 'react-icons/bs'
+import { BsSearch } from 'react-icons/bs'
 import { FaPen } from 'react-icons/fa'
 import { FiFilter } from 'react-icons/fi'
 import { GrNext, GrPrevious } from 'react-icons/gr'
 import { MdFilterAltOff } from 'react-icons/md'
-import { TiTick } from 'react-icons/ti'
 import { Link } from 'react-router'
 import { toast } from 'react-toastify'
 
@@ -30,7 +29,7 @@ export default function ViewFAQs() {
     let [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/view-faq", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/faq/view-faq`, {
             page: page,
             limit: limit,
             question,
@@ -75,7 +74,7 @@ export default function ViewFAQs() {
 
     let changeStatusFAQ = () => {
         setChangeStatus(!ChangeStatus)
-        axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/change-status-faq", {
+        axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/faq/change-status-faq`, {
             ids: checkedvalue,
             status: ChangeStatus
         }).then((response) => {
@@ -94,7 +93,7 @@ export default function ViewFAQs() {
     let deleteFAQs = () => {
         if (checkedvalue.length > 0) {
             if (window.confirm("Are you sure want to delete these FAQs ?")) {
-                axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/faq/delete-faq", {
+                axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/faq/delete-faq`, {
                     ids: checkedvalue,
                 })
                     .then((response) => {

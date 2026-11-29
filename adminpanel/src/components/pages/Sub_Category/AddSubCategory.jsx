@@ -14,7 +14,7 @@ export default function AddSubCategory() {
   let [categories, setCategories] = useState([]);
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {})
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/view`, {})
       .then((res) => {
         if (res.data.status == true) {
           setCategories(res.data._data);
@@ -29,7 +29,7 @@ export default function AddSubCategory() {
 
   useEffect(() => {
     if(id){
-      axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/details",{
+      axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/details`,{
         id:id
       })
       .then((res)=>{
@@ -54,10 +54,10 @@ export default function AddSubCategory() {
 
   let url;
   if(id){
-    url=`https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/update/${id}`;
+    url=`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/update/${id}`;
   }
   else{
-    url="https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/create";
+    url=`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/create`;
   }
 
   let addsubcategoryformsubmit = (e) => {

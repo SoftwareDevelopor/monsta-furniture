@@ -15,7 +15,7 @@ export default function AddParentCategories() {
   useEffect(() => {
     if (id) {
       axios
-        .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/details", {
+        .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/details`, {
           id: id,
         })
         .then((res) => {
@@ -42,9 +42,9 @@ export default function AddParentCategories() {
 
   let url;
   if (id) {
-    url = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/update/${id}`;
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/category/update/${id}`;
   } else {
-    url = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/create";
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/category/create`;
   }
 
   let formHandleSubmit = (e) => {

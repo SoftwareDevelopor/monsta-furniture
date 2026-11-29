@@ -20,7 +20,7 @@ export default function ViewParentCategories() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/view`, {
         name: search,
         page: page,
         limit: limit,
@@ -76,7 +76,7 @@ export default function ViewParentCategories() {
   let Changestatus = () => {
     if (checkedvalue.length > 0) {
       axios
-        .put("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/change-status", {
+        .put(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/change-status`, {
           id: checkedvalue,
         })
         .then((res) => {
@@ -101,7 +101,7 @@ export default function ViewParentCategories() {
         window.confirm("Are you sure you want to delete the selected category/ies?")
       ) {
         axios
-          .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/delete", {
+          .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/delete`, {
             id: checkedvalue,
           })
           .then((res) => {

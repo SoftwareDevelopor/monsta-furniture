@@ -19,7 +19,7 @@ export default function AddSubSubCategory() {
 
   useEffect(() => {
     axios
-      .post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/category/view", {
+      .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/category/view`, {
         page: 1
       })
       .then((res) => {
@@ -36,7 +36,7 @@ export default function AddSubSubCategory() {
   let [SubSubCategoryDetails, setSubSubCategoryDetails] = useState("")
   useEffect(() => {
     if (id) {
-      axios.post('https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-sub-category/details', {
+      axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/details`, {
         id: id
       })
         .then((res) => {
@@ -57,7 +57,7 @@ export default function AddSubSubCategory() {
   }, [id, navigate, imagePath])
 
   useEffect(() => {
-    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-category/view", {
+    axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/view`, {
       page: 1,
       limit: 15,
     })
@@ -83,10 +83,10 @@ export default function AddSubSubCategory() {
 
   let url;
   if (id) {
-    url = `https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-sub-category/update/${id}`;
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/update/${id}`;
   }
   else {
-    url = "https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/sub-sub-category/create";
+    url = `${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/create`;
   }
 
   let addsubcategoryformsubmit = (e) => {

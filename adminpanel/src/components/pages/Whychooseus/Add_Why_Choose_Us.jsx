@@ -21,10 +21,10 @@ export default function Why_Choose_Us() {
 
   var apiurl
   if(id){
-    apiurl=`https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/update/${id}`
+    apiurl=`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/update/${id}`
   }
   else{
-    apiurl="https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/create"
+    apiurl=`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/create`
   }
   let handleWhyChooseUsSubmit = (e) => {
     e.preventDefault()
@@ -44,7 +44,7 @@ export default function Why_Choose_Us() {
   }
 
   useEffect(()=>{
-    axios.post("https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/api/admin/why-choose-us/details",{
+    axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/why-choose-us/details`,{
       id
     }).then((response)=>{
       if(response.data.status==true){
