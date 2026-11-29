@@ -10,9 +10,6 @@ const {
 } = require("../../controllers/admin/products.controller.js");
 const multer = require("multer");
 const route = express.Router();
-const uploads = multer({
-  dest: "upload/products",
-});
 module.exports = (server) => {
 
   const upload = multer({ storage: multer.memoryStorage() });

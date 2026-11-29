@@ -45,7 +45,6 @@ createRoot(document.getElementById('root')).render(
         <Route path='/reset-password' element={<ResetPassword />} />
         <Route element={<Layout />}>
           <Route index path="/" element={<Dashboard />} />
-
           <Route path='/admin-profile' element={<AdminProfile />} />
           <Route path='/company-profile' element={<CompanyProfile />} />
           <Route path='/view-company-profile' element={<ViewCompanyProfile />} />

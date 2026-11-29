@@ -383,7 +383,7 @@ exports.forgotPasswordUser = async (request, response) => {
     from: "Node Project" + process.env.EMAIL,
     to: userData.email,
     subject: "Reset Password Link",
-    html: `<p>Click <a href="http://localhost:3000/reset-password?token=${token}">here</a> to reset your password. This link will expire in 1 hour.</p>`,
+    html: `<p>Click <a href=${process.env.WEBSITE_FRONTEND_URL}reset-password?token=${token}">here</a> to reset your password. This link will expire in 1 hour.</p>`,
   };
   await transport.sendMail(mailOptions, function (error, info) {
     if (error) {

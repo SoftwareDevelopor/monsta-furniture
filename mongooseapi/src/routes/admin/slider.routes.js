@@ -5,10 +5,6 @@ const multer = require("multer")
 
 const routes = express.Router()
 
-const uploads = multer({
-    dest: "upload/slider"
-})
-
 module.exports = (server) => {
 
     const upload=multer({storage:multer.memoryStorage()})

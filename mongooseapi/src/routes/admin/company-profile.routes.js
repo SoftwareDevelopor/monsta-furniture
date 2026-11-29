@@ -3,10 +3,6 @@ const multer = require("multer")
 const { createCompany, CompanyDetails, updateCompanyDetails, CompanyStatus, destroyCompany } = require("../../controllers/admin/comapny-profile.controller");
 const routes = express.Router()
 
-const uploads = multer({
-    dest: "upload/company-profile-image",
-});
-
 module.exports = (server) => {
 
     const upload = multer({ storage: multer.memoryStorage() });

@@ -2,9 +2,6 @@ const express = require("express");
 const router = express.Router();
 const multer = require("multer");
 const { viewProfile, updateProfile, changePassword, forgotPassword, resetPassword, login, register, } = require("../../controllers/admin/user.controller");
-const uploads = multer({
-  dest: "upload/users",
-});
 
 module.exports = (server) => {
 

@@ -223,7 +223,7 @@ let emailordertempl = (order) => {
         currency: "INR"
     }).format(Number(amount) || 0);
     const orderDate = new Date(order.order_date).toLocaleDateString("en-IN");
-    const orderUrl = `${process.env.FRONTEND_URL}my-dashboard/#orders`;
+    const orderUrl = `${process.env.WEBSITE_FRONTEND_URL}my-dashboard/#orders`;
     const productRows = (order.product_info).map((item) => {
         const imageUrl = `${item.imagepath}${item.image}`;
         return `

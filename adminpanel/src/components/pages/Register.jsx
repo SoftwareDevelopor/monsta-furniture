@@ -52,7 +52,8 @@ export default function Register() {
                     toast.info(response.data.msg)
                 }
                 event.target.reset()
-            }).catch(() => {
+            }).catch((error) => {
+                console.log(error)
                 toast.error("Something went wrong...!")
                 event.target.reset()
             })

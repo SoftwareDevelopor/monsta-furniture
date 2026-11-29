@@ -9,9 +9,7 @@ const {
   viewAllSubSubCat,
 } = require("../../controllers/admin/subsubcategories.controller.js");
 const multer = require("multer");
-const uploads = multer({
-  dest: "upload/sub-sub-categories",
-});
+
 const route = express.Router();
 
 module.exports = (server) => {

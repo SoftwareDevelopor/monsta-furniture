@@ -329,7 +329,7 @@ exports.forgotPassword = async (request, response) => {
     from: process.env.EMAIL,
     to: email,
     subject: "Node Project - Reset Password Link",
-    html: `<p>Click <a href="http://localhost:5173/reset-password?token=${token}">here</a> to reset your password. This link will expire in 1 hour.</p>`,
+    html: `<p>Click <a href="https://adminpanel-jade-two.vercel.app/reset-password?token=${token}">here</a> to reset your password. This link will expire in 1 hour.</p>`,
   };
   await transport.sendMail(mailOptions, function (error, info) {
     if (error) {

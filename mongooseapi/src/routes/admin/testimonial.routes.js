@@ -4,10 +4,6 @@ const multer = require("multer")
 const routes = express.Router()
 const { createTestimonial, viewTestimonial, updateTestimonial, detailsTestimonial, changeStatusTestimonial, deleteTestimonial } = require("../../controllers/admin/testimonial.controller")
 
-const uploads = new multer({
-    dest: "upload/testimonial"
-})
-
 module.exports = (server) => {
 
     
