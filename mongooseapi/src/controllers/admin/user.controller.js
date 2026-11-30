@@ -43,8 +43,8 @@ exports.register = async (req, res) => {
 console.log("43:- ",req.file)
   console.log("44:- ",req.files)
   
-  if (req.files) {
-    data.image = fileToDataUrl(req.files)
+  if (req.file) {
+    data.image = fileToDataUrl(req.file)
   }
 
   try {
