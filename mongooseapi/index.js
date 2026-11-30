@@ -10,8 +10,8 @@ server.use(express.json())
 server.use(bodyParser.json())
 server.use(express.urlencoded({ extended: true }))
 const coroption = {
-  origin: [process.env.FRONTEND_URL, process.env.Front_url, process.env.WEBSITE_FRONTEND_URL ],
-  methods: ['GET', 'POST', 'PUT'],
+  origin: [process.env.ADMIN_FRONTEND_URL, process.env.Admin_Front_url, process.env.WEBSITE_FRONTEND_URL ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }
 server.use(cors(coroption))
