@@ -9,12 +9,25 @@ const {
 } = require("../../controllers/admin/subcategories.controller.js");
 const multer = require("multer");
 const route = express.Router();
+const uploads = multer({
+  dest: "upload/sub-categories"
+})
 
 module.exports = (server) => {
 
-  const upload = multer({ storage: multer.memoryStorage() });
+  const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+      cb(null, 'upload/sub-categories')
+    },
+    filename: function (req, file, cb) {
+      const uniqueSuffix = Math.random().toString(36).substring(2, 8);
+      let imagepath = path.extname(file.originalname);
+      cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
+    }
+  })
 
-  
+  const upload = multer({ storage: storage });
+
   let singleimage = upload.single("image");
   // let multipleimages = upload.array("images", 10);
   // let singlemultiple = upload.fields([

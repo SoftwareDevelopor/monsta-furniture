@@ -12,7 +12,7 @@ exports.viewWebsiteCompanyProfile = async (request, response) => {
                     status: true,
                     msg: "This company is available...!",
                     _data: result,
-                    imagepath: "http://localhost:8000/upload/company-profile-image/"
+                    imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

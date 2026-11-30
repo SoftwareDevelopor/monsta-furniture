@@ -47,7 +47,7 @@ exports.websiteSubSubCategoryProductsDetails=async(request,response)=>{
                 status:true,
                 msg:"All these products with this sub-sub-category is available...!",
                 _data:result,
-                imagepath:"http://localhost:8000/upload/product/"
+                imagepath: process.env.PRODUCT_BASE_API_URL
             }
             response.send(obj)
         }).catch(()=>{

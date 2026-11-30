@@ -2,11 +2,6 @@ const TestimonialModel = require("../../models/Testimonial")
 
 require("dotenv").config()
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
-
 exports.createTestimonial = async (request, response) => {
 
     if (!request || !request.body) {
@@ -29,7 +24,7 @@ exports.createTestimonial = async (request, response) => {
 
     let data = request.body
     if (request.file) {
-        data.image = fileToDataUrl(request.file)
+        data.image = request.file.filename
     }
 
     try {
@@ -118,7 +113,7 @@ exports.viewTestimonial = async (request, response) => {
                     page: current_page,
                     total_record: total_records,
                 },
-                imagePath: "http://localhost:8000/upload/testimonial/"
+                imagePath: process.env.TESTIMONIAL_BASE_API_URL
             }
             response.send(obj)
         }).catch(() => {
@@ -144,7 +139,7 @@ exports.viewTestimonial = async (request, response) => {
 exports.updateTestimonial = async (request, response) => {
     let data = request.body
     if (request.file) {
-        data.image = fileToDataUrl(request.file)
+        data.image = request.file.filename
     }
     try {
         await TestimonialModel.updateOne(
@@ -189,7 +184,7 @@ exports.detailsTestimonial = async (request, response) => {
                     status: true,
                     msg: "Testimonial found Successfully...!",
                     _data: result,
-                    imagePath: "http://localhost:8000/upload/testimonial/",
+                    imagePath: process.env.TESTIMONIAL_BASE_API_URL,
                 }
                 response.send(obj)
             }).catch(() => {

@@ -11,7 +11,7 @@ exports.view = async (request, response) => {
                     status: true,
                     msg: "Sliders found Successfully...!",
                     _data: result,
-                    imagepath: "http://localhost:8000/upload/slider/"
+                    imagepath: process.env.SLIDER_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

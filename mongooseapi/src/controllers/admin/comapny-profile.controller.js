@@ -3,11 +3,6 @@ const url = require("url")
 
 require("dotenv").config()
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
-
 exports.createCompany = async (request, response) => {
 
     if (!request || !request.body) {
@@ -37,7 +32,7 @@ exports.createCompany = async (request, response) => {
     let data = request.body
 
     if (request.file) {
-        data.company_logo = fileToDataUrl(request.file)
+        data.company_logo = request.file.filename
     }
 
     try {
@@ -47,7 +42,7 @@ exports.createCompany = async (request, response) => {
             status: true,
             msg: "Welcome.. You register to this Company. I hope it will definitely grow..!",
             _data: savedata,
-            imagepath: "http://localhost:8000/upload/company-profile-image/"
+            imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
         }
         response.send(obj)
 
@@ -71,7 +66,7 @@ exports.CompanyDetails = async (request, response) => {
                     status: true,
                     msg: "This Company is available...!",
                     _data: result,
-                    imagepath: "http://localhost:8000/upload/company-profile-image/"
+                    imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -109,7 +104,7 @@ exports.updateCompanyDetails = async (request, response) => {
         }
         let data = request.body
         if (request.file) {
-            data.company_logo = fileToDataUrl(request.file)
+            data.company_logo = request.file.filename
         }
         await Company.findOneAndUpdate(
             {

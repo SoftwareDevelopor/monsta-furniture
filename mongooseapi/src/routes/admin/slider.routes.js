@@ -2,12 +2,27 @@ const express = require("express")
 const { createSlider, viewSlider, changeStatusSlider, deleteSlider, detailsSlider, updateSlider } = require("../../controllers/admin/slider.controller")
 const multer = require("multer")
 
-
+const uploads=multer(
+    {
+        dest:"upload/slider"
+    }
+)
 const routes = express.Router()
 
 module.exports = (server) => {
 
-    const upload=multer({storage:multer.memoryStorage()})
+    const storage = multer.diskStorage({
+        destination: function (req, file, cb) {
+            cb(null, 'upload/slider')
+        },
+        filename: function (req, file, cb) {
+            const uniqueSuffix = Math.random().toString(36).substring(2, 8);
+            let imagepath = path.extname(file.originalname);
+            cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
+        }
+    })
+
+    const upload=multer({storage: storage})
 
     const singleupload=upload.single('image')
 

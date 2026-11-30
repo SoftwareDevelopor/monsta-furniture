@@ -3,11 +3,6 @@ const mongoose = require('mongoose')
 const whyChooseUsModal = require('../../models/WhyChooseUs')
 require('dotenv').config()
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
-
 exports.create = async (request, response) => {
 
     let savedata = request.body
@@ -23,7 +18,7 @@ exports.create = async (request, response) => {
 
     if (request.body) {
         if (request.file) {
-            savedata.image = fileToDataUrl(request.file)
+            savedata.image = request.file.filename
         }
     }
 
@@ -34,7 +29,7 @@ exports.create = async (request, response) => {
             const output = {
                 status: true,
                 msg: "Record Inserted...!",
-                image_path: "http://localhost:8000/upload/why-choose-us/image/",
+                image_path: process.env.WHY_CHOOSE_US_BASE_API_URL,
                 _data: result,
             };
             response.send(output);
@@ -115,7 +110,7 @@ exports.view = async (request, response) => {
                     status: true,
                     msg: "Record found...!",
                     _data: result,
-                    imagePath: "http://localhost:8000/upload/why-choose-us/image/",
+                    imagePath: process.env.WHY_CHOOSE_US_BASE_API_URL,
                     pagination: {
                         total_page: total_pages,
                         totalRecords: total_records,
@@ -213,7 +208,7 @@ exports.details = async (request, response) => {
                 status: true,
                 msg: "Record found Successfully...!",
                 _data: result,
-                imagepath: "http://localhost:8000/upload/why-choose-us/image/"
+                imagepath: process.env.WHY_CHOOSE_US_BASE_API_URL
             }
             response.send(obj)
         }).catch((error) => {

@@ -1,11 +1,7 @@
 const subsubcategorymodal = require("../../models/SubSubCategory");
 const subsubsubcategorymodal = require("../../models/SubSubCategory");
 const slugify = require("slugify");
-
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
+require("dotenv").config()
 
 let generateSlugName = async (Modal, Slug) => {
   let count = 0;
@@ -30,7 +26,7 @@ exports.create = async (request, response) => {
   });
 saveData.slug=await generateSlugName(subsubcategorymodal,slug)
   if (request.file) {
-    saveData.image = fileToDataUrl(request.file);
+    saveData.image = request.file.filename;
   }
   try {
     const insertdata = new subsubcategorymodal(saveData);
@@ -145,7 +141,7 @@ exports.view = async (request, response) => {
             total_pages: total_pages,
             current_page: request.body.page || 1,
           },
-          image_path: "http://localhost:8000/upload/sub-sub-categories/",
+          image_path: process.env.SUB_SUB_CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(obj);
@@ -207,7 +203,7 @@ exports.viewAllSubSubCat = async (request, response) => {
 exports.update = async (request, response) => {
   let saveData = request.body;
   if (request.file) {
-    saveData.image = fileToDataUrl(request.file);
+    saveData.image = request.file.filename;
   }
   await subsubcategorymodal
     .updateOne(
@@ -309,7 +305,7 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched...!",
-          image_path: "http://localhost:8000/upload/sub-sub-categories/",
+          image_path: process.env.SUB_SUB_CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);

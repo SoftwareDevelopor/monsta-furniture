@@ -2,10 +2,8 @@ const categorymodal = require("../../models/Category");
 
 const slugify = require("slugify");
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
+require("dotenv").config()
+
 let generateSlugName = async (Modal, Slug) => {
   let count = 0;
   let actualSlug = Slug;
@@ -29,7 +27,7 @@ exports.create = async (request, response) => {
   saveData.slug = await generateSlugName(categorymodal, slug);
 
   if (request.file) {
-    saveData.image = fileToDataUrl(request.file);
+    saveData.image = request.file.filename;
   }
 
   try {
@@ -40,7 +38,7 @@ exports.create = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Inserted !",
-          image_path: "http://localhost:8000/upload/categories/",
+          image_path: process.env.CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -54,15 +52,12 @@ exports.create = async (request, response) => {
         response.send(output);
       });
   } catch (error) {
-    var errormessages = [];
-    for (let err in error.errors) {
-      errormessages.push(error.errors[err].message);
-    }
+    console.log(error)
     const output = {
       status: false,
       msg: "Something went wrong",
-      _data: error,
-      errorMsg: errormessages,
+      _data: null,
+      errorMsg: error,
     };
     response.send(output);
   }
@@ -162,7 +157,7 @@ exports.view = async (request, response) => {
 exports.update = async (request, response) => {
   let saveData = request.body;
   if (request.file) {
-    saveData.image = fileToDataUrl(request.file);
+    saveData.image = request.file.filename;
   }
   await categorymodal
     .updateOne(
@@ -264,7 +259,7 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: "http://localhost:8000/upload/categories/",
+          image_path: process.env.CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);

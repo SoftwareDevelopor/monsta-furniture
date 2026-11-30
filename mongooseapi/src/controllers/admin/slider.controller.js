@@ -3,11 +3,6 @@ const mongoose = require("mongoose")
 const SliderModel = require("../../models/Slider")
 require("dotenv").config()
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
-
 exports.createSlider = async (request, response) => {
 
     if (!request || !request.body) {
@@ -33,7 +28,7 @@ exports.createSlider = async (request, response) => {
     let data = request.body
 
     if (request.file) {
-        data.image = fileToDataUrl(request.file)
+        data.image = request.file.filename
     }
 
     try {
@@ -43,7 +38,7 @@ exports.createSlider = async (request, response) => {
                 status: true,
                 msg: "Slider is added...!",
                 _data: result,
-                imagePath: "http://localhost:8000/upload/slider/"
+                imagePath: process.env.SLIDER_BASE_API_URL
             }
             response.send(obj)
         }).catch((error) => {
@@ -126,7 +121,7 @@ exports.viewSlider = async (request, response) => {
                     page: current_page,
                     total_record: total_records,
                 },
-                imagePath: "http://localhost:8000/upload/slider/"
+                imagePath: process.env.SLIDER_BASE_API_URL
             }
             response.send(obj)
         }).catch(() => {
@@ -161,7 +156,7 @@ exports.updateSlider = async (request, response) => {
 
     let data = request.body
     if (request.file) {
-        data.image = fileToDataUrl(request.file)
+        data.image = request.file.filename
     }
 
     try {
@@ -208,7 +203,7 @@ exports.detailsSlider = async (request, response) => {
                     status: true,
                     msg: "Slider details found...!",
                     _data: result,
-                    imagepath: "http://localhost:8000/upload/slider/"
+                    imagepath: process.env.SLIDER_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

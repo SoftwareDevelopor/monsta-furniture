@@ -6,12 +6,7 @@ const material = require("../../models/Material.js");
 const color = require("../../models/Color.js");
 const subcategory = require("../../models/SubCategory.js");
 const mongoose = require("mongoose")
-
-
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
+require("dotenv").config()
 
 let generateSlugName = async (Modal, Slug) => {
   let count = 0;
@@ -37,10 +32,10 @@ exports.create = async (request, response) => {
   saveData.slug = await generateSlugName(productmodal, slug);
 
   if (request.files && request.files.image) {
-    saveData.image = fileToDataUrl(request.files.image[0]);
+    saveData.image = request.files.image[0];
   }
   if (request.files && request.files.images) {
-    saveData.images = request.files.images.map((file) => fileToDataUrl(file));
+    saveData.images = request.files.images.map((file) => file);
   }
   try {
 
@@ -127,7 +122,7 @@ exports.create = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Inserted !",
-          image_path: "http://localhost:8000/upload/products/",
+          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -136,7 +131,8 @@ exports.create = async (request, response) => {
         const output = {
           status: false,
           msg: "Something went wrong",
-          _data: err,
+          _data: null,
+          errormsg:err
         };
         console.log(err)
         response.send(output);
@@ -149,7 +145,7 @@ exports.create = async (request, response) => {
     const output = {
       status: false,
       msg: "Something went wrong",
-      _data: error,
+      _data: null,
       errorMsg: errormessages,
     };
     response.send(output);
@@ -223,7 +219,7 @@ exports.view = async (request, response) => {
             total_pages: total_pages,
             current_page: current_page,
           },
-          image_path: "http://localhost:8000/upload/product/",
+          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(obj);
@@ -262,10 +258,10 @@ exports.update = async (request, response) => {
   saveData.slug = await generateSlugName(productmodal, slug);
 
   if (request.files && request.files.image) {
-    saveData.image = fileToDataUrl(request.files.image[0]);
+    saveData.image = request.files.image[0];
   }
   if (request.files && request.files.images) {
-    saveData.images = request.files.images.map((file) => fileToDataUrl(file));
+    saveData.images = request.files.images.map((file) => file);
   }
 
   await productmodal
@@ -315,7 +311,8 @@ exports.update = async (request, response) => {
       const output = {
         status: false,
         msg: `Something went wrong & ${e}`,
-        _data: e,
+        _data: null,
+        errormsg:e
       };
       response.send(output);
     });
@@ -394,7 +391,7 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: "http://localhost:8000/upload/product/",
+          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -430,7 +427,7 @@ exports.product_details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: "http://localhost:8000/upload/product/",
+          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);

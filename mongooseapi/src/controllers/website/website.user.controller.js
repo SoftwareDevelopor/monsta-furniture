@@ -3,11 +3,6 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
 
-function fileToDataUrl(file){
-  if(!file || !file.buffer) return undefined
-  return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
-}
-
 exports.registerUser = async (req, res) => {
   // Guard: ensure req.body exists (when using multipart/form-data, multer fills fields on req.body)
   if (!req || !req.body) {
@@ -42,7 +37,7 @@ exports.registerUser = async (req, res) => {
 
   // If multer stored a file, attach filename to the data to save
   if (req.file) {
-    data.image = fileToDataUrl(req.file);
+    data.image = req.file.filename;
   }
 
 
@@ -54,7 +49,7 @@ exports.registerUser = async (req, res) => {
       status: true,
       msg: "Register User !",
       token: token,
-      image_path: "http://localhost:8000/upload/users/",
+      image_path: process.env.USER_BASE_API_URL,
       _data: result,
     };
     return res.send(output);
@@ -99,7 +94,7 @@ exports.loginUser = async (req, res) => {
         status: true,
         msg: "Login Successfully !",
         token: token,
-        image_path: "http://localhost:8000/upload/users/",
+        image_path: process.env.USER_BASE_API_URL,
         _data: existingEmail,
       });
     } else {
@@ -137,7 +132,7 @@ exports.viewProfileUser = async (req, res) => {
     const output = {
       status: true,
       msg: "User profile data",
-      image_path: "http://localhost:8000/upload/users/",
+      image_path: process.env.USER_BASE_API_URL,
       _data: userData,
     };
     return res.send(output);
@@ -191,7 +186,7 @@ exports.viewAllProfileUser = async (request, response) => {
         total_pages: total_pages,
         current_page: request.body.page || 1,
       },
-      image_path: "http://localhost:8000/upload/users/"
+      image_path: process.env.USER_BASE_API_URL
     }
 
     return response.send(obj)
@@ -231,7 +226,7 @@ exports.updateProfileUser = async (request, response) => {
     }
     const updatedata = request.body;
     if (request.file) {
-      updatedata.image = fileToDataUrl(request.file);
+      updatedata.image = request.file.filename;
     }
 
     let userupdatedata = await userModel.updateOne(
@@ -246,7 +241,7 @@ exports.updateProfileUser = async (request, response) => {
     const result = {
       _status: true,
       msg: "Profile updated successfully",
-      image_path: "http://localhost:8000/upload/users/",
+      image_path: process.env.USER_BASE_API_URL,
       _data: userupdatedata,
     };
     response.send(result);
@@ -254,7 +249,8 @@ exports.updateProfileUser = async (request, response) => {
     const output = {
       status: false,
       msg: "Something went wrong",
-      _data: error,
+      _data: null,
+      errormsg:error
     };
     response.send(output);
   }

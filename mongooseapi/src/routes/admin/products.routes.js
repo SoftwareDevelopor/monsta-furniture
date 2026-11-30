@@ -10,9 +10,23 @@ const {
 } = require("../../controllers/admin/products.controller.js");
 const multer = require("multer");
 const route = express.Router();
+const uploads=multer({
+  dest:"upload/products"
+})
 module.exports = (server) => {
 
-  const upload = multer({ storage: multer.memoryStorage() });
+  const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+      cb(null, 'upload/products')
+    },
+    filename: function (req, file, cb) {
+      const uniqueSuffix = Math.random().toString(36).substring(2, 8);
+      let imagepath = path.extname(file.originalname);
+      cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
+    }
+  })
+
+  const upload = multer({ storage: storage });
 
   let singlemultiple = upload.fields([
     { name: "image", maxCount: 1 },
