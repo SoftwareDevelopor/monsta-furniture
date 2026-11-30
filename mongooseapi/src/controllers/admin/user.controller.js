@@ -40,7 +40,9 @@ exports.register = async (req, res) => {
     role_type: "Admin",
     password: await bcrypt.hash(req.body.password, 10),
   };
-
+console.log("43:- ",req.file)
+  console.log("44:- ",req.files)
+  
   if (req.files) {
     data.image = fileToDataUrl(req.files)
   }
