@@ -5,6 +5,7 @@ const routes = express.Router()
 const uploads=multer({
     dest: "upload/company-profile-image"
 })
+const path=require("path")
 module.exports = (server) => {
 
     const storage = multer.diskStorage({

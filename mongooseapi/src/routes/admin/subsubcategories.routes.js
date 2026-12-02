@@ -13,7 +13,7 @@ const uploads=multer({
   dest:"upload/sub-sub-categories"
 })
 const route = express.Router();
-
+const path=require("path")
 module.exports = (server) => {
   
     const storage = multer.diskStorage({

@@ -7,6 +7,7 @@ const uploads=multer(
         dest:"upload/slider"
     }
 )
+const path=require("path")
 const routes = express.Router()
 
 module.exports = (server) => {

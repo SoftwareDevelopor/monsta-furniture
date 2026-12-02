@@ -3,6 +3,7 @@ const mongoose = require("mongoose")
 const multer = require("multer")
 const routes = express.Router()
 const { createTestimonial, viewTestimonial, updateTestimonial, detailsTestimonial, changeStatusTestimonial, deleteTestimonial } = require("../../controllers/admin/testimonial.controller")
+const path=require("path")
 const uploads=multer({
     dest:"upload/testimonial"
 })

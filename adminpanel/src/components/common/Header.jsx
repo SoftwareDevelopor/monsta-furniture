@@ -11,8 +11,7 @@ import { Link, useNavigate } from 'react-router';
 
 export default function Header() {
 
-
-    let {token} = useContext(usercontext)
+    let { token } = useContext(usercontext)
 
     let route = useNavigate()
     let [imagepath, setimage] = useState("")
@@ -31,7 +30,6 @@ export default function Header() {
                     toast.warning(res.data.msg)
                     setimage("")
                 }
-                console.log(res.data)
             }).catch(() => {
                 toast.error("Something went wrong...!")
             })
@@ -39,9 +37,14 @@ export default function Header() {
     }, [token])
 
     let logout = () => {
-        token=""
+        token = ""
         toast.success("User Logout Successfully...!")
-        route('/login')
+        if (window.confirm("Are you want to register with a new account details ?")) {
+            route('/register')
+        }
+        else {
+            route('/login')
+        }
     }
 
     return (
@@ -52,7 +55,12 @@ export default function Header() {
             </div>
 
             <div className='flex items-center gap-4 relative group'>
-                <img src={imagepath} alt="Logo" className='w-[30px] h-[30px] rounded-full' />
+                {
+                    imagepath != "" ?
+                        <img src={imagepath} alt="Logo" className='w-[30px] h-[30px] rounded-full' />
+                        :
+                        <p className='text-sm font-semibold text-black'>Hey User !</p>
+                }
                 <div className="absolute top-[30px] right-0 bg-white shadow-lg rounded-lg w-[170px] px-4 py-5 hidden group-hover:block">
                     <Link to={'/admin-profile'}>
                         <h2 className=' cursor-pointer text-sm font-semibold flex gap-2 items-center'><CgProfile /> Profile</h2>

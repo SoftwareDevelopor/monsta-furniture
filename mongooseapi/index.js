@@ -3,21 +3,25 @@ const express = require("express");
 const server = express();
 const mongoose = require("mongoose");
 const cors = require('cors');
-const connectDB = require("./src/config/db.js");
 require('dotenv').config()
 
-server.use(express.json())
 server.use(bodyParser.json())
+server.use(express.json())
 server.use(express.urlencoded({ extended: true }))
 const coroption = {
-  origin: process.env.ADMIN_FRONTEND_URL || process.env.WEBSITE_FRONTEND_URL ,
+  origin: [ process.env.ADMIN_FRONTEND_URL, process.env.WEBSITE_FRONTEND_URL],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }
+
 server.use(cors(coroption))
 
 server.get('/', (req, res) => {
-  res.send('Welcome, Server is running !')
+  const obj = {
+    status: true,
+    msg: 'Welcome, Server is running !'
+  }
+  res.send(obj)
 })
 
 server.use('/upload/categories', express.static('upload/categories'))
@@ -91,21 +95,11 @@ require('./src/routes/website/website.products.routes.js')(server)
 
 require('./src/routes/website/website.testimonial.routes.js')(server)
 
-server.use(async (req, res, next) => {
-
-    if (!process.env.VERCEL) {
-      await connectDB().then(() => {
-        server.listen(8000, () => {
-          console.log("Server is Connected Successfully...!")
-        })
-      }).catch((error) => {
-        console.log(error)
-        console.log("Server Connection is lost...!")
-      })
-    }
-  else{
-    console.log("Server is connected and running on vercel..!")
-  }
-);
-
-module.exports = server;
+mongoose.connect(process.env.DB).then(() => {
+  console.log("MongoDB Database is connected Successfully...!")
+  server.listen(process.env.PORT, () => {
+    console.log(`Server is connected Successfully & Running on port number ${process.env.PORT}`)
+  })
+}).catch((error) => {
+  console.log(error)
+})

@@ -5,6 +5,7 @@ const { loginUser, viewProfileUser, updateProfileUser, changePasswordUser, forgo
 const uploads=multer({
   dest:"upload/users"
 })
+const path=require("path")
 module.exports = (server) => {
 
     const storage = multer.diskStorage({

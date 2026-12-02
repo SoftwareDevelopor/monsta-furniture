@@ -8,11 +8,11 @@ const {
   details,
 } = require("../../controllers/admin/categories.controller.js");
 const multer = require("multer");
-
+const path=require("path")
 const route = express.Router();
 
 const uploads=multer({
-  dest: "uploads/categories",
+  dest: "upload/categories",
 })
 
 module.exports = (server) => {

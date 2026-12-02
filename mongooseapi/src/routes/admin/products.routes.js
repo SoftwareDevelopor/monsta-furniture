@@ -8,6 +8,7 @@ const {
   destroy,
   details,
 } = require("../../controllers/admin/products.controller.js");
+const path=require("path")
 const multer = require("multer");
 const route = express.Router();
 const uploads=multer({

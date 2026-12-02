@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const { create, view, update, changeStatus, destroy, details } = require("../../controllers/admin/whyChooseUs.controller.js");
-
+const path=require("path")
 const route = express.Router();
 const uploads = multer({
   dest: "upload/why-choose-us/image"

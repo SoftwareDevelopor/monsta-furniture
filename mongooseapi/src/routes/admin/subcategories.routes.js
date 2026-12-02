@@ -12,6 +12,7 @@ const route = express.Router();
 const uploads = multer({
   dest: "upload/sub-categories"
 })
+const path=require("path")
 
 module.exports = (server) => {
 

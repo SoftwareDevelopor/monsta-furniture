@@ -35,8 +35,7 @@ export default function Register() {
         onDrop: onDrop,
         accept: { 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] }
     });
-    
-    console.log(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/register`)
+
     let registeradminUser = (event) => {
         event.preventDefault()
         axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/register`, event.target)
