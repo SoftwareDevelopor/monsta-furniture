@@ -86,11 +86,11 @@ require('./src/routes/website/website.products.routes.js')(server)
 
 require('./src/routes/website/website.testimonial.routes.js')(server)
 
-mongoose.connect(process.env.DB).then(() => {
-  console.log("MongoDB Database is connected Successfully...!")
-  server.listen(process.env.PORT, () => {
-    console.log(`Server is connected Successfully & Running on port number ${process.env.PORT}`)
+server.listen(process.env.PORT, ()=>{
+  console.log(`Server is connected successfully & Running on port number ${process.env.PORt}`)
+  mongoose.connect(process.env.DB).then(()=>{
+    console.log("MongoDB Database is connected successfully...!")
+  }).catch((error)=>{
+    console.error(error)
   })
-}).catch((error) => {
-  console.log(error)
-})
+)
