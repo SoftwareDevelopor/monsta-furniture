@@ -153,7 +153,7 @@ export default function View_Why_Chhose_Us() {
                     type="text"
                     name="title"
                     placeholder="Search color..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 // You can add value/onChange for controlled input if needed
                 />
                 <button
@@ -248,12 +248,12 @@ export default function View_Why_Chhose_Us() {
                                                 {
                                                     item.status == true ?
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-red-600 text-white'> "Deactivate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-red-600 text-white'> "Deactivate"
                                                         </button>
                                                         :
 
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-green-800 text-white'>"Activate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-green-800 text-white'>"Activate"
                                                         </button>
                                                 }
                                             </td>

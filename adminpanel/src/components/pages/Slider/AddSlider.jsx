@@ -18,7 +18,7 @@ export default function AddSlider() {
         try {
             const compressdfile = await config(file)
             setimage(compressdfile)
-            setpreview(file)
+            setpreview(URL.createObjectURL(file))
         } catch (error) {
             console.error(error)
             alert("Image Compression Failed...!")
@@ -116,7 +116,7 @@ export default function AddSlider() {
                         </div>
                     </div>
 
-                    <button type="submit" className='py-3 text-center w-[200px] text-lg font-semibold bg-purple-600 rounded-md'>{id ? "Update" : "Add"} Why Choose Us</button>
+                    <button type="submit" className='py-3 text-center w-50 text-lg font-semibold bg-purple-600 rounded-md'>{id ? "Update" : "Add"} Why Choose Us</button>
                 </form>
 
             </div>

@@ -277,7 +277,7 @@ export default function AdminProfile() {
                         </>
                         :
                         <>
-                            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center max-w-xl mx-auto mt-[100px]">
+                            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center max-w-xl mx-auto mt-25">
                                 <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
                                     <LuBuilding2 className="w-6 h-6" />
                                 </div>

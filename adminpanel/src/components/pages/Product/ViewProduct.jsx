@@ -190,7 +190,7 @@ export default function ViewProduct() {
       </h3>
 
       <form
-        className={`rounded-lg py-2 px-3 mx-auto border border-gray-300 max-w-[1000px]  ${showfilter ? "block" : "hidden"
+        className={`rounded-lg py-2 px-3 mx-auto border border-gray-300 max-w-250  ${showfilter ? "block" : "hidden"
           }`}
         onSubmit={searchfilter}
         autoComplete="off"

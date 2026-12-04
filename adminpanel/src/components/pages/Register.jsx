@@ -94,7 +94,7 @@ export default function Register() {
         <>
 
             <div className='flex flex-col mt-8 gap-5 justify-center items-center mx-auto'>
-                <img src="./logo.png" alt="Monsta Furniture" className='max-w-[150px] w-full' />
+                <img src="./logo.png" alt="Monsta Furniture" className='max-w-37 w-full' />
                 <div className='flex justify-center items-center shadow-lg'>
                     <div className='bg-white rounded px-8 pt-6 pb-8 mb-4'>
                         <h1 className='text-2xl font-bold text-center mb-4'>Sign in to your account</h1>

@@ -157,10 +157,10 @@ export default function ViewTestimonial() {
                     type="text"
                     name="name"
                     placeholder="Search by name..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 // You can add value/onChange for controlled input if needed
                 />
-                <input type="number" name="rating" className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder='Search by rating..' id="" />
+                <input type="number" name="rating" className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder='Search by rating..' id="" />
                 <button
                     type="submit"
                     className="bg-blue-500 w-12 h-12 rounded-lg cursor-pointer flex items-center justify-center"
@@ -170,7 +170,7 @@ export default function ViewTestimonial() {
                 </button>
             </form>
 
-            <div className="border border-gray-300 rounded-lg m-[15px]">
+            <div className="border border-gray-300 rounded-lg m-3">
                 <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4 px-4">
                     <h2 className='text-3xl font-semibold'>View Testimonials</h2>
                     <div className="flex items-center justify-center gap-4 ms-9">
@@ -265,12 +265,12 @@ export default function ViewTestimonial() {
                                                 {
                                                     item.status == true ?
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-red-600 text-white'> "Deactivate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-red-600 text-white'> "Deactivate"
                                                         </button>
                                                         :
 
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-green-800 text-white'>"Activate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-green-800 text-white'>"Activate"
                                                         </button>
                                                 }
                                             </td>

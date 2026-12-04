@@ -124,14 +124,14 @@ export default function ViewColor() {
         onSubmit={searchfilter}
         className={`items-center gap-2 ${
           showfilter ? "flex" : "hidden"
-        } mx-[70px] pt-3`}
+        } mx-17 pt-3`}
         autoComplete="off"
       >
         <input
           type="text"
           name="search"
           placeholder="Search color..."
-          className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
           // You can add value/onChange for controlled input if needed
         />
         <button
@@ -143,7 +143,7 @@ export default function ViewColor() {
         </button>
       </form>
 
-      <div className="border border-gray-300 rounded-lg m-[70px]">
+      <div className="border border-gray-300 rounded-lg m-17">
         <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4">
           <h2 className="text-2xl font-semibold ps-3">View Color</h2>
           <div className="flex items-center justify-center gap-7 ms-9">
@@ -237,7 +237,7 @@ export default function ViewColor() {
                     <Link to={`/color/update/${item._id}`}>
                       <button
                         type="button"
-                        className="bg-blue-800 w-[60px] h-[60px] rounded-full cursor-pointer flex justify-center items-center"
+                        className="bg-blue-800 w-15 h-15 rounded-full cursor-pointer flex justify-center items-center"
                       >
                         <FaPen className="text-2xl text-white" />
                       </button>

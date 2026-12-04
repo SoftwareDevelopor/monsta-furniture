@@ -143,7 +143,7 @@ export default function ViewSlider() {
                     type="text"
                     name="title"
                     placeholder="Search by title..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 // You can add value/onChange for controlled input if needed
                 />
                 <button
@@ -154,7 +154,7 @@ export default function ViewSlider() {
                     <BsSearch className="text-xl" />
                 </button>
             </form>
-            <div className="border border-gray-300 rounded-lg m-[70px]">
+            <div className="border border-gray-300 rounded-lg m-17">
                 <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4 px-4">
                     <h2 className='text-3xl font-semibold'>View Slider</h2>
                     <div className="flex items-center justify-center gap-4 ms-9">
@@ -238,12 +238,12 @@ export default function ViewSlider() {
                                                 {
                                                     item.status == true ?
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-red-600 text-white'> "Deactivate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-red-600 text-white'> "Deactivate"
                                                         </button>
                                                         :
 
 
-                                                        <button type="button" className='border py-2 px-3 w-[120px] rounded-lg bg-green-800 text-white'>"Activate"
+                                                        <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-green-800 text-white'>"Activate"
                                                         </button>
                                                 }
                                             </td>

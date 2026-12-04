@@ -58,7 +58,7 @@ export default function Login() {
     return (
         <div className='flex flex-col gap-5 justify-center items-center mx-auto'>
             {/* <img src="https://www.wscubetech.com/images/wscube-tech-logo-2.svg" alt="" /> */}
-            <img src="./logo.png" alt="" className='max-w-[150px] w-full' />
+            <img src="./logo.png" alt="" className='max-w-37 w-full' />
             <div className='flex justify-center items-center shadow-lg border'>
                 <div className='bg-white rounded px-8 pt-6 pb-8 mb-4'>
                     <h1 className='text-2xl font-bold text-center mb-4'><u>{ forgotpassword ? "Forgot Password" : "LogIn to your account" }</u></h1>

@@ -162,7 +162,7 @@ export default function ViewSubCategory() {
       </h3>
 
       <div
-        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${activefilter ? "block" : "hidden"
+        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-300 mx-auto mt-10 block ${activefilter ? "block" : "hidden"
           }`}
       >
         <form
@@ -206,7 +206,7 @@ export default function ViewSubCategory() {
           </button>
         </form>
       </div>
-      <div className="border border-gray-300 rounded-lg m-[70px]">
+      <div className="border border-gray-300 rounded-lg m-17">
         <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4 px-4">
           <h2 className="text-3xl font-semibold">View Category</h2>
           <div className="flex items-center justify-center gap-4 ms-9">
@@ -301,7 +301,7 @@ export default function ViewSubCategory() {
                       <Link to={`/category/sub-category/update/${item._id}`}>
                         <button
                           type="button"
-                          className="bg-blue-800 cursor-pointer w-[60px] h-[60px] rounded-full flex justify-center items-center"
+                          className="bg-blue-800 cursor-pointer w-15 h-15 rounded-full flex justify-center items-center"
                         >
                           <FaPen className="text-2xl text-white" />
                         </button>

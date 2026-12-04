@@ -55,7 +55,7 @@ export default function User() {
                 <span>/View</span>
             </h3>
 
-            <div className="border border-gray-300 rounded-lg m-[70px]">
+            <div className="border border-gray-300 rounded-lg m-17">
                 <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4 px-4">
                     <h2 className='text-3xl font-semibold'>View User</h2>
                     <div className="flex items-center justify-center gap-4 ms-9">
@@ -97,7 +97,7 @@ export default function User() {
                                                 <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
                                             </li>
                                             <li>
-                                                <button type="button" className='bg-blue-800 w-[60px] h-[60px] rounded-full flex justify-center items-center'><FaPen className='text-2xl text-white' /></button>
+                                                <button type="button" className='bg-blue-800 w-15 h-15 rounded-full flex justify-center items-center'><FaPen className='text-2xl text-white' /></button>
                                             </li>
                                         </ul>
 

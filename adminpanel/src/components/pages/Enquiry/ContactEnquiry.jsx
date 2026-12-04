@@ -169,27 +169,27 @@ export default function ContactEnquiry() {
                     type="text"
                     name="name"
                     placeholder="Search by name..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
 
                 <input
                     type="text"
                     name="email"
                     placeholder="Search by email..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
 
                 <input
                     type="tel"
                     name="phone_number"
                     placeholder="Search by phone number..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
                 <input
                     type="text"
                     name="subject"
                     placeholder="Search by subject..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
                 <button
                     type="submit"
@@ -201,7 +201,7 @@ export default function ContactEnquiry() {
             </form>
 
 
-            <div className="border border-gray-300 rounded-lg m-[15px]">
+            <div className="border border-gray-300 rounded-lg m-3">
                 <div className="grid grid-cols-[80%_auto] items-center bg-gray-200 py-4 px-4">
                     <h2 className='text-3xl font-semibold'>Contact Enquiry</h2>
                     <div className="flex items-center justify-between">

@@ -37,7 +37,7 @@ export default function AddTestimonial() {
     try {
       const compressedfile = await config(file)
       setimage(compressedfile)
-      setpreview(file)
+      setpreview(URL.createObjectURL(file))
     } catch (error) {
       console.error(error)
       alert("Image Compression Failed...!")
@@ -130,7 +130,7 @@ export default function AddTestimonial() {
             </div>
           </div>
 
-          <button type="submit" className='py-3 w-[200px] text-lg font-semibold bg-purple-600 rounded-md'>{id ? "Update" : "Add"} Testimonial</button>
+          <button type="submit" className='py-3 w-50 text-lg font-semibold bg-purple-600 rounded-md'>{id ? "Update" : "Add"} Testimonial</button>
         </form>
       </div>
     </div>

@@ -46,7 +46,7 @@ export default function AdminProfile() {
     const file=e.target.files[0]
     try {
       const compressedfile=await config(file)
-      setimage(compressedfile)
+      setimage(URL.createObjectURL(compressedfile))
       setimagename(e.target.files[0].name)
     } catch (error) {
       console.error(error)
@@ -116,7 +116,7 @@ export default function AdminProfile() {
 
             {
               image &&
-              <figure className='max-w-[150px] p-3  border border-gray-100'>
+              <figure className='max-w-37.5 p-3  border border-gray-100'>
                 <img src={image} alt={imagename} className='w-full rounded-xl' />
               </figure>
             }
@@ -137,7 +137,7 @@ export default function AdminProfile() {
             </div>
           </div>
         </div>
-        <button type="submit" className='text-center py-3 px-[30px] rounded-lg mt-3 text-white bg-[#451DB8]'>Update Profile</button>
+        <button type="submit" className='text-center py-3 px-7.5 rounded-lg mt-3 text-white bg-[#451DB8]'>Update Profile</button>
       </form>
     )
   }
@@ -159,7 +159,7 @@ export default function AdminProfile() {
           </div>
         </div>
 
-        <button type="submit" className='text-center py-3 px-[30px] rounded-lg text-white mt-3 bg-[#451DB8]'>Change Password</button>
+        <button type="submit" className='text-center py-3 px-7.5 rounded-lg text-white mt-3 bg-[#451DB8]'>Change Password</button>
       </form>
     )
   }
@@ -175,21 +175,21 @@ export default function AdminProfile() {
       </h3>
 
       <div className="grid grid-cols-[30%_auto] gap-4 p-8">
-        <div className=" rounded-lg flex flex-col justify-between h-[350px] bg-white shadow-lg">
-          <div className="flex flex-col items-center justify-center pt-[40px]">
-            <figure className='w-[90px] h-[90px] rounded-full border'>
+        <div className=" rounded-lg flex flex-col justify-between h-85 bg-white shadow-lg">
+          <div className="flex flex-col items-center justify-center pt-10">
+            <figure className='w-22 h-22 rounded-full border'>
               {/* <img src={imagepath} alt="" className='w-full h-full rounded-full border' /> */}
             </figure>
             <p>{user?.name}</p>
           </div>
-          <div className=" bg-sky-500 rounded-b-md dark:bg-sky-50 p-5 h-[150px] flex flex-col gap-1">
+          <div className=" bg-sky-500 rounded-b-md dark:bg-sky-50 p-5 h-35 flex flex-col gap-1">
             <h1>Contact Information :- </h1>
             <p>{user?.mobile_number}</p>
             <p>{user?.email}</p>
           </div>
         </div>
-        <div className="rounded-lg h-[550px] bg-white shadow-lg p-5">
-          <div className='flex items-center gap-[25px] text-xl font-semibold border-b-[0.1px] border-b-gray-300 px-0.5' id="default-tab" data-tabs-toggle="#default-tab-content" role="tablist">
+        <div className="rounded-lg h-135 bg-white shadow-lg p-5">
+          <div className='flex items-center gap-6 text-xl font-semibold border-b-[0.1px] border-b-gray-300 px-0.5' id="default-tab" data-tabs-toggle="#default-tab-content" role="tablist">
             <button type="button" className={`pb-3 px-3 ${count == 2 ? "border-b-0" : "border-b-4 border-b-blue-600"}`} role='tab' data-bs-target=".active" onClick={() => setcount(1)}>Edit Profile</button>
             <button type="button" onClick={() => setcount(2)} className={`${count == 2 ? "border-b-4 border-b-blue-600" : ""} pb-3 px-3`} role='tab' data-bs-target=".changePassword">Change Password</button>
           </div>

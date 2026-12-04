@@ -185,7 +185,7 @@ export default function ViewSubSubCategory() {
       </h3>
 
       <div
-        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${activefilter ? "block" : "hidden"
+        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-300 mx-auto mt-10 block ${activefilter ? "block" : "hidden"
           }`}
       >
         <form
@@ -249,7 +249,7 @@ export default function ViewSubSubCategory() {
           </button>
         </form>
       </div>
-      <div className="border border-gray-300 rounded-lg m-[70px]">
+      <div className="border border-gray-300 rounded-lg m-17">
         <div className="grid grid-cols-2 items-center justify-center bg-gray-200 py-4 px-4">
           <h2 className="text-3xl font-semibold">View Sub Sub Category</h2>
           <div className="flex items-center justify-center gap-4 ms-9">

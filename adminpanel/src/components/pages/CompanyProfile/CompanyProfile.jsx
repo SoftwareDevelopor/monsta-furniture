@@ -82,7 +82,6 @@ export default function CompanyProfile() {
       if (response.data.status == true) {
         toast.success(response.data.msg)
         setcompanydetails(response.data._data)
-        console.log(response.data._data)
       }
       else {
         toast.info(response.data.msg)
@@ -163,7 +162,7 @@ export default function CompanyProfile() {
             <h1 className='text-xl font-semibold'>Company Logo</h1>
 
             <div className=" flex flex-col items-center gap-2">
-              <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-[250px] border-2 border-gray-500 border-dashed rounded-lg cursor-pointer bg-gray-100 mt-2 dark:border-gray-600 dark:hover:border-gray-500">
+              <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-60 border-2 border-gray-500 border-dashed rounded-lg cursor-pointer bg-gray-100 mt-2 dark:border-gray-600 dark:hover:border-gray-500">
                 <div class="flex flex-col items-center justify-center pt-5 pb-6">
                   <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
@@ -177,12 +176,12 @@ export default function CompanyProfile() {
 
               {
                 preview ?
-                  <figure className='max-w-[200px] p-3  border border-gray-100'>
+                  <figure className='max-w-50 p-3  border border-gray-100'>
                     <img src={preview} alt={image.name} className='w-full rounded-lg' />
                   </figure>
                   :
                   name &&
-                  <figure className='max-w-[200px] p-3  border border-gray-100'>
+                  <figure className='max-w-50 p-3  border border-gray-100'>
                     <img src={companydetails?.company_logo} alt={"Company Logo"} title='Company Logo' className='w-full rounded-lg' />
                   </figure>
               }
@@ -283,7 +282,7 @@ export default function CompanyProfile() {
           </div>
         </div>
 
-        <div className="mb-5 border rounded-lg overflow-hidden w-full h-[300px]">
+        <div className="mb-5 border rounded-lg overflow-hidden w-full h-75">
           <MapContainer center={position} zoom={13} className='w-full h-full'>
             <MapController center={position} />
             <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">Open Stream Map</a> contributors' url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
@@ -293,7 +292,7 @@ export default function CompanyProfile() {
                 return (
                   <Marker key={index} position={[item.lat, item.lng]}>
                     <Popup >
-                      <div key={index} className="max-w-[200px]">
+                      <div key={index} className="max-w-50">
                         <strong>Found Location:</strong>
                         {item.name}
                       </div>

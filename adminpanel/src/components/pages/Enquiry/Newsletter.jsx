@@ -104,7 +104,7 @@ export default function Newsletter() {
                     type="text"
                     name="email"
                     placeholder="Search by email..."
-                    className="border border-gray-300 rounded-lg ps-3 w-[300px] py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="border border-gray-300 rounded-lg ps-3 w-75 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
                 <button
                     type="submit"
@@ -116,7 +116,7 @@ export default function Newsletter() {
             </form>
 
 
-            <div className="border border-gray-300 rounded-lg m-[70px]">
+            <div className="border border-gray-300 rounded-lg m-17">
                 <div className="grid grid-cols-[90%_auto] items-center justify-between bg-gray-200 py-4 px-4">
                     <h2 className='text-3xl font-semibold'>Newsletter Enquiry</h2>
 
