@@ -31,8 +31,6 @@ export default function Register() {
             if (file.size > 100 * 1024) {
                 const compressedFile = await config(file);
 
-                console.log("Compressed file:", compressedFile);
-
                 if (!(compressedFile instanceof Blob)) {
                     throw new Error("Compression function did not return a valid File/Blob");
                 }
@@ -58,8 +56,6 @@ export default function Register() {
             };
 
             reader.readAsDataURL(finalFile);
-
-            console.log("Final image size:", (finalFile.size / 1024).toFixed(2), "KB");
 
         } catch (error) {
             console.error("Image processing error:", error);
