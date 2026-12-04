@@ -21,26 +21,48 @@ export default function Register() {
 
 
     const onDrop = async (acceptedFiles) => {
-        if (acceptedFiles.length > 0) {
-            const file = acceptedFiles[0]
-            if (file.size > (100 * 1024)) {
-                const compressedfile = await config(file)
-                setBannerFile(compressedfile);
+        if (!acceptedFiles.length) return;
 
-                const reader = new FileReader();
-                reader.onload = () => {
-                    setPreview(reader.result);
-                };
-                reader.readAsDataURL(compressedfile);
-            }
-            else{
-                setBannerFile(file)
-                const reader=new FileReader()
-                reader.onload=()=>{
-                    setPreview(reader.result)
+        try {
+            const file = acceptedFiles[0];
+            let finalFile = file;
+
+            // Compress only if image is above 100 KB
+            if (file.size > 100 * 1024) {
+                const compressedFile = await config(file);
+
+                console.log("Compressed file:", compressedFile);
+
+                if (!(compressedFile instanceof Blob)) {
+                    throw new Error("Compression function did not return a valid File/Blob");
                 }
-                reader.readAsDataURL(file)
+
+                if (compressedFile.size > 100 * 1024) {
+                    alert("Image size is still above 100 KB");
+                    return;
+                }
+
+                finalFile = compressedFile;
             }
+
+            setBannerFile(finalFile);
+
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                setPreview(reader.result);
+            };
+
+            reader.onerror = () => {
+                console.error("FileReader error:", reader.error);
+            };
+
+            reader.readAsDataURL(finalFile);
+
+            console.log("Final image size:", (finalFile.size / 1024).toFixed(2), "KB");
+
+        } catch (error) {
+            console.error("Image processing error:", error);
         }
     };
     
