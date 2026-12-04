@@ -19,6 +19,7 @@ export default function Register() {
 
     let [password, setpassword] = useState(false)
 
+
     const onDrop = async (acceptedFiles) => {
         if (acceptedFiles.length > 0) {
             const file = acceptedFiles[0]
@@ -32,9 +33,17 @@ export default function Register() {
                 };
                 reader.readAsDataURL(compressedfile);
             }
+            else{
+                setBannerFile(file)
+                const reader=new FileReader()
+                reader.onload=()=>{
+                    setPreview(reader.result)
+                }
+                reader.readAsDataURL(file)
+            }
         }
     };
-
+    
     const { getRootProps, getInputProps } = useDropzone({
         maxFiles: 1,
         onDrop: onDrop,
