@@ -25,6 +25,39 @@ server.get('/', (req, res) => {
   res.send(obj)
 })
 
+let dbConnectionPromise;
+
+const connectDB = async () => {
+    if (mongoose.connection.readyState === 1) {
+        return;
+    }
+
+    if (!dbConnectionPromise) {
+        dbConnectionPromise = mongoose.connect(process.env.DB, {
+            serverSelectionTimeoutMS: 10000
+        }).catch((error) => {
+            dbConnectionPromise = null;
+            throw error;
+        });
+    }
+
+    return dbConnectionPromise;
+};
+
+server.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("MongoDB Connection Error:", error.message);
+
+        res.status(503).json({
+            status: false,
+            message: "Database connection failed"
+        });
+    }
+});
+
 //Admin Routes
 require('./src/routes/admin/color.routes.js')(server)
 
@@ -87,14 +120,6 @@ require('./src/routes/website/website.products.routes.js')(server)
 require('./src/routes/website/website.testimonial.routes.js')(server)
 
 const PORT = process.env.PORT || 8000;
-
-mongoose.connect(process.env.DB)
-    .then(() => {
-        console.log("MongoDB Database connected successfully!");
-    })
-    .catch((error) => {
-        console.error("MongoDB Connection Error:", error);
-    });
 
 if (require.main === module) {
     server.listen(PORT, () => {
