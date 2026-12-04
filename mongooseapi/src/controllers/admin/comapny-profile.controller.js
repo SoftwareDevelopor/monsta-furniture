@@ -32,7 +32,7 @@ exports.createCompany = async (request, response) => {
     let data = request.body
 
     if (request.file) {
-        data.company_logo = request.file.filename
+        data.company_logo = request.file.path
     }
 
     try {
@@ -42,7 +42,6 @@ exports.createCompany = async (request, response) => {
             status: true,
             msg: "Welcome.. You register to this Company. I hope it will definitely grow..!",
             _data: savedata,
-            imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
         }
         response.send(obj)
 
@@ -66,7 +65,6 @@ exports.CompanyDetails = async (request, response) => {
                     status: true,
                     msg: "This Company is available...!",
                     _data: result,
-                    imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -104,7 +102,7 @@ exports.updateCompanyDetails = async (request, response) => {
         }
         let data = request.body
         if (request.file) {
-            data.company_logo = request.file.filename
+            data.company_logo = request.file.path
         }
         await Company.findOneAndUpdate(
             {

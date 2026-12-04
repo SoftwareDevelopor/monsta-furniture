@@ -7,42 +7,21 @@ const {
   destroy,
   details,
 } = require("../../controllers/admin/categories.controller.js");
-const multer = require("multer");
-const path=require("path")
 const route = express.Router();
-
-const uploads=multer({
-  dest: "upload/categories",
-})
 
 module.exports = (server) => {
 
-  const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-      cb(null, 'upload/categories')
-    },
-    filename: function (req, file, cb) {
-      const uniqueSuffix = Math.random().toString(36).substring(2, 8);
-      let imagepath = path.extname(file.originalname);
-      cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
-    }
-  })
+  route.post("/create", create);
 
-  const upload = multer({ storage: storage });
+  route.post("/view", view);
 
-  let singleimage = upload.single("image");
+  route.post("/update/:id", update);
 
-  route.post("/create", singleimage, create);
+  route.put("/change-status", changeStatus);
 
-  route.post("/view", upload.none(), view);
+  route.post("/delete", destroy);
 
-  route.post("/update/:id", singleimage, update);
-
-  route.put("/change-status", upload.none(), changeStatus);
-
-  route.post("/delete", upload.none(), destroy);
-
-  route.post("/details", upload.none(), details);
+  route.post("/details", details);
 
   server.use("/api/admin/category", route);
 };

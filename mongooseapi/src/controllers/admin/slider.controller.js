@@ -28,7 +28,7 @@ exports.createSlider = async (request, response) => {
     let data = request.body
 
     if (request.file) {
-        data.image = request.file.filename
+        data.image = request.file.path
     }
 
     try {
@@ -38,7 +38,6 @@ exports.createSlider = async (request, response) => {
                 status: true,
                 msg: "Slider is added...!",
                 _data: result,
-                imagePath: process.env.SLIDER_BASE_API_URL
             }
             response.send(obj)
         }).catch((error) => {
@@ -121,7 +120,6 @@ exports.viewSlider = async (request, response) => {
                     page: current_page,
                     total_record: total_records,
                 },
-                imagePath: process.env.SLIDER_BASE_API_URL
             }
             response.send(obj)
         }).catch(() => {
@@ -156,7 +154,7 @@ exports.updateSlider = async (request, response) => {
 
     let data = request.body
     if (request.file) {
-        data.image = request.file.filename
+        data.image = request.file.path
     }
 
     try {
@@ -203,7 +201,6 @@ exports.detailsSlider = async (request, response) => {
                     status: true,
                     msg: "Slider details found...!",
                     _data: result,
-                    imagepath: process.env.SLIDER_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

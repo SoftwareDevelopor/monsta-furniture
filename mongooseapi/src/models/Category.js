@@ -18,10 +18,6 @@ const categoryShema = new mongoose.Schema({
       ref: "products",
     },
   ],
-  image: {
-    type: String,
-    default: "",
-  },
   slug: {
     type: String,
     default: "",

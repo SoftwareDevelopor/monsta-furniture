@@ -14,7 +14,6 @@ export default function HomePageBestSellingProducts() {
     let cartitems = useSelector((store) => store.cart.cart)
     let wishlistcartitems = useSelector((store) => store.wishlist.wishlist)
     let [bestsellingproducts, setbestsellingproducts] = useState([])
-    let [productimage, setproductimage] = useState("")
 
     var settings = {
         dots: false,
@@ -99,7 +98,6 @@ export default function HomePageBestSellingProducts() {
             .then((response) => {
                 if (response.data.status == true) {
                     setbestsellingproducts(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     setbestsellingproducts([])
@@ -109,10 +107,9 @@ export default function HomePageBestSellingProducts() {
             })
     }, [])
 
-    let addToCart = (imagepath, product) => {
+    let addToCart = (product) => {
         let { _id, image, name, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             _id,
             slug,
             estimate_delivery_days,
@@ -123,11 +120,10 @@ export default function HomePageBestSellingProducts() {
         }
         dispatch(addtocart({ cart: cartobj }))
     }
-    let AddToWishlist=(imagepath,product)=>{
+    let AddToWishlist=(product)=>{
         let {_id,name,image,sell_price,stocks}=product
         let wishlistcartobj={
             _id,
-            imagepath,
             image,
             name,
             sell_price,
@@ -146,12 +142,13 @@ export default function HomePageBestSellingProducts() {
                 {
                     bestsellingproducts && bestsellingproducts.length > 0 &&
                     bestsellingproducts.map((items) => {
+                        console.log(items)
 
                         return (
 
                             <div key={items._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md my-1.5 lg:my-0">
                                 <Link href={`/product-details/${items.slug}`}>
-                                    <img className="rounded-base w-full" src={productimage + items.image} alt="product image" />
+                                    <img className="rounded-base w-full" src={items.image} alt="product image" />
                                 </Link>
                                 <div className='p-2 mt-2 flex flex-col gap-3 items-center'>
                                     <h2 className='text-gray-500 lg:text-lg text-xs'>{items?.sub_sub_category_ids.map(i => i.name)}</h2>
@@ -169,14 +166,14 @@ export default function HomePageBestSellingProducts() {
                                                 wishlistcartitems.find((v)=>v._id==items._id) ?
                                                 <FaHeart className='text-red-500 text-lg'/>
                                                 :
-                                                <FaRegHeart onClick={() => AddToWishlist(productimage, items)} className='lg:text-xl text-sm' />
+                                                <FaRegHeart onClick={() => AddToWishlist(items)} className='lg:text-xl text-sm' />
                                             }
                                         </div>
                                         {
                                             cartitems.find((cartitem) => cartitem._id == items._id) ?
                                                 <button type="button" onClick={() => dispatch(deleteCart({ _id: items._id }))} className='bg-red-600 lg:text-xl text-sm px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                 :
-                                                <button onClick={() => addToCart(productimage, items)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
+                                                <button onClick={() => addToCart(items)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
                                         }
                                     </div>
                                 </div>

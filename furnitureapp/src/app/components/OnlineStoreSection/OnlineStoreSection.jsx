@@ -264,7 +264,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                 return (
                                     <div key={item._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
                                         <Link href={`/product-details/${item.slug}`}>
-                                            <img className="rounded-base w-full" src={productimage + item.image} alt="product image" />
+                                            <img className="rounded-base w-full" src={item.image} alt="product image" />
                                         </Link>
                                         <div className='p-2 mt-3 flex flex-col gap-3 items-center'>
                                             <h2 className='text-gray-500'>{subsubcategproductdetails?.name}</h2>
@@ -282,7 +282,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                         wishlilstcartitem.find((v) => v._id == item._id) ?
                                                             <FaHeart className='text-2xl text-red-600' />
                                                             :
-                                                            <FaRegHeart onClick={() => addToWishlist(productimage, item)} className='text-2xl text-black' />
+                                                            <FaRegHeart onClick={() => addToWishlist(item)} className='text-2xl text-black' />
                                                     }
                                                 </div>
 
@@ -290,7 +290,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                     cartitems.find((cartitem) => cartitem._id == item._id) ?
                                                         <button onClick={() => dispatch(deleteCart({ _id: item._id }))} type="button" className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                         :
-                                                        <button onClick={() => addToCart(productimage, item)} type="button" className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
+                                                        <button onClick={() => addToCart(item)} type="button" className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
                                                 }
                                             </div>
                                         </div>
@@ -303,7 +303,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                 return (
                                     <div key={storeproduct._id} class="w-full bg-neutral-primary-soft rounded-sm shadow-md">
                                         <Link href={`/product-details/${storeproduct.slug}`}>
-                                            <img className="rounded-base w-full  " src={productimage + storeproduct.image} alt="product image" />
+                                            <img className="rounded-base w-full  " src={storeproduct.image} alt="product image" />
                                         </Link>
                                         <div className='p-2 mt-3 flex flex-col gap-3 items-center'>
                                             <h2 className='text-gray-500'>{storeproduct?.sub_sub_category_ids?.map(subsubitem => subsubitem.name)}</h2>
@@ -321,7 +321,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                         wishlilstcartitem.find((v) => v._id == storeproduct._id) ?
                                                             <FaHeart className='text-2xl text-red-600' />
                                                             :
-                                                            <FaRegHeart onClick={() => addToWishlist(productimage, storeproduct)} className='text-2xl text-black' />
+                                                            <FaRegHeart onClick={() => addToWishlist(storeproduct)} className='text-2xl text-black' />
                                                     }
                                                 </div>
 
@@ -329,7 +329,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                     cartitems.find((cartitem) => cartitem._id == storeproduct._id) ?
                                                         <button type="button" onClick={() => deleteCart({ _id: storeproduct._id })} className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                         :
-                                                        <button type="button" onClick={() => addToCart(productimage, storeproduct)} className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
+                                                        <button type="button" onClick={() => addToCart(storeproduct)} className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
                                                 }
                                             </div>
                                         </div>

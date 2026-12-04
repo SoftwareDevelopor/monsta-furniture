@@ -21,7 +21,6 @@ export default function ViewSubSubCategory() {
   let [parentcategory, setParentCategory] = useState("");
   let [subcategory, setSubCategory] = useState("");
   let [searchitem, setSearchItem] = useState("");
-  let [imagePath, setImagePath] = useState("");
   let [parentcategories, setParentCategories] = useState([]);
 
   useEffect(() => {
@@ -70,7 +69,6 @@ export default function ViewSubSubCategory() {
       .then((res) => {
         if (res.data.status == true) {
           setSubSubCategories(res.data._data);
-          setImagePath(res.data.image_path);
           setTotalPages(res.data.paggination.total_pages || 1);
           setPage(res.data.paggination.current_page);
           toast.success(res.data.msg);
@@ -118,7 +116,7 @@ export default function ViewSubSubCategory() {
       axios
         .put(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/change-status`, {
           id: checkedvalue,
-          status:!changestatus
+          status: !changestatus
         })
         .then((res) => {
           if (res.data.status == true) {
@@ -187,9 +185,8 @@ export default function ViewSubSubCategory() {
       </h3>
 
       <div
-        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${
-          activefilter ? "block" : "hidden"
-        }`}
+        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${activefilter ? "block" : "hidden"
+          }`}
       >
         <form
           className="grid grid-cols-[40%_35%_5%] gap-[1%] items-center "
@@ -241,7 +238,7 @@ export default function ViewSubSubCategory() {
             id="simple-search"
             className="border border-gray-300 focus:border-gray-500 focus:ring-gray-500 text-sm rounded-lg block w-full p-3  "
             placeholder="Search Sub Category..."
-            
+
           />
 
           <button
@@ -296,7 +293,7 @@ export default function ViewSubSubCategory() {
                     onChange={checkeddAll}
                     checked={
                       checkedvalue.length == subsubcategories.length &&
-                      subsubcategories.length > 0
+                        subsubcategories.length > 0
                         ? "checked"
                         : ""
                     }
@@ -308,9 +305,6 @@ export default function ViewSubSubCategory() {
                 </th>
                 <th scope="col" class="px-6 py-3">
                   Parent Category
-                </th>
-                <th scope="col" class="px-6 py-3">
-                  Image
                 </th>
                 <th scope="col" class="px-6 py-3">
                   Order
@@ -326,62 +320,55 @@ export default function ViewSubSubCategory() {
             <tbody>
               {subsubcategories.length > 0
                 ? subsubcategories.map((item, index) => {
-                    return (
-                      <tr
-                        key={index}
-                        class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600"
+                  return (
+                    <tr
+                      key={index}
+                      class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600"
+                    >
+                      <td
+                        scope="col"
+                        class="px-6 py-9 font-medium text-gray-900 dark:text-white flex items-center gap-2.5"
                       >
-                        <td
-                          scope="col"
-                          class="px-6 py-9 font-medium text-gray-900 dark:text-white flex items-center gap-2.5"
-                        >
-                          <input
-                            type="checkbox"
-                            name=""
-                            id=""
-                            onChange={() => singleCheck(item._id)}
-                            checked={
-                              checkedvalue.includes(item._id) ? "checked" : ""
-                            }
-                          />
-                          {item.name}
-                        </td>
-                        <td class="px-6 py-4">{item.sub_category_id ? item.sub_category_id.name : 'nothing'}</td>
-                        <td class="px-6 py-4">
-                          {item.parent_category_id
-                            ? item.parent_category_id.name
-                            : "Nothing"}
-                        </td>
-                        <td class="px-6 py-4">
-                          <img
-                            src={imagePath + item.image}
-                            className="w-15 h-15 rounded-full"
-                            alt=""
-                          />
-                        </td>
-                        <td class="px-6 py-4">{item.order}</td>
-                        <td class="px-6 py-4">Active</td>
+                        <input
+                          type="checkbox"
+                          name=""
+                          id=""
+                          onChange={() => singleCheck(item._id)}
+                          checked={
+                            checkedvalue.includes(item._id) ? "checked" : ""
+                          }
+                        />
+                        {item.name}
+                      </td>
+                      <td class="px-6 py-4">{item.sub_category_id ? item.sub_category_id.name : 'nothing'}</td>
+                      <td class="px-6 py-4">
+                        {item.parent_category_id
+                          ? item.parent_category_id.name
+                          : "Nothing"}
+                      </td>
+                      <td class="px-6 py-4">{item.order}</td>
+                      <td class="px-6 py-4">Active</td>
 
-                        <td class="px-6 py-4">
-                          <Link
-                            to={`/category/sub-category/sub-sub-category/update/${item._id}`}
-                            class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-10 h-10 rounded-full border hover:underline"
-                          >
-                            <FaPen />
-                          </Link>
-                        </td>
-                      </tr>
-                    );
-                  })
-                : 
+                      <td class="px-6 py-4">
+                        <Link
+                          to={`/category/sub-category/sub-sub-category/update/${item._id}`}
+                          class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-10 h-10 rounded-full border hover:underline"
+                        >
+                          <FaPen />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })
+                :
                 (
-                  
+
                   <td colSpan={7} className="text-center">
                     No any Sub Sub Categories
                   </td>
-              
+
                 )
-                }
+              }
             </tbody>
           </table>
         </div>

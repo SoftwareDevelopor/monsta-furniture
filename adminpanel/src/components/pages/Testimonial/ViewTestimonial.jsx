@@ -12,8 +12,6 @@ export default function ViewTestimonial() {
 
     let [testimonials, settestimonials] = useState([])
 
-    let [imagepath, setimagepath] = useState("")
-
     let [showfilter, setshowfilter] = useState(false)
 
     let [ChangeStatus, setChangeStatus] = useState(false)
@@ -37,7 +35,6 @@ export default function ViewTestimonial() {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
                     settestimonials(response.data._data)
-                    setimagepath(response.data.imagePath)
                     setTotalPages(response.data.pagination.total_page)
                     setPage(response.data.pagination.page)
                 }
@@ -257,7 +254,7 @@ export default function ViewTestimonial() {
                                                 {item.name}
                                             </td>
                                             <td class="py-4" scope='col'>
-                                                <img src={imagepath + item.image} alt="" className='w-8 h-8 rounded-lg' />
+                                                <img src={item.image} alt="" className='w-8 h-8 rounded-lg' />
                                             </td>
                                             <td class=" py-4" scope='col'>{item.description?.length > 30 ? item.description.substring(0,17) + "..." : item.description}</td>
                                             <td class=" py-4" scope='col'>{item.rating}</td>

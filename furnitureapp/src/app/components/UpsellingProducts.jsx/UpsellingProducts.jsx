@@ -14,7 +14,6 @@ import { addtowishlist } from '@/app/slice/Wishlist';
 
 export default function UpsellingProducts() {
     let [upsellproducts, setupsellproducts] = useState([])
-    let [productimage, setproductimage] = useState("")
     let dispatch = useDispatch()
     let cartitems = useSelector((store) => store.cart.cart)
     let wishlistcartitems=useSelector((store)=>store.wishlist.wishlist)
@@ -72,7 +71,6 @@ export default function UpsellingProducts() {
             .then((response) => {
                 if (response.data.status == true) {
                     setupsellproducts(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     setupsellproducts([])
@@ -123,10 +121,9 @@ export default function UpsellingProducts() {
         ]
     };
 
-    let addToCart = (imagepath, product) => {
+    let addToCart = (product) => {
         let { _id, image, name, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             slug,
             estimate_delivery_days,
             _id,
@@ -137,12 +134,11 @@ export default function UpsellingProducts() {
         }
         dispatch(addtocart({ cart: cartobj }))
     }
-    let AddToWishlist=(imagepath,product)=>{
+    let AddToWishlist=(product)=>{
         let {_id,name,image,sell_price,stocks}=product
         let wishlistcartobj={
             _id,
             name,
-            imagepath,
             image,
             sell_price,
             stocks
@@ -160,7 +156,7 @@ export default function UpsellingProducts() {
                         return (
                             <div key={items._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
                                 <Link href={`/product-details/${items.slug}`}>
-                                    <img className="rounded-base w-full" src={productimage + items.image} alt="product image" />
+                                    <img className="rounded-base w-full" src={items.image} alt="product image" />
                                 </Link>
                                 <div className='p-2 mt-3 flex flex-col gap-3 items-center'>
                                     <h2 className='text-gray-500'>{items.sub_sub_category_ids?.map(i=>i.name)}</h2>
@@ -178,14 +174,14 @@ export default function UpsellingProducts() {
                                                 wishlistcartitems.find((v)=>v._id==items._id) ?
                                                 <FaHeart className='text-red-500 text-lg'/>
                                                 :
-                                                <FaRegHeart onClick={()=>AddToWishlist(productimage,items)} className='text-lg text-black'/>
+                                                <FaRegHeart onClick={()=>AddToWishlist(items)} className='text-lg text-black'/>
                                             }
                                         </div>
                                         {
                                             cartitems.find((cartitem) => cartitem._id == items._id) ?
                                                 <button type="button" onClick={()=>dispatch(deleteCart({_id:items._id}))} className='bg-red-600 lg:text-xl text-sm px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                 :
-                                                <button onClick={() => addToCart(productimage, items)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
+                                                <button onClick={() => addToCart(items)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
                                         }
                                     </div>
                                 </div>

@@ -9,13 +9,11 @@ export default function AddSubSubCategory() {
 
   let navigate = useNavigate();
 
-  let [imagePath, setImagePath] = useState("");
-
-  let [image, setImage] = useState("");
-
   let [subcategories, setsubcategories] = useState([])
 
   let [categories, setCategories] = useState([]);
+
+  let [SubSubCategoryDetails, setSubSubCategoryDetails] = useState("")
 
   useEffect(() => {
     axios
@@ -33,7 +31,7 @@ export default function AddSubSubCategory() {
         toast.error("Something went wrong...!")
       });
   }, []);
-  let [SubSubCategoryDetails, setSubSubCategoryDetails] = useState("")
+
   useEffect(() => {
     if (id) {
       axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/details`, {
@@ -41,9 +39,7 @@ export default function AddSubSubCategory() {
       })
         .then((res) => {
           if (res.data.status == true) {
-            setImagePath(res.data.image_path)
             setSubSubCategoryDetails(res.data._data)
-            setImage(imagePath + res.data._data.image)
           }
           else {
             toast.error("Sub Sub Category details not found");
@@ -54,7 +50,7 @@ export default function AddSubSubCategory() {
           toast.error("Something went wrong...!")
         })
     }
-  }, [id, navigate, imagePath])
+  }, [id, navigate])
 
   useEffect(() => {
     axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-category/view`, {
@@ -74,12 +70,6 @@ export default function AddSubSubCategory() {
       })
 
   }, [])
-
-  let submitimagefile = () => {
-    let fileInput = document.getElementById("image");
-    let file = fileInput.files[0];
-    setImage(URL.createObjectURL(file));
-  };
 
   let url;
   if (id) {
@@ -127,30 +117,6 @@ export default function AddSubSubCategory() {
         </div>
         <form onSubmit={addsubcategoryformsubmit} autoComplete="off">
           <div className="grid grid-cols-2 p-3 col  justify-between gap-2">
-            <div className="">
-              <label>Sub Sub Category Image</label>
-
-              <div class="flex flex-col gap-6 items-center justify-center w-full mt-3">
-                <label class="flex items-center justify-center w-full py-3 border-2 border-gray-300 rounded-lg cursor-pointer">
-                  <input
-                    id="image"
-                    name="image"
-                    onChange={submitimagefile}
-                    type="file"
-                    accept="image/*"
-                  />
-                </label>
-                {image ? (
-                  <img
-                    src={image}
-                    alt="Preview"
-                    className="w-32 h-32 object-cover"
-                  />
-                ) : (
-                  "No Image Selected"
-                )}
-              </div>
-            </div>
             <div className="">
               <div className="">
                 <label htmlFor="SubCategory">Parent Category Name</label>

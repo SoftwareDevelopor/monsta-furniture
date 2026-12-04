@@ -9,7 +9,6 @@ import { toast } from "react-toastify";
 
 export default function ViewProduct() {
   let [products, setproducts] = useState([]);
-  let [image_path, setImagePath] = useState();
   let [searchname, setSearchname] = useState("");
   let [showfilter, setShowFilter] = useState(false);
   let [changestatus, setChangeStatus] = useState(false);
@@ -37,7 +36,6 @@ export default function ViewProduct() {
       .then((res) => {
         if (res.data.status == true) {
           setproducts(res.data._data);
-          setImagePath(res.data.image_path);
           setPage(res.data.paggination.current_page)
           setTotalPages(res.data.paggination.total_pages);
         } else {
@@ -381,7 +379,7 @@ export default function ViewProduct() {
                       </td>
                       <td className="">
                         <img
-                          src={image_path + item.image}
+                          src={item.image}
                           alt="Image"
                           className="w-10 h-10 "
                         />

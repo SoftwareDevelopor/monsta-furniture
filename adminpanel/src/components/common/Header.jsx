@@ -14,7 +14,9 @@ export default function Header() {
     let { token } = useContext(usercontext)
 
     let route = useNavigate()
-    let [imagepath, setimage] = useState("")
+
+    let [user,setuser]=useState({})
+
     useEffect(() => {
         axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/user/view-profile`, {}, {
             headers: {
@@ -24,11 +26,10 @@ export default function Header() {
             .then((res) => {
                 if (res.data.status == true) {
                     toast.success(res.data.msg)
-                    setimage(res.data.image_path + res.data._data.image)
+                    setuser(res.data._data)
                 }
                 else {
                     toast.warning(res.data.msg)
-                    setimage("")
                 }
             }).catch(() => {
                 toast.error("Something went wrong...!")
@@ -56,8 +57,8 @@ export default function Header() {
 
             <div className='flex items-center gap-4 relative group'>
                 {
-                    imagepath != "" ?
-                        <img src={imagepath} alt="Logo" className='w-[30px] h-[30px] rounded-full' />
+                    user != {} ?
+                        <img src={user?.image} alt="Logo" className='w-[30px] h-[30px] rounded-full' />
                         :
                         <p className='text-sm font-semibold text-black'>Hey User !</p>
                 }

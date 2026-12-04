@@ -24,10 +24,6 @@ const subcategoryShema = new mongoose.Schema({
     type: String,
     default: "",
   },
-  image: {
-    type: String,
-    default: "",
-  },
   status: {
     type: Boolean,
     default: true,

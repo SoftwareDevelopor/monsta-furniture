@@ -8,6 +8,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import Leaflet from 'leaflet'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markershadow from 'leaflet/dist/images/marker-shadow.png'
+import { config } from '../../../configUtils/config'
 
 let defaultLocation = Leaflet.icon({
   iconUrl: markerIcon,
@@ -32,7 +33,6 @@ export default function CompanyProfile() {
   let [preview, setpreview] = useState("")
   let { setcompany } = useContext(usercontext)
   let [companydetails, setcompanydetails] = useState({})
-  let [imagePath, setimagePath] = useState("")
   let [position, setposition] = useState([20, 80])
   let [marker, setMarkers] = useState([])
 
@@ -63,14 +63,16 @@ export default function CompanyProfile() {
     }
   ]
 
-  const ByteSize = 1024
-
-  let changelogo = (e) => {
-    let logosize = e.target.files[0].size
-    if ((50 * ByteSize) < logosize < (120 * 1024)) {
-      setimage(e.target.files[0])
+  let changelogo = async(e) => {
+    let file=e.target.files[0]
+    try {
+      const compressedfile=await config(file)
+      setimage(compressedfile)
+      setpreview(URL.createObjectURL(file))
+    } catch (error) {
+      console.error(error)
+      alert("Image Compression Failed..!")
     }
-    setpreview(URL.createObjectURL(e.target.files[0]))
   }
 
   useEffect(() => {
@@ -80,7 +82,6 @@ export default function CompanyProfile() {
       if (response.data.status == true) {
         toast.success(response.data.msg)
         setcompanydetails(response.data._data)
-        setimagePath(response.data.imagepath)
         console.log(response.data._data)
       }
       else {
@@ -103,7 +104,7 @@ export default function CompanyProfile() {
   let createcompany = (e) => {
     e.preventDefault()
     let website = e.target.company_website.value.trim()
-    if (image || website.startsWith('https://')) {
+    if (website.startsWith('https://')) {
       axios.post(apiurl, e.target)
         .then((response) => {
           if (response.data.status == true) {
@@ -120,7 +121,6 @@ export default function CompanyProfile() {
         })
     }
     else {
-      alert("Company Logo Size should be from 50KB to 120KB. Please reduce the company logo size.")
       toast.info("Please be sure your website starts with https://")
     }
   }
@@ -178,12 +178,12 @@ export default function CompanyProfile() {
               {
                 preview ?
                   <figure className='max-w-[200px] p-3  border border-gray-100'>
-                    <img src={preview} alt={image.name} className='w-full rounded-xl' />
+                    <img src={preview} alt={image.name} className='w-full rounded-lg' />
                   </figure>
                   :
                   name &&
                   <figure className='max-w-[200px] p-3  border border-gray-100'>
-                    <img src={imagePath + companydetails?.company_logo} alt={companydetails?.company_logo} className='w-full rounded-xl' />
+                    <img src={companydetails?.company_logo} alt={"Company Logo"} title='Company Logo' className='w-full rounded-lg' />
                   </figure>
               }
             </div>

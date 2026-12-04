@@ -2,11 +2,11 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'react-toastify'
+import { config } from '../../../configUtils/config'
 
 export default function AddTestimonial() {
   let { id } = useParams()
   let route = useNavigate()
-  let [imagepath, setimagepath] = useState("")
   let [image, setimage] = useState("")
   let [preview, setpreview] = useState("")
   let [testimonial, settestimonial] = useState({})
@@ -16,7 +16,6 @@ export default function AddTestimonial() {
         if (response.data.status == true) {
           toast.success(response.data.msg)
           settestimonial(response.data._data)
-          setimagepath(response.data.imagePath)
         }
         else {
           toast.info(response.data.msg)
@@ -26,14 +25,23 @@ export default function AddTestimonial() {
         toast.error("Something went wrong...!")
       })
   }, [id])
-  let handlechangeimage = (e) => {
-    if (e.target.files[0].size <= 150000) {
-      setimage(e.target.files[0])
+  let handlechangeimage = async (e) => {
+    // if (e.target.files[0].size <= 150000) {
+    //   setimage(e.target.files[0])
+    // }
+    // else {
+    //   setimage("")
+    // }
+    // setpreview(URL.createObjectURL(e.target.files[0]))
+    const file = e.target.files[0]
+    try {
+      const compressedfile = await config(file)
+      setimage(compressedfile)
+      setpreview(file)
+    } catch (error) {
+      console.error(error)
+      alert("Image Compression Failed...!")
     }
-    else {
-      setimage("")
-    }
-    setpreview(URL.createObjectURL(e.target.files[0]))
   }
   var apiurl
   if (id) {
@@ -45,23 +53,19 @@ export default function AddTestimonial() {
 
   let handleSubmitTestimonial = (e) => {
     e.preventDefault()
-    if (image) {
-      axios.post(apiurl, e.target)
-        .then((response) => {
-          if (response.data.status == true) {
-            toast.success(response.data.msg)
-            route('/Testimonial/view')
-          }
-          else {
-            toast.info(response.data.msg)
-          }
-        }).catch(() => {
-          toast.error("Something went wrong...!")
-        })
-    }
-    else{
-      alert("Please reduce the image size i.e. image size<=150KB")
-    }
+    axios.post(apiurl, e.target)
+      .then((response) => {
+        if (response.data.status == true) {
+          toast.success(response.data.msg)
+          route('/Testimonial/view')
+        }
+        else {
+          toast.info(response.data.msg)
+        }
+      }).catch(() => {
+        toast.error("Something went wrong...!")
+      })
+
   }
 
   return (
@@ -97,7 +101,7 @@ export default function AddTestimonial() {
                 <img src={preview} alt={image.name} title={image.name} className='my-3' />
                 :
                 id &&
-                <img src={imagepath + testimonial?.image} alt={testimonial?.image} title={testimonial?.image} className='my-3' />
+                <img src={testimonial?.image} alt={"Testimonial Image"} title={"Testimonial Image"} className='my-3' />
             }
           </div>
           <div className="">
@@ -108,7 +112,7 @@ export default function AddTestimonial() {
             <div className="">
               <label htmlFor="Testimonial Description">Description</label>
               <textarea type="text" className='w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3' name="description" id="" placeholder='Description..' defaultValue={testimonial?.description}></textarea>
-              
+
             </div>
 
             <div className="">
@@ -122,7 +126,7 @@ export default function AddTestimonial() {
 
             <div className="">
               <label htmlFor="Testimonial Message">Designation</label>
-              <input name="designation" defaultValue={testimonial?.designation} className='w-full text-gray-400 shadow-sm rounded-lg border p-2 my-3 resize-none' id=""/>
+              <input name="designation" defaultValue={testimonial?.designation} className='w-full text-gray-400 shadow-sm rounded-lg border p-2 my-3 resize-none' id="" />
             </div>
           </div>
 

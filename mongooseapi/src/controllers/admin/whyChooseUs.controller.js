@@ -16,12 +16,6 @@ exports.create = async (request, response) => {
         response.send(obj)
     }
 
-    if (request.body) {
-        if (request.file) {
-            savedata.image = request.file.filename
-        }
-    }
-
     try {
 
         const insertdata = new whyChooseUsModal(savedata)
@@ -29,7 +23,6 @@ exports.create = async (request, response) => {
             const output = {
                 status: true,
                 msg: "Record Inserted...!",
-                image_path: process.env.WHY_CHOOSE_US_BASE_API_URL,
                 _data: result,
             };
             response.send(output);
@@ -37,7 +30,8 @@ exports.create = async (request, response) => {
             const output = {
                 status: false,
                 msg: "Something went wrong...!",
-                _data: error,
+                _data: null,
+                errormsg:error
             };
             response.send(output);
         });
@@ -110,7 +104,6 @@ exports.view = async (request, response) => {
                     status: true,
                     msg: "Record found...!",
                     _data: result,
-                    imagePath: process.env.WHY_CHOOSE_US_BASE_API_URL,
                     pagination: {
                         total_page: total_pages,
                         totalRecords: total_records,
@@ -164,7 +157,6 @@ exports.update = async (request, response) => {
             };
             response.send(output);
         });
-
 }
 
 exports.changeStatus = async (request, response) => {
@@ -208,7 +200,6 @@ exports.details = async (request, response) => {
                 status: true,
                 msg: "Record found Successfully...!",
                 _data: result,
-                imagepath: process.env.WHY_CHOOSE_US_BASE_API_URL
             }
             response.send(obj)
         }).catch((error) => {

@@ -225,7 +225,7 @@ let emailordertempl = (order) => {
     const orderDate = new Date(order.order_date).toLocaleDateString("en-IN");
     const orderUrl = `${process.env.WEBSITE_FRONTEND_URL}my-dashboard/#orders`;
     const productRows = (order.product_info).map((item) => {
-        const imageUrl = `${item.imagepath}${item.image}`;
+        const imageUrl = `${item.image}`;
         return `
             <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px;">
                 <img src="${escapeHtml(imageUrl)}" alt="" style="width: 50px; height: auto;" />

@@ -26,8 +26,6 @@ export default function AdminProfile() {
 
     let [companydetails, setcompanydetails] = useState({})
 
-    let [imagePath, setimagePath] = useState("")
-
     useEffect(() => {
         axios.post(`${import.meta.env.VITE_API_BASE_URL}api/admin/company-profile/view-company-profile`, {
             name: company?.name
@@ -35,7 +33,6 @@ export default function AdminProfile() {
             if (response.data.status == true) {
                 toast.success(response.data.msg)
                 setcompanydetails(response.data._data)
-                setimagePath(response.data.imagepath)
             }
             else {
                 toast.info(response.data.msg)
@@ -146,7 +143,7 @@ export default function AdminProfile() {
 
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 relative z-10">
                                     <figure className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden shadow-md shrink-0">
-                                        <img src={imagePath + companydetails?.company_logo} alt="Company Logo" className="w-full h-full object-cover" />
+                                        <img src={companydetails?.company_logo} alt="Company Logo" className="w-full h-full object-cover" />
                                     </figure>
 
                                     <div className="space-y-1.5 flex-1">

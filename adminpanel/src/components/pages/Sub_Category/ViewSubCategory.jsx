@@ -19,7 +19,6 @@ export default function ViewSubCategory() {
   let [subcategories, setSubCategories] = useState([]);
   let [parentcategory, setParentCategory] = useState("");
   let [searchitem, setSearchItem] = useState("");
-  let [imagePath, setImagePath] = useState("");
   let [parentcategories, setParentCategories] = useState([]);
 
   useEffect(() => {
@@ -50,7 +49,6 @@ export default function ViewSubCategory() {
       .then((res) => {
         if (res.data.status == true) {
           setSubCategories(res.data._data);
-          setImagePath(res.data.image_path);
           setTotalPages(res.data.paggination.total_pages || 1);
           setPage(res.data.paggination.current_page);
           toast.success(res.data.msg);
@@ -164,9 +162,8 @@ export default function ViewSubCategory() {
       </h3>
 
       <div
-        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${
-          activefilter ? "block" : "hidden"
-        }`}
+        className={`rounded-lg border border-gray-300 px-5 py-5 max-w-[1220px] mx-auto mt-10 block ${activefilter ? "block" : "hidden"
+          }`}
       >
         <form
           className="grid grid-cols-[40%_35%_5%] gap-[1%] items-center "
@@ -198,7 +195,7 @@ export default function ViewSubCategory() {
             id="simple-search"
             className="border border-gray-300 focus:border-gray-500 focus:ring-gray-500 text-sm rounded-lg block w-full p-3  "
             placeholder="Search Sub Category..."
-      
+
           />
 
           <button
@@ -248,7 +245,7 @@ export default function ViewSubCategory() {
                 onChange={checkeddAll}
                 checked={
                   checkedvalue.length === subcategories.length &&
-                  subcategories.length > 0
+                    subcategories.length > 0
                     ? "checked"
                     : ""
                 }
@@ -263,7 +260,6 @@ export default function ViewSubCategory() {
 
             <ul className="grid grid-cols-5 text-md gap-7 col justify-between items-center">
               <li>Sub Category Name</li>
-              <li>Image</li>
               <li>Order</li>
               <li>Status</li>
               <li>Action</li>
@@ -292,13 +288,6 @@ export default function ViewSubCategory() {
 
                   <ul className="grid grid-cols-5 text-md capitalize">
                     <li>{item.name}</li>
-                    <li>
-                      <img
-                        src={imagePath + item.image}
-                        alt="Sub Category Image"
-                        className="w-16 h-16 object-cover rounded-full cursor-pointer"
-                      />
-                    </li>
                     <li>{item.order}</li>
                     <li>
                       <button

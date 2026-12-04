@@ -11,10 +11,9 @@ export default function BestSellingProducts({ bestsellingproducts, productimage 
     let cartitems = useSelector((store) => store.cart.cart)
     let wishlistitems = useSelector((store) => store.wishlist.wishlist)
 
-    let addToCart = (imagepath, product) => {
-        let { _id, image, name, sell_price,slug, estimate_delivery_days } = product
+    let addToCart = (product) => {
+        let { _id, image, name, sell_price, slug, estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             _id,
             name,
             image,
@@ -25,10 +24,9 @@ export default function BestSellingProducts({ bestsellingproducts, productimage 
         }
         dispatch(addtocart({ cart: cartobj }))
     }
-    let addToWishlist = (imagepath, product) => {
+    let addToWishlist = (product) => {
         let { _id, image, name, sell_price, stocks } = product
         let wishlistcartobj = {
-            imagepath,
             _id,
             image,
             name,
@@ -43,11 +41,11 @@ export default function BestSellingProducts({ bestsellingproducts, productimage 
             {
                 bestsellingproducts && bestsellingproducts.length > 0 &&
                 bestsellingproducts.map((item) => {
-
+                    console.log(item)
                     return (
                         <div key={item._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
                             <Link href={`/product-details/${item.slug}`}>
-                                <img className="rounded-base w-full  " src={productimage + item.image} alt="product image" />
+                                <img className="rounded-base w-full  " src={item.image} alt="product image" />
                             </Link>
                             <div className='p-2 flex flex-col gap-3 items-center'>
                                 <h2 className='text-gray-500'>{item?.sub_sub_category_ids?.map(subsubitem => subsubitem.name)}</h2>
@@ -64,8 +62,8 @@ export default function BestSellingProducts({ bestsellingproducts, productimage 
                                         {
                                             wishlistitems.find((v) => v._id == item._id) ?
                                                 <FaHeart className='text-red-500 text-2xl' />
-                                            :
-                                            <FaRegHeart onClick={() => addToWishlist(productimage, item)} className='text-black text-2xl' />
+                                                :
+                                                <FaRegHeart onClick={() => addToWishlist(item)} className='text-black text-2xl' />
                                         }
 
                                     </div>
@@ -73,7 +71,7 @@ export default function BestSellingProducts({ bestsellingproducts, productimage 
                                         cartitems.find((cartitem) => cartitem._id == item._id) ?
                                             <button type="button" onClick={() => dispatch(deleteCart({ _id: item._id }))} className='bg-red-600 lg:text-xl text-sm px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                             :
-                                            <button onClick={() => addToCart(productimage, item)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
+                                            <button onClick={() => addToCart(item)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
                                     }
                                 </div>
                             </div>

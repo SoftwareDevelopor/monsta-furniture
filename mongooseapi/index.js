@@ -1,9 +1,10 @@
-const bodyParser = require("body-parser");
+
 const express = require("express");
 const server = express();
 const mongoose = require("mongoose");
 const cors = require('cors');
 require('dotenv').config()
+const bodyParser = require("body-parser");
 
 server.use(bodyParser.json())
 server.use(express.json())
@@ -23,16 +24,6 @@ server.get('/', (req, res) => {
   }
   res.send(obj)
 })
-
-server.use('/upload/categories', express.static('upload/categories'))
-server.use('/upload/sub-categories', express.static('upload/sub-categories'))
-server.use('/upload/sub-sub-categories', express.static('upload/sub-sub-categories'))
-server.use('/upload/product', express.static('upload/products'))
-server.use('/upload/users', express.static('upload/users'))
-server.use('/upload/slider', express.static('upload/slider'))
-server.use('/upload/why-choose-us/image', express.static('upload/why-choose-us/image'))
-server.use('/upload/testimonial', express.static('upload/testimonial'))
-server.use('/upload/company-profile-image', express.static('upload/company-profile-image'))
 
 //Admin Routes
 require('./src/routes/admin/color.routes.js')(server)

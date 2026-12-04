@@ -12,7 +12,6 @@ exports.viewWebsiteCompanyProfile = async (request, response) => {
                     status: true,
                     msg: "This company is available...!",
                     _data: result,
-                    imagepath: process.env.COMPANY_PROFILE_ADMIN_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

@@ -25,9 +25,6 @@ exports.create = async (request, response) => {
   });
   saveData.slug = await generateSlugName(subcategorymodal, slug)
 
-  if (request.file) {
-    saveData.image = request.file.filename;
-  }
   try {
     const insertdata = new subcategorymodal(saveData);
     await insertdata
@@ -138,7 +135,6 @@ exports.view = async (request, response) => {
             total_pages: total_pages,
             current_page: request.body.page || 1,
           },
-          image_path: process.env.SUB_CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(obj);
@@ -163,9 +159,6 @@ exports.view = async (request, response) => {
 
 exports.update = async (request, response) => {
   let saveData = request.body;
-  if (request.file) {
-    saveData.image = request.file.filename;
-  }
   await subcategorymodal
     .updateOne(
       {
@@ -266,7 +259,6 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: process.env.SUB_CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);

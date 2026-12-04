@@ -1,25 +1,9 @@
 const express = require("express")
-const multer = require("multer")
 const { createCompany, CompanyDetails, updateCompanyDetails, CompanyStatus, destroyCompany } = require("../../controllers/admin/comapny-profile.controller");
+const createfolder = require("../../config/multer");
 const routes = express.Router()
-const uploads=multer({
-    dest: "upload/company-profile-image"
-})
-const path=require("path")
+const upload=createfolder("company-profile-image")
 module.exports = (server) => {
-
-    const storage = multer.diskStorage({
-        destination: function (req, file, cb) {
-            cb(null, 'upload/company-profile-image')
-        },
-        filename: function (req, file, cb) {
-            const uniqueSuffix = Math.random().toString(36).substring(2, 8);
-            let imagepath = path.extname(file.originalname);
-            cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
-        }
-    })
-
-    const upload = multer({ storage: storage });
 
     routes.post("/create-company-profile", upload.single("company_logo"), createCompany)
 

@@ -10,7 +10,6 @@ export default function Footer() {
   let [company, setcompany] = useState({})
 
   let [topratedroducts, settopratedproducts] = useState([])
-  let [productimage, setproductimage] = useState("")
   // let [length] = useState([0, 1, 2, 4, 5, 7, 54, 51, 45])
 
   useEffect(() => {
@@ -33,7 +32,6 @@ export default function Footer() {
       .then((response) => {
         if (response.data.status == true) {
           settopratedproducts(response.data._data)
-          setproductimage(response.data.imagePath)
         }
         else {
           settopratedproducts([])
@@ -54,32 +52,6 @@ export default function Footer() {
   // Footer.jsx:50 b=  1
   // Footer.jsx:49 a=  4
   // Footer.jsx:50 b=  1
-  // Footer.jsx:49 a=  4
-  // Footer.jsx:50 b=  2
-  // Footer.jsx:49 a=  5
-  // Footer.jsx:50 b=  2
-  // Footer.jsx:49 a=  5
-  // Footer.jsx:50 b=  4
-  // Footer.jsx:49 a=  7
-  // Footer.jsx:50 b=  2
-  // Footer.jsx:49 a=  7
-  // Footer.jsx:50 b=  5
-  // Footer.jsx:49 a=  54
-  // Footer.jsx:50 b=  4
-  // Footer.jsx:49 a=  54
-  // Footer.jsx:50 b=  7
-  // Footer.jsx:49 a=  51
-  // Footer.jsx:50 b=  4
-  // Footer.jsx:49 a=  51
-  // Footer.jsx:50 b=  7
-  // Footer.jsx:49 a=  51
-  // Footer.jsx:50 b=  54
-  // Footer.jsx:49 a=  45
-  // Footer.jsx:50 b=  5
-  // Footer.jsx:49 a=  45
-  // Footer.jsx:50 b=  54
-  // Footer.jsx:49 a=  45
-  // Footer.jsx:50 b=  51
   //     })
   //   }
 
@@ -144,7 +116,7 @@ export default function Footer() {
               <h1 className='font-bold text-2xl mb-3'>My Account</h1>
               <ul className='grid gap-2 flex-col'>
                 <li className='text-gray-500'><Link href={'/my-dashboard'}>My Dashboard</Link></li>
-                <li className='text-gray-500'>Wishlist</li>
+                <li className='text-gray-500'><Link href={'/wishlist'}>Wishlist</Link></li>
                 <li className='text-gray-500'><Link href={'/cart'}>Cart</Link></li>
                 <li className='text-gray-500'><Link href={'/checkout'}>Checkout</Link></li>
               </ul>
@@ -160,7 +132,7 @@ export default function Footer() {
                     return (
 
                       <Link key={toprateditem._id} href={`/product-details/${toprateditem?.slug}`} className="flex items-center bg-neutral-primary-soft p-2 rounded-base shadow-sm w-[350px] h-[120px] gap-3 md:gap-0">
-                        <img className="rounded-base w-[100px]" src={productimage + toprateditem?.image} alt={toprateditem?.image} title={toprateditem?.image} />
+                        <img className="rounded-base w-[100px]" src={toprateditem?.image} alt={"Top Rated Image"} title={"Top Rated Image"} />
                         <div className="flex flex-col justify-between md:p-4 leading-normal">
                           <h5 className="text-base font-light tracking-tight ">{toprateditem?.sub_sub_category_ids.map(v => v.name)}</h5>
                           <p className="text-lg text-[#1c65b3] hover:text-[#c09578] font-semibold playfair-display">{toprateditem?.name}</p>

@@ -120,8 +120,8 @@ export default function Cart() {
                           </td>
                           <td scope="col" className="border p-2 text-center">
                             <img
-                              src={items.imagepath + items.image}
-                              alt={items.image} title={items.image}
+                              src={items.image}
+                              alt={"Product Image"} title={items.name}
                               className="max-w-[120px] mx-auto"
                             />
                           </td>

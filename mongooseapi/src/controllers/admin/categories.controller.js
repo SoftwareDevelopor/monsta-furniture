@@ -26,10 +26,6 @@ exports.create = async (request, response) => {
   });
   saveData.slug = await generateSlugName(categorymodal, slug);
 
-  if (request.file) {
-    saveData.image = request.file.filename;
-  }
-
   try {
     const insertdata = new categorymodal(saveData);
     await insertdata
@@ -38,7 +34,6 @@ exports.create = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Inserted !",
-          image_path: process.env.CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -47,7 +42,8 @@ exports.create = async (request, response) => {
         const output = {
           status: false,
           msg: "Something went wrong",
-          _data: error,
+          _data: null,
+          errormsg: error
         };
         response.send(output);
       });
@@ -156,9 +152,6 @@ exports.view = async (request, response) => {
 
 exports.update = async (request, response) => {
   let saveData = request.body;
-  if (request.file) {
-    saveData.image = request.file.filename;
-  }
   await categorymodal
     .updateOne(
       {
@@ -259,7 +252,6 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: process.env.CATEGORY_BASE_API_URL,
           _data: result,
         };
         response.send(output);

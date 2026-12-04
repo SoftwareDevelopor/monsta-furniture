@@ -15,13 +15,11 @@ export default function AboutUs() {
         slidesPerRow: 1,
     };
     let [testimonial, settestimonial] = useState([])
-    let [productimage, setproductimage] = useState("")
     useEffect(() => {
         axios.post(`${process.env.base_url}api/website/testimonial/view-testimonial`)
             .then((response) => {
                 if (response.data.status == true) {
                     settestimonial(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     settestimonial([])
@@ -43,7 +41,7 @@ export default function AboutUs() {
                                         <div className="flex flex-col items-center text-center my-8 justify-center gap-3">
                                             <p>{item.description}</p>
                                             <figure>
-                                                <img src={productimage + item.image} alt="" />
+                                                <img src={item.image} alt="" />
                                             </figure>
                                             <figcaption>
                                                 {item.name}

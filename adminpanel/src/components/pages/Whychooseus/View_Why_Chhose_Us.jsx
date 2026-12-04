@@ -14,8 +14,6 @@ export default function View_Why_Chhose_Us() {
 
     let [whychooseus, setWhychooseus] = useState([])
 
-    let [imagepath, setimagepath] = useState("")
-
     let [changestatus, setchangestatus] = useState(false)
 
     let [showfilter, setshowfilter] = useState(false)
@@ -38,19 +36,16 @@ export default function View_Why_Chhose_Us() {
             if (response.data.status == true) {
                 toast.success(response.data.msg)
                 setWhychooseus(response.data._data)
-                setimagepath(response.data.imagePath)
                 setTotalPages(response.data.pagination.total_page)
                 setPage(response.data.pagination.page)
             }
             else {
                 toast.warning(response.data.msg)
                 setWhychooseus([])
-                setimagepath("")
             }
         }).catch(() => {
             toast.error("Something went wrong...!")
             setWhychooseus([])
-            setimagepath("")
         })
     }, [title, changestatus, ChangeStatus, page, limit])
 
@@ -208,9 +203,6 @@ export default function View_Why_Chhose_Us() {
                                     Title
                                 </th>
                                 <th scope="col" class=" py-3">
-                                    Image
-                                </th>
-                                <th scope="col" class=" py-3">
                                     Description
                                 </th>
                                 <th scope="col" class=" py-3">
@@ -246,9 +238,6 @@ export default function View_Why_Chhose_Us() {
                                                     }
                                                 />
                                                 {item.title}
-                                            </td>
-                                            <td class=" py-4 ml-3" scope='col'>
-                                                <img src={imagepath + item.image} alt="" className='w-25 rounded-lg' />
                                             </td>
                                             <td class=" py-4" scope='col'>
                                                 {item.description?.length >= 30 ? item.description.substring(0, 35) + "..." : item.description}

@@ -24,7 +24,7 @@ exports.createTestimonial = async (request, response) => {
 
     let data = request.body
     if (request.file) {
-        data.image = request.file.filename
+        data.image = request.file.path
     }
 
     try {
@@ -113,7 +113,6 @@ exports.viewTestimonial = async (request, response) => {
                     page: current_page,
                     total_record: total_records,
                 },
-                imagePath: process.env.TESTIMONIAL_BASE_API_URL
             }
             response.send(obj)
         }).catch(() => {
@@ -139,7 +138,7 @@ exports.viewTestimonial = async (request, response) => {
 exports.updateTestimonial = async (request, response) => {
     let data = request.body
     if (request.file) {
-        data.image = request.file.filename
+        data.image = request.file.path
     }
     try {
         await TestimonialModel.updateOne(
@@ -184,7 +183,6 @@ exports.detailsTestimonial = async (request, response) => {
                     status: true,
                     msg: "Testimonial found Successfully...!",
                     _data: result,
-                    imagePath: process.env.TESTIMONIAL_BASE_API_URL,
                 }
                 response.send(obj)
             }).catch(() => {

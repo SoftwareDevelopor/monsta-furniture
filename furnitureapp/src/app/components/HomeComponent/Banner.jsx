@@ -20,22 +20,18 @@ export default function Banner() {
     };
 
     let [sliders, setsliders] = useState([])
-    let [imagepath, setimagepath] = useState("")
 
     useEffect(() => {
         axios.post(`${process.env.base_url}api/website/slider/view`)
             .then((response) => {
                 if (response.data.status) {
-                    setimagepath(response.data.imagepath)
                     setsliders(response.data._data)
                 }
                 else {
                     setsliders([])
-                    setimagepath("")
                 }
             }).catch(() => {
                 setsliders([])
-                setimagepath("")
             })
     }, [])
 
@@ -49,7 +45,7 @@ export default function Banner() {
                                 return (
 
                                     <div key={id}>
-                                        <img src={imagepath + items?.image} alt={items?.title} title={items.title} className='w-full lg:h-[550px] md:h-[500px] sm:h-[400px]' />
+                                        <img src={items?.image} alt={items?.title} title={items.title} className='w-full lg:h-[550px] md:h-[500px] sm:h-[400px]' />
                                     </div>
                                 )
                             })

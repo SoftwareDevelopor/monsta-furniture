@@ -93,6 +93,7 @@ export default function WishlistComponent() {
                                 </thead>
                                 <tbody>
                                     {wishlistitems.map((items) => {
+                                        console.log(items)
                                         return (
                                             <tr key={items._id} className="bg-white text-center border">
                                                 <td
@@ -103,8 +104,8 @@ export default function WishlistComponent() {
                                                 </td>
                                                 <td scope="col" className="border p-2 text-center">
                                                     <img
-                                                        src={items.imagepath + items.image}
-                                                        alt={items.image} title={items.image}
+                                                        src={items.image}
+                                                        alt={items.name} title={items.name}
                                                         className="max-w-[110px] mx-auto"
                                                     />
                                                 </td>

@@ -238,7 +238,7 @@ export default function CheckoutListingComponents({ count, setcount }) {
                                 {cartobject.map((item, i) => (
                                     <tr key={i} className="border-t">
                                         <td className='px-6 py-4'>
-                                            <img src={item?.imagepath + item?.image} alt="" className='w-[100px]' />
+                                            <img src={item?.image} alt="" className='w-[100px]' />
                                         </td>
                                         <td className="px-6 py-4 font-medium">{item.name}</td>
                                         <td className="px-6 py-4">{item.qty}</td>

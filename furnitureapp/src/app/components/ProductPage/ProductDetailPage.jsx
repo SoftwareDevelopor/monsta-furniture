@@ -16,7 +16,6 @@ export default function ProductDetailPage() {
     let cartitems = useSelector((store) => store.cart.cart)
     let wishlistitem = useSelector((store) => store.wishlist.wishlist)
     let [productdetail, setproductdetail] = useState({})
-    let [productimage, setproductimage] = useState("")
 
     useEffect(() => {
         axios.post(`${process.env.base_url}api/website/products/view-product-details`, {
@@ -24,7 +23,6 @@ export default function ProductDetailPage() {
         }).then((response) => {
             if (response.data.status == true) {
                 setproductdetail(response.data._data)
-                setproductimage(response.data.imagePath)
             }
             else {
                 setproductdetail({})
@@ -34,7 +32,7 @@ export default function ProductDetailPage() {
         })
     }, [productID])
 
-    let AddToCart = (imagepath, product) => {
+    let AddToCart = (product) => {
         let { _id, name, image, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
             _id,
@@ -43,19 +41,17 @@ export default function ProductDetailPage() {
             slug,
             estimate_delivery_days,
             qty:null,
-            imagepath,
             sell_price
         }
         dispatch(addtocart({ cart: cartobj }))
     }
-    let AddToWishlist = (imagepath, product) => {
+    let AddToWishlist = (product) => {
         let { _id, name, sell_price, image, stocks } = product
         let wishlistobj = {
             _id,
             name,
             sell_price,
             stocks,
-            imagepath,
             image
         }
         dispatch(addtowishlist({ wishlist: wishlistobj }))
@@ -104,14 +100,14 @@ export default function ProductDetailPage() {
                         <div className="max-w-[1320px] mx-auto w-full mt-5 p-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-black">
                             <div className="flex items-center justify-center flex-col ">
                                 <div className="relative">
-                                    <img src={productimage + productdetail.image} alt={productdetail.image} title={productdetail.name} className='rounded-lg ' />
+                                    <img src={productdetail.image} alt={productdetail.name} title={productdetail.name} className='rounded-lg ' />
                                     <div className="absolute top-4 flex justify-end items-center right-4 w-full">
                                         {
                                             wishlistitem.find((v) => v._id == productdetail._id) ?
                                                 <FaHeart className='text-red-500 text-lg' />
                                                 :
 
-                                                <FaRegHeart className='text-gray-400 text-2xl' />
+                                                <FaRegHeart className='text-gray-400 text-2xl'  onClick={()=>AddToWishlist(productdetail)}/>
                                         }
                                     </div>
                                 </div>
@@ -119,8 +115,9 @@ export default function ProductDetailPage() {
                                     {
                                         productdetail.images &&
                                         productdetail.images.map((image) => {
+                                            console.log(image)
                                             return (
-                                                <img src={productimage + image} alt={image} title={productdetail.name} className='w-full mt-3 rounded-lg' />
+                                                <img src={image} alt={productdetail.name} title={productdetail.name} className='w-full mt-3 rounded-lg' />
                                             )
                                         })
                                     }
@@ -146,7 +143,7 @@ export default function ProductDetailPage() {
                                         cartitems.find((value) => value._id == productdetail._id) ?
                                             <button type="button" className='py-4 lg:text-lg text-md font-semibold text-white cursor-pointer hover:bg-red-500 lg:w-sm w-3xs bg-red-400 rounded-sm'>Delete Card Item</button>
                                             :
-                                            <button onClick={() => AddToCart(productimage, productdetail)} type="button" className='py-4 lg:text-lg text-md font-semibold text-white cursor-pointer hover:bg-[#956d53] lg:w-sm w-3xs bg-[#c09578] rounded-sm'>Add to Card</button>
+                                            <button onClick={() => AddToCart(productdetail)} type="button" className='py-4 lg:text-lg text-md font-semibold text-white cursor-pointer hover:bg-[#956d53] lg:w-sm w-3xs bg-[#c09578] rounded-sm'>Add to Card</button>
                                     }
                                 </div>
                             </div>

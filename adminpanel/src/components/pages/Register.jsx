@@ -5,6 +5,7 @@ import { useDropzone } from 'react-dropzone'
 import { toast } from 'react-toastify'
 import { usercontext } from '../../MainContext'
 import { BsEyeFill, BsEyeSlash } from 'react-icons/bs'
+import { config } from '../../configUtils/config'
 
 export default function Register() {
 
@@ -16,17 +17,21 @@ export default function Register() {
 
     let { settoken } = useContext(usercontext)
 
-    let [password,setpassword]=useState(false)
+    let [password, setpassword] = useState(false)
 
-    const onDrop = (acceptedFiles) => {
+    const onDrop = async (acceptedFiles) => {
         if (acceptedFiles.length > 0) {
             const file = acceptedFiles[0]
-            setBannerFile(file);
-            const reader = new FileReader();
-            reader.onload = () => {
-                setPreview(reader.result);
-            };
-            reader.readAsDataURL(file);
+            if (file.size > (100 * 1024)) {
+                const compressedfile = await config(file)
+                setBannerFile(compressedfile);
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    setPreview(reader.result);
+                };
+                reader.readAsDataURL(compressedfile);
+            }
         }
     };
 
@@ -43,9 +48,9 @@ export default function Register() {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
                     settoken(response.data.token)
-                    if(window.confirm("Are you want to register the new company")){
-                        navigate('/company-profile')    
-                    }else{
+                    if (window.confirm("Are you want to register the new company")) {
+                        navigate('/company-profile')
+                    } else {
                         navigate('/')
                     }
                 } else {
@@ -62,7 +67,7 @@ export default function Register() {
         <>
 
             <div className='flex flex-col mt-8 gap-5 justify-center items-center mx-auto'>
-                <img src="./logo.png" alt="Monsta Furniture" className='max-w-[150px] w-full'/>
+                <img src="./logo.png" alt="Monsta Furniture" className='max-w-[150px] w-full' />
                 <div className='flex justify-center items-center shadow-lg'>
                     <div className='bg-white rounded px-8 pt-6 pb-8 mb-4'>
                         <h1 className='text-2xl font-bold text-center mb-4'>Sign in to your account</h1>

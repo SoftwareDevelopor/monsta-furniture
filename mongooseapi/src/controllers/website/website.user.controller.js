@@ -37,7 +37,7 @@ exports.registerUser = async (req, res) => {
 
   // If multer stored a file, attach filename to the data to save
   if (req.file) {
-    data.image = req.file.filename;
+    data.image = req.file.path
   }
 
 
@@ -49,7 +49,6 @@ exports.registerUser = async (req, res) => {
       status: true,
       msg: "Register User !",
       token: token,
-      image_path: process.env.USER_BASE_API_URL,
       _data: result,
     };
     return res.send(output);
@@ -61,7 +60,7 @@ exports.registerUser = async (req, res) => {
     const output = {
       status: false,
       msg: "Something went wrong",
-      _data: error,
+      _data: null,
       errorMsg: errormessages,
     };
     return res.send(output);
@@ -94,7 +93,6 @@ exports.loginUser = async (req, res) => {
         status: true,
         msg: "Login Successfully !",
         token: token,
-        image_path: process.env.USER_BASE_API_URL,
         _data: existingEmail,
       });
     } else {
@@ -132,7 +130,6 @@ exports.viewProfileUser = async (req, res) => {
     const output = {
       status: true,
       msg: "User profile data",
-      image_path: process.env.USER_BASE_API_URL,
       _data: userData,
     };
     return res.send(output);
@@ -186,7 +183,6 @@ exports.viewAllProfileUser = async (request, response) => {
         total_pages: total_pages,
         current_page: request.body.page || 1,
       },
-      image_path: process.env.USER_BASE_API_URL
     }
 
     return response.send(obj)
@@ -226,7 +222,7 @@ exports.updateProfileUser = async (request, response) => {
     }
     const updatedata = request.body;
     if (request.file) {
-      updatedata.image = request.file.filename;
+      updatedata.image = request.file.path
     }
 
     let userupdatedata = await userModel.updateOne(
@@ -241,7 +237,6 @@ exports.updateProfileUser = async (request, response) => {
     const result = {
       _status: true,
       msg: "Profile updated successfully",
-      image_path: process.env.USER_BASE_API_URL,
       _data: userupdatedata,
     };
     response.send(result);

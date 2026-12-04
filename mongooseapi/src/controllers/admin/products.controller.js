@@ -5,7 +5,7 @@ const subsubcategory = require("../../models/SubSubCategory.js");
 const material = require("../../models/Material.js");
 const color = require("../../models/Color.js");
 const subcategory = require("../../models/SubCategory.js");
-const mongoose = require("mongoose")
+
 require("dotenv").config()
 
 let generateSlugName = async (Modal, Slug) => {
@@ -32,10 +32,10 @@ exports.create = async (request, response) => {
   saveData.slug = await generateSlugName(productmodal, slug);
 
   if (request.files && request.files.image) {
-    saveData.image = request.files.image[0];
+    saveData.image = request.files.image[0].path;
   }
   if (request.files && request.files.images) {
-    saveData.images = request.files.images.map((file) => file);
+    saveData.images = request.files.images.map((file) => file.path);
   }
   try {
 
@@ -122,7 +122,6 @@ exports.create = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Inserted !",
-          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -219,7 +218,6 @@ exports.view = async (request, response) => {
             total_pages: total_pages,
             current_page: current_page,
           },
-          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(obj);
@@ -258,10 +256,10 @@ exports.update = async (request, response) => {
   saveData.slug = await generateSlugName(productmodal, slug);
 
   if (request.files && request.files.image) {
-    saveData.image = request.files.image[0];
+    saveData.image = request.files.image[0].path;
   }
   if (request.files && request.files.images) {
-    saveData.images = request.files.images.map((file) => file);
+    saveData.images = request.files.images.map((file) => file.path);
   }
 
   await productmodal
@@ -391,7 +389,6 @@ exports.details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -427,7 +424,6 @@ exports.product_details = async (request, response) => {
         const output = {
           status: true,
           msg: "Record Fetched !",
-          image_path: process.env.PRODUCT_BASE_API_URL,
           _data: result,
         };
         response.send(output);
@@ -435,7 +431,7 @@ exports.product_details = async (request, response) => {
         const output = {
           status: false,
           msg: "No Record found !",
-          _data: result,
+          _data: null,
         };
         response.send(output);
       }

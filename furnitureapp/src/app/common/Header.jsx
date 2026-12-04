@@ -29,8 +29,6 @@ export default function Header() {
 
     let [inputvisible, setinputvisible] = useState(false)
 
-    let [companylogo, setcompanylogo] = useState("")
-
     let [company, setcompany] = useState({})
 
     let [categories, setcategories] = useState([])
@@ -75,7 +73,6 @@ export default function Header() {
             name: "Monsta Furniture"
         }).then((response) => {
             if (response.data.status == true) {
-                setcompanylogo(response.data.imagepath)
                 setcompany(response.data._data)
             }
             else {
@@ -171,7 +168,7 @@ export default function Header() {
                 <div className="py-4 border-b border-gray-200 bg-white md:block hidden" >
                     <div className="max-w-[1320px] px-2 mx-auto flex justify-between items-center">
                         <Link href="/" className='font-bold text-gray-800'>
-                            <img src={companylogo + company.company_logo} className='h-20' alt="" />
+                            <img src={company.company_logo} className='h-20' alt="" />
                         </Link>
                         <div className="flex gap-2 items-center justify-between text-black">
                             <>
@@ -211,7 +208,7 @@ export default function Header() {
                 <div className="py-4 border-b border-gray-200 bg-white md:hidden block"  >
                     <div className="w-full mx-auto flex justify-between items-center">
                         <Link href="/" className='font-bold text-gray-800'>
-                            <img src={companylogo + company.company_logo} className='h-20' alt="" />
+                            <img src={company.company_logo} className='h-20' alt="" />
                         </Link>
                         <div className="flex gap-2 items-center justify-between text-black">
                             <>

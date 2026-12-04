@@ -16,7 +16,6 @@ export default function Tabing() {
     let [newarrival, setnewarrival] = useState([])
     let [onsale, setonsale] = useState([])
     let [changeContent, setChangeContent] = useState(1)
-    let [productimage, setproductimage] = useState("")
     let content = null
 
     useEffect(() => {
@@ -24,7 +23,6 @@ export default function Tabing() {
             .then((response) => {
                 if (response.data.status == true) {
                     setfeatured(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     setfeatured([])
@@ -39,7 +37,6 @@ export default function Tabing() {
             .then((response) => {
                 if (response.data.status == true) {
                     setnewarrival(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     setnewarrival([])
@@ -54,7 +51,6 @@ export default function Tabing() {
             .then((response) => {
                 if (response.data.status == true) {
                     setonsale(response.data._data)
-                    setproductimage(response.data.imagePath)
                 }
                 else {
                     setonsale([])
@@ -64,10 +60,9 @@ export default function Tabing() {
             })
     }, [])
 
-    let addToCart = (imagepath, product) => {
+    let addToCart = (product) => {
         let { _id, image, name, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             _id,
             slug,
             estimate_delivery_days,
@@ -79,12 +74,11 @@ export default function Tabing() {
         dispatch(addtocart({ cart: cartobj }))
     }
 
-    let AddToWishlist = (imagepath, product) => {
+    let AddToWishlist = (product) => {
         let { _id, name, image, sell_price, stocks } = product
         let wishlistcartobj = {
             _id,
             name,
-            imagepath,
             image,
             sell_price,
             stocks
@@ -98,10 +92,11 @@ export default function Tabing() {
 
                 {
                     featured.map((items, index) => {
+                        console.log(items)
                         return (
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={productimage + items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
@@ -114,7 +109,7 @@ export default function Tabing() {
                                                 wishlistcartitems.find((v) => v._id == items._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
-                                                    <FaRegHeart className='text-lg' onClick={() => AddToWishlist(productimage, items)} />
+                                                    <FaRegHeart className='text-lg' onClick={() => AddToWishlist(items)} />
                                             }
                                         </span>
                                         {
@@ -122,7 +117,7 @@ export default function Tabing() {
                                                 <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
-                                                <button type='button' onClick={() => addToCart(productimage, items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
+                                                <button type='button' onClick={() => addToCart(items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
                                         }
                                     </div>
                                 </div>
@@ -145,7 +140,7 @@ export default function Tabing() {
 
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={productimage + items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
@@ -158,7 +153,7 @@ export default function Tabing() {
                                                 wishlistcartitems.find((v) => v._id == items._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
-                                                    <FaRegHeart onClick={()=>AddToWishlist(productimage,items)} className='text-lg' />
+                                                    <FaRegHeart onClick={()=>AddToWishlist(items)} className='text-lg' />
                                             }
                                         </span>
                                         {
@@ -166,7 +161,7 @@ export default function Tabing() {
                                                 <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
-                                                <button type='button' onClick={() => addToCart(productimage, items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
+                                                <button type='button' onClick={() => addToCart(items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
                                         }
                                     </div>
                                 </div>
@@ -186,11 +181,9 @@ export default function Tabing() {
                 {
                     onsale.map((items, index) => {
                         return (
-
-
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={productimage + items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
@@ -203,7 +196,7 @@ export default function Tabing() {
                                                 wishlistcartitems.find((v) => v._id == items._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
-                                                    <FaRegHeart onClick={()=>AddToWishlist(productimage,items)} className='text-lg' />
+                                                    <FaRegHeart onClick={()=>AddToWishlist(items)} className='text-lg' />
                                             }
 
                                         </span>
@@ -212,7 +205,7 @@ export default function Tabing() {
                                                 <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
-                                                <button type='button' onClick={() => addToCart(productimage, items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
+                                                <button type='button' onClick={() => addToCart(items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
                                         }
                                     </div>
                                 </div>

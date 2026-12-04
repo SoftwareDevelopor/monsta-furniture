@@ -5,10 +5,6 @@ const whychooseusschema = new mongoose.Schema({
         type: String,
         required: [true, 'Why Choose Us Title must require']
     },
-    image: {
-        type: String,
-        default:""
-    },
     order: {
         type: Number,
         default: 0

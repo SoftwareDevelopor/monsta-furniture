@@ -10,10 +10,9 @@ export default function TopRatedProducts({ topratedroducts, productimage }) {
     let dispatch = useDispatch()
     let cartitems = useSelector((store) => store.cart.cart)
     let wishlistcartitems=useSelector((store)=>store.wishlist.wishlist)
-    let addToCart = (imagepath, product) => {
+    let addToCart = (product) => {
         let { _id, image, name, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             _id,
             slug,
             estimate_delivery_days,
@@ -24,12 +23,11 @@ export default function TopRatedProducts({ topratedroducts, productimage }) {
         }
         dispatch(addtocart({ cart: cartobj }))
     }
-    let AddToWishlist=(imagepath,product)=>{
+    let AddToWishlist=(product)=>{
         let {_id,name,image,sell_price,stocks}=product
         let wishlistcartobj={
             _id,
             name,
-            imagepath,
             image,
             sell_price,
             stocks
@@ -46,7 +44,7 @@ export default function TopRatedProducts({ topratedroducts, productimage }) {
 
                         <div key={item._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
                             <Link href={`/product-details/${item.slug}`}>
-                                <img className="rounded-base w-full  " src={productimage + item.image} alt="product image" />
+                                <img className="rounded-base w-full  " src={item.image} alt="product image" />
                             </Link>
                             <div className='p-2 flex flex-col gap-3 items-center'>
                                 <h2 className='text-gray-500'>{item?.sub_sub_category_ids?.map(subsubitem => subsubitem.name)}</h2>
@@ -64,14 +62,14 @@ export default function TopRatedProducts({ topratedroducts, productimage }) {
                                             wishlistcartitems.find((v)=>v._id==item._id) ?
                                             <FaHeart className='text-red-500 text-lg'/>
                                             :
-                                            <FaRegHeart className='text-lg' onClick={()=>AddToWishlist(productimage,item)}/>
+                                            <FaRegHeart className='text-lg' onClick={()=>AddToWishlist(item)}/>
                                         }
                                     </div>
                                     {
                                         cartitems.find((cartitem) => cartitem._id == item._id) ?
                                             <button onClick={() => addToCart(productimage, item)} type="button" className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'> Delete Cart Item</button>
                                             :
-                                            <button onClick={() => addToCart(productimage, item)} type="button" className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
+                                            <button onClick={() => addToCart(item)} type="button" className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
                                     }
                                 </div>
                             </div>

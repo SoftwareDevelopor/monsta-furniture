@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 import { userDetails } from '@/app/slice/UserSlice';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { useDropzone } from 'react-dropzone';
+import { webConfig } from '@/app/common/ConfigUtils';
 
 export default function LoginRegister() {
 
@@ -23,15 +24,16 @@ export default function LoginRegister() {
     const [bannerFile, setBannerFile] = useState(null);
 
 
-    const onDrop = (acceptedFiles) => {
+    const onDrop = async(acceptedFiles) => {
         if (acceptedFiles.length > 0) {
             const file = acceptedFiles[0]
-            setBannerFile(file);
+            const compressedfile=await webConfig(file)
+            setBannerFile(compressedfile);
             const reader = new FileReader();
             reader.onload = () => {
                 setPreview(reader.result);
             };
-            reader.readAsDataURL(file);
+            reader.readAsDataURL(compressedfile);
         }
     };
 
@@ -87,7 +89,7 @@ export default function LoginRegister() {
                     }))
                 }
             })
-            .catch((error) => {
+            .catch(() => {
                 toast.error("Something went wrong...!")
             })
     }

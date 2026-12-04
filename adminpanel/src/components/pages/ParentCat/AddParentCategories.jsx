@@ -8,8 +8,6 @@ export default function AddParentCategories() {
 
   let navigate = useNavigate();
 
-  let [image, setImage] = useState("");
-
   //this is for print the value in input field to update starts
   let [categorydetail, setCategorydetail] = useState("");
   useEffect(() => {
@@ -21,7 +19,6 @@ export default function AddParentCategories() {
         .then((res) => {
           if (res.data.status == true) {
             setCategorydetail(res.data);
-            setImage(res.data.image_path + res.data._data.image);
           } else {
             toast.error("Category details not found");
             setCategorydetail("");
@@ -32,13 +29,6 @@ export default function AddParentCategories() {
         });
     }
   });
-  //this is for print the value in input field to update ends
-
-  let handleinputImage = () => {
-    let fileInput = document.getElementById("image");
-    let file = fileInput.files[0];
-    setImage(URL.createObjectURL(file));
-  };
 
   let url;
   if (id) {
@@ -80,24 +70,6 @@ export default function AddParentCategories() {
         </div>
         <form action="" onSubmit={formHandleSubmit}>
           <div className="grid grid-cols-2 p-3 col  justify-between gap-2">
-            <div className="">
-              <label>Category Image</label>
-
-              <div className="flex items-center justify-center w-full mt-3 p-3 border">
-                <input
-                  onChange={handleinputImage}
-                  id="image"
-                  type="file"
-                  name="image"
-                  accept="image/*"
-                />
-              </div>
-              {image && (
-                <div className="flex items-center justify-center w-full mt-3 p-3 border">
-                  <img src={image} alt="Preview Image" />
-                </div>
-              )}
-            </div>
             <div className="">
               <div className="">
                 <label>Category Name</label>

@@ -9,7 +9,6 @@ exports.viewAllwebsitetestimonial = async (request, response) => {
                     status: true,
                     msg: "All these testimonials are available...!",
                     _data: result,
-                    imagePath: process.env.TESTIMONIAL_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

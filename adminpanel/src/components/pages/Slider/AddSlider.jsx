@@ -2,6 +2,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'react-toastify'
+import { config } from '../../../configUtils/config'
 
 export default function AddSlider() {
 
@@ -11,16 +12,17 @@ export default function AddSlider() {
     let [preview, setpreview] = useState("")
     let router = useNavigate()
     let [sliderdetail, setsliderdetails] = useState({})
-    let [imagepath, setimagepath] = useState("")
 
-    let handleImageUpload = (e) => {
-        if (e.target.files[0].size <= 1000000) {
-            setimage(e.target.files[0])
+    let handleImageUpload = async (e) => {
+        const file = e.target.files[0]
+        try {
+            const compressdfile = await config(file)
+            setimage(compressdfile)
+            setpreview(file)
+        } catch (error) {
+            console.error(error)
+            alert("Image Compression Failed...!")
         }
-        else {
-            setimage("")
-        }
-        setpreview(URL.createObjectURL(e.target.files[0]))
     }
 
     useEffect(() => {
@@ -31,7 +33,6 @@ export default function AddSlider() {
                 if (response.data.status == true) {
                     toast.success(response.data.msg)
                     setsliderdetails(response.data._data)
-                    setimagepath(response.data.imagepath)
                 }
                 else {
                     toast.info(response.data.msg)
@@ -51,23 +52,19 @@ export default function AddSlider() {
 
     let handleSliderSubmit = (e) => {
         e.preventDefault()
-        if (image) {
-            axios.post(apiurl, e.target)
-                .then((response) => {
-                    if (response.data.status == true) {
-                        toast.success(response.data.msg)
-                        router('/Slider/view')
-                    }
-                    else {
-                        toast.info(response.data.msg)
-                    }
-                }).catch(() => {
-                    toast.error("Somethig went wrong...!")
-                })
-        }
-        else {
-            alert("Image Size must be less than 1MB. Please decrease the image size. Then Upload it...!")
-        }
+        axios.post(apiurl, e.target)
+            .then((response) => {
+                if (response.data.status == true) {
+                    toast.success(response.data.msg)
+                    router('/Slider/view')
+                }
+                else {
+                    toast.info(response.data.msg)
+                }
+            }).catch(() => {
+                toast.error("Somethig went wrong...!")
+            })
+
     }
 
     return (
@@ -104,7 +101,7 @@ export default function AddSlider() {
                                 <img src={preview} alt={image.name} srcSet="" title={image.name} className='' />
                                 :
                                 id &&
-                                <img src={imagepath + sliderdetail?.image} alt={sliderdetail?.image} title={sliderdetail?.image} />
+                                <img src={sliderdetail?.image} alt={"Slider Image"} title={"Slider Image"} />
                         }
                     </div>
 

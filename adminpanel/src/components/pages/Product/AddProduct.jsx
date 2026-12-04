@@ -2,13 +2,12 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
+import { config } from "../../../configUtils/config";
 
 export default function AddProduct() {
   let { id } = useParams();
 
   let navigate = useNavigate();
-
-  let [imagepath, setImagePath] = useState("");
 
   let [categories, setcategories] = useState([]);
 
@@ -81,7 +80,6 @@ export default function AddProduct() {
       });
   }, [page, limit]);
 
-
   useEffect(() => {
     axios
       .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/color/view`, {
@@ -96,7 +94,6 @@ export default function AddProduct() {
       });
   }, [page, limit]);
 
-
   useEffect(() => {
     axios
       .post(`${import.meta.env.VITE_API_BASE_URL}api/admin/sub-sub-category/view-all-sub-sub-categories`)
@@ -108,18 +105,25 @@ export default function AddProduct() {
       });
   }, []);
 
-  let formimage = (e) => {
+  let formimage = async (e) => {
     let file = e.target.files[0];
-    setproductimage(URL.createObjectURL(file));
+    try {
+      const compressedfile = await config(file)
+      setproductimage(URL.createObjectURL(compressedfile))
+    } catch (error) {
+      console.error(error)
+      alert("Image Compression Failed..!")
+    }
   };
 
   let formbackimage = (e) => {
     // Convert FileList to a standard array
     const filesArray = Array.from(e.target.files);
-
-    // Update state with all new files combined with the existing ones
-    setproductBackIamge((prevImages) => [...prevImages, ...filesArray]);
-
+    filesArray.map(async (file)=>{
+      const compressedfile=await config(file)
+      setproductBackIamge((prevImages) => [...prevImages, ...compressedfile]);
+      return compressedfile
+    })
   };
   // console.log(productBackIamge)
   useEffect(() => {
@@ -131,9 +135,8 @@ export default function AddProduct() {
         .then((res) => {
           if (res.data.status == true) {
             setproductdetail(res.data._data);
-            setImagePath(res.data.image_path);
-            setproductdetailimage(imagepath + res.data._data.image);
-            setproductdetailimages(imagepath + res.data._data.images)
+            setproductdetailimage(res.data._data.image);
+            setproductdetailimages(res.data._data.images)
           } else {
             setproductdetail("");
           }
@@ -142,7 +145,7 @@ export default function AddProduct() {
           toast.error("Something went wrong..!")
         });
     }
-  }, [id, imagepath, productdetailimage, productdetailimages]);
+  }, [id, productdetailimage, productdetailimages]);
 
   let url;
   if (id) {

@@ -68,7 +68,6 @@ exports.viewAllWebsiteProducts = async (request, response) => {
                         total_pages: total_pages,
                         current_page: current_page,
                     },
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -98,7 +97,6 @@ exports.productDetail = async (request, response) => {
                     status: true,
                     msg: "Product Found Successfully...!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -128,7 +126,6 @@ exports.findproductsbyupsell = async (request, response) => {
                     status: true,
                     msg: "All these products are upselling..!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -159,7 +156,6 @@ exports.findproductsbytoprated = async (request, response) => {
                     status: true,
                     msg: "All these products are top rated..!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -189,7 +185,7 @@ exports.findproductsbybestselling = async (request, response) => {
                     status: true,
                     msg: "All these best selling products are available...!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
+
                 }
                 response.send(obj)
             }).catch(() => {
@@ -219,7 +215,6 @@ exports.findproductsbyfeatured = async (request, response) => {
                     status: true,
                     msg: "All these featured products are available...!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -249,7 +244,6 @@ exports.findproductsbynewarrivals = async (request, response) => {
                     status: true,
                     msg: "All these new arrivals products are available...!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {
@@ -279,7 +273,6 @@ exports.findproductsbyonsale = async (request, response) => {
                     status: true,
                     msg: "All these onsale products are available...!",
                     _data: result,
-                    imagePath: process.env.PRODUCT_BASE_API_URL
                 }
                 response.send(obj)
             }).catch(() => {

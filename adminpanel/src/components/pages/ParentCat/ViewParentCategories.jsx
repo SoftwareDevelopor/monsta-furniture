@@ -219,7 +219,6 @@ export default function ViewParentCategories() {
             </div>
 
             <ul className="grid grid-cols-4 text-md col justify-between items-center">
-              <li>Image</li>
               <li>Order</li>
               <li>Status</li>
               <li>Action</li>
@@ -252,13 +251,6 @@ export default function ViewParentCategories() {
                   </div>
 
                   <ul className="grid grid-cols-4 text-md col justify-between items-center">
-                    <li>
-                      <img
-                        src={`https://mongooseapi-gg8sdklf4-softwaredevelopors-projects.vercel.app/upload/categories/${categ.image}`}
-                        alt={categ.name}
-                        className="w-20 h-20 rounded-full object-cover"
-                      />
-                    </li>
                     <li>{categ.order}</li>
                     <li>
                       <button

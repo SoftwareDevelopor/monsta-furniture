@@ -4,6 +4,7 @@ import './admin.css'
 import axios from 'axios'
 import { usercontext } from '../../../MainContext'
 import { toast } from 'react-toastify'
+import { config } from '../../../configUtils/config'
 
 export default function AdminProfile() {
 
@@ -14,8 +15,6 @@ export default function AdminProfile() {
   let content = null
 
   let [imagename, setimagename] = useState("")
-
-  let [imagepath, setimagepath] = useState("")
 
   let [image, setimage] = useState("")
 
@@ -31,7 +30,7 @@ export default function AdminProfile() {
         if (res.data.status == true) {
           toast.success(res.data.msg)
           setuser(res.data._data)
-          setimagepath(res.data.image_path + res.data._data.image)
+          console.log(res.data._data)
         }
         else {
           toast.warning(res.data.msg)
@@ -43,9 +42,16 @@ export default function AdminProfile() {
 
   }, [token])
 
-  let changeImage = (e) => {
-    setimage(URL.createObjectURL(e.target.files[0]))
-    setimagename(e.target.files[0].name)
+  let changeImage = async(e) => {
+    const file=e.target.files[0]
+    try {
+      const compressedfile=await config(file)
+      setimage(compressedfile)
+      setimagename(e.target.files[0].name)
+    } catch (error) {
+      console.error(error)
+      alert("Image Compression Failed...!")
+    }
   }
 
   let submiteditedprofile = (e) => {
@@ -171,8 +177,8 @@ export default function AdminProfile() {
       <div className="grid grid-cols-[30%_auto] gap-4 p-8">
         <div className=" rounded-lg flex flex-col justify-between h-[350px] bg-white shadow-lg">
           <div className="flex flex-col items-center justify-center pt-[40px]">
-            <figure className='w-[90px] h-[90px] rounded-full'>
-              <img src={imagepath} alt="" className='w-full h-full rounded-full border' />
+            <figure className='w-[90px] h-[90px] rounded-full border'>
+              {/* <img src={imagepath} alt="" className='w-full h-full rounded-full border' /> */}
             </figure>
             <p>{user?.name}</p>
           </div>

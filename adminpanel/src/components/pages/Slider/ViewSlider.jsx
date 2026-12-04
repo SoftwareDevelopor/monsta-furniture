@@ -12,8 +12,6 @@ export default function ViewSlider() {
 
     let [slider, setslider] = useState([])
 
-    let [imagepath, setimagepath] = useState("")
-
     let [changestatus, setchangestatus] = useState(false)
 
     let [showfilter, setshowfilter] = useState(false)
@@ -38,7 +36,6 @@ export default function ViewSlider() {
                 if (response.data.status == true) {
                     setslider(response.data._data)
                     toast.success(response.data.msg)
-                    setimagepath(response.data.imagePath)
                     setTotalPages(response.data.pagination.total_page)
                     setPage(response.data.pagination.page)
                 }
@@ -233,7 +230,7 @@ export default function ViewSlider() {
                                                 {item.title}
                                             </td>
                                             <td class="py-4" scope='col'>
-                                                <img src={imagepath + item.image} alt="" className='w-30 h-20 rounded-lg' />
+                                                <img src={item.image} alt="" className='w-30 h-20 rounded-lg' />
                                             </td>
                                             <td class=" py-4" scope='col'>{item.order}</td>
                                             <td class=" py-4" scope='col'>

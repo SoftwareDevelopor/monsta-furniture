@@ -1,33 +1,15 @@
 const express = require("express");
-const multer = require("multer");
 const { create, view, update, changeStatus, destroy, details } = require("../../controllers/admin/whyChooseUs.controller.js");
-const path=require("path")
 const route = express.Router();
-const uploads = multer({
-  dest: "upload/why-choose-us/image"
-})
+const multer=require("multer")
+const upload=multer()
 module.exports = (server) => {
 
-  const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-      cb(null, 'upload/why-choose-us/image')
-    },
-    filename: function (req, file, cb) {
-      const uniqueSuffix = Math.random().toString(36).substring(2, 8);
-      let imagepath = path.extname(file.originalname);
-      cb(null, file.fieldname + '-' + uniqueSuffix + imagepath);
-    }
-  })
-
-  const upload = multer({ storage: storage });
-
-  let singleimage = upload.single("image");
-
-  route.post("/create", singleimage, create);
+  route.post("/create", upload.none(), create);
 
   route.post("/view", upload.none(), view);
 
-  route.post("/update/:id", singleimage, update);
+  route.post("/update/:id", upload.none(), update);
 
   route.put("/change-status", upload.none(), changeStatus);
 
