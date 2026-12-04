@@ -7,13 +7,7 @@ export const config = async (file) => {
         useWebWorker: true,
         initialQuality: 0.7,
     }
-    try {
-        if(file.size < (100 * 1024)){
-            const compressfile=await imageCompression(file,options)
-            return compressfile
-        }
-    } catch (error) {
-        console.log(error)
-        throw error
-    }
+
+    const compressfile=await imageCompression(file,options)
+    return compressfile
 }
