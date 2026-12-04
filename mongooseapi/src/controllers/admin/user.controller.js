@@ -13,7 +13,7 @@ exports.register = async (req, res) => {
       _data: [],
     });
   }
-
+  console.log(process.env.CLOUDINARY_CLOUD_NAME, process.env.CLOUDINARY_CLOUD_API_KEY, process.env.CLOUDINARY_CLOUD_SECRET_API_KEY)
   var existingEmail = await userModel.findOne({
     email: req.body.email,
     deleted_at: "",
