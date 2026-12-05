@@ -168,7 +168,7 @@ export default function Header() {
                 <div className="py-4 border-b border-gray-200 bg-white md:block hidden" >
                     <div className="max-w-330 px-2 mx-auto flex justify-between items-center">
                         <Link href="/" className='font-bold text-gray-800'>
-                            <img src={company.company_logo} className='h-20' alt="" />
+                            <img src={company?.company_logo} className='h-20' alt="" />
                         </Link>
                         <div className="flex gap-2 items-center justify-between text-black">
                             <>
@@ -208,7 +208,7 @@ export default function Header() {
                 <div className="py-4 border-b border-gray-200 bg-white md:hidden block"  >
                     <div className="w-full mx-auto flex justify-between items-center">
                         <Link href="/" className='font-bold text-gray-800'>
-                            <img src={company.company_logo} className='h-20' alt="" />
+                            <img src={company?.company_logo} className='h-20' alt="" />
                         </Link>
                         <div className="flex gap-2 items-center justify-between text-black">
                             <>
@@ -259,50 +259,50 @@ export default function Header() {
                                 categories.length > 0 &&
                                 categories.map((category) => {
                                     const matchedSubcategories = subcategory.filter(
-                                        (sub) => sub.parent_category_id === category._id
+                                        (sub) => sub.parent_category_id === category?._id
                                     );
                                     return (
-                                        <li key={category._id} className='flex flex-col gap-0.75 cursor-pointer'>
+                                        <li key={category?._id} className='flex flex-col gap-0.75 cursor-pointer'>
                                             <div className="flex items-center">
-                                                <span className='py-2 w-full' onClick={() => setshow(category._id)}>{category.name}</span>
+                                                <span className='py-2 w-full' onClick={() => setshow(category?._id)}>{category?.name}</span>
                                                 {
-                                                    show == category._id ? <IoIosArrowDown className='text-[18px]' /> : <IoIosArrowForward className='text-[18px]' />
+                                                    show == category?._id ? <IoIosArrowDown className='text-[18px]' /> : <IoIosArrowForward className='text-[18px]' />
                                                 }
                                             </div>
 
                                             {
                                                 matchedSubcategories.length > 0 &&
-                                                <div className={` ${show == category._id ? "block" : "hidden"}`}>
+                                                <div className={` ${show == category?._id ? "block" : "hidden"}`}>
 
                                                     <div className="flex flex-col gap-2 w-full">
                                                         {
                                                             matchedSubcategories.map((subcat) => {
                                                                 const matchedSubSubCategories = subsubcategory.filter(
                                                                     (subsub) =>
-                                                                        subsub?.parent_category_id?._id === category._id &&
-                                                                        subsub?.sub_category_id?._id === subcat._id
+                                                                        subsub?.parent_category_id?._id === category?._id &&
+                                                                        subsub?.sub_category_id?._id === subcat?._id
                                                                 );
                                                                 return (
-                                                                    <div key={subcat._id} className=''>
+                                                                    <div key={subcat?._id} className=''>
                                                                         <div className="flex items-center">
-                                                                            <h1 className="font-extrabold w-full text-md" onClick={() => setshowsubsubcat(subcat._id)}>
-                                                                                {subcat.name}
+                                                                            <h1 className="font-extrabold w-full text-md" onClick={() => setshowsubsubcat(subcat?._id)}>
+                                                                                {subcat?.name}
                                                                             </h1>
                                                                             {
-                                                                                showsubsubcat == subcat._id ? <IoIosArrowDown className='text-[18px]' /> : <IoIosArrowForward className='text-[18px]' />
+                                                                                showsubsubcat == subcat?._id ? <IoIosArrowDown className='text-[18px]' /> : <IoIosArrowForward className='text-[18px]' />
                                                                             }
                                                                         </div>
 
                                                                         {
                                                                             matchedSubSubCategories.length > 0 &&
-                                                                            <ul className={` ${showsubsubcat == subcat._id ? "flex flex-col gap-1.5 overflow-scroll h-37.5 py-2" : "hidden"}`}>
+                                                                            <ul className={` ${showsubsubcat == subcat?._id ? "flex flex-col gap-1.5 overflow-scroll h-37.5 py-2" : "hidden"}`}>
                                                                                 {
                                                                                     matchedSubSubCategories.map((subsubcat) => {
                                                                                         return (
                                                                                             <>
-                                                                                                <Link href={`/categories/${subsubcat.slug}`}>
-                                                                                                    <li key={subsubcat._id} className="hover:text-[#c09578] text-sm text-gray-600 transition-colors cursor-pointer">
-                                                                                                        {subsubcat.name}
+                                                                                                <Link href={`/categories/${subsubcat?.slug}`}>
+                                                                                                    <li key={subsubcat?._id} className="hover:text-[#c09578] text-sm text-gray-600 transition-colors cursor-pointer">
+                                                                                                        {subsubcat?.name}
                                                                                                     </li>
                                                                                                 </Link>
 
@@ -361,14 +361,14 @@ export default function Header() {
                             categories.map((category) => {
                                 // Current category se match hone wale subcategories filter karein
                                 const matchedSubcategories = subcategory.filter(
-                                    (sub) => sub.parent_category_id === category._id
+                                    (sub) => sub?.parent_category_id === category?._id
                                 );
                                 return (
                                     <li
-                                        key={category._id}
+                                        key={category?._id}
                                         className="py-5 group flex gap-1.25 items-center justify-center relative cursor-pointer"
                                     >
-                                        <span>{category.name}</span>
+                                        <span>{category?.name}</span>
                                         <MdKeyboardArrowDown className="text-md" />
 
                                         {/* Submenu Dropdown Box */}
@@ -379,27 +379,27 @@ export default function Header() {
                                                         // Current subcategory se match hone wale sub-subcategories filter karein
                                                         const matchedSubSubCategories = subsubcategory.filter(
                                                             (subsub) =>
-                                                                subsub?.parent_category_id?._id === category._id &&
-                                                                subsub?.sub_category_id?._id === subItem._id
+                                                                subsub?.parent_category_id?._id === category?._id &&
+                                                                subsub?.sub_category_id?._id === subItem?._id
                                                         );
 
                                                         return (
-                                                            <div key={subItem._id} className="space-y-2">
+                                                            <div key={subItem?._id} className="space-y-2">
                                                                 {/* Subcategory Title */}
                                                                 <h1 className="font-extrabold text-black text-md">
-                                                                    {subItem.name}
+                                                                    {subItem?.name}
                                                                 </h1>
 
                                                                 {/* Sub-subcategory List */}
                                                                 {matchedSubSubCategories.length > 0 && (
                                                                     <ul className="flex flex-col gap-1">
                                                                         {matchedSubSubCategories.map((subSubItem) => (
-                                                                            <Link href={`/categories/${subSubItem.slug}`}>
+                                                                            <Link href={`/categories/${subSubItem?.slug}`}>
                                                                                 <li
-                                                                                    key={subSubItem._id}
+                                                                                    key={subSubItem?._id}
                                                                                     className="hover:text-[#c09578] text-sm text-black transition-colors cursor-pointer"
                                                                                 >
-                                                                                    {subSubItem.name}
+                                                                                    {subSubItem?.name}
                                                                                 </li>
                                                                             </Link>
 
