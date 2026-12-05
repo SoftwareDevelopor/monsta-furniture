@@ -44,11 +44,17 @@ export default function AddParentCategories() {
     axios
       .post(url, categorydata)
       .then((res) => {
+        if(res.data.status==true){
         toast.success(res.data.msg)
         categorydata.reset();
         navigate("/category/view");
+        }
+        else{
+          toast.info(res.data.msg)
+        }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error(error)
         toast.error("Something went wrong...!")
       });
   };
