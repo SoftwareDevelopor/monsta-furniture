@@ -40,7 +40,10 @@ export default function AddParentCategories() {
   let formHandleSubmit = (e) => {
     e.preventDefault();
 
-    let categorydata = e.target;
+    let categorydata = {
+      name: e.target.name.value,
+      order: e.target.order.value
+    }
     axios
       .post(url, categorydata)
       .then((res) => {
