@@ -131,7 +131,7 @@ export default function Header() {
     return (
         <>
             <div className="py-2 border-b border-gray-200 bg-white sm:mt-5 md:mt-0 ">
-                <div className="sm:text-sm md:text-md px-2 text-gray-600 flex justify-between items-center max-w-[1320px] mx-auto w-full">
+                <div className="sm:text-sm md:text-md px-2 text-gray-600 flex justify-between items-center max-w-330 mx-auto w-full">
                     <>
 
                         <p className='md:block hidden'>Contact us 24/7 : {company?.mobile_number} / {company?.email}</p>
@@ -139,15 +139,15 @@ export default function Header() {
 
                     </>
 
-                    <div className='flex gap-[2px] items-center '>
+                    <div className='flex gap-0.5 items-center '>
                         {
                             isregistereduser ?
-                                <div className="relative group flex gap-[5px] items-center hover:text-[#c09578] transition-all duration-300 cursor-pointer">
+                                <div className="relative group flex gap-1.2 items-center hover:text-[#c09578] transition-all duration-300 cursor-pointer">
 
                                     <p>My Account</p>
                                     <MdKeyboardArrowDown />
 
-                                    <div className="absolute lg:right-0 left-0 top-[100%] z-50 p-5 w-[200px] border bg-white hidden group-hover:block">
+                                    <div className="absolute lg:right-0 left-0 top-full z-50 p-5 w-50 border bg-white hidden group-hover:block">
                                         <Link href={'/my-dashboard'}>
                                             <p>My Account</p>
                                         </Link>
@@ -155,7 +155,7 @@ export default function Header() {
                                     </div>
                                 </div>
                                 :
-                                <Link href="/login-register" className='flex gap-[5px] items-center hover:text-[#c09578] transition-all duration-300'>
+                                <Link href="/login-register" className='flex gap-1.2 items-center hover:text-[#c09578] transition-all duration-300'>
                                     <p>Login / Register</p>
                                     <IoIosArrowDown />
                                 </Link>
@@ -166,7 +166,7 @@ export default function Header() {
             </div>
             <>
                 <div className="py-4 border-b border-gray-200 bg-white md:block hidden" >
-                    <div className="max-w-[1320px] px-2 mx-auto flex justify-between items-center">
+                    <div className="max-w-330 px-2 mx-auto flex justify-between items-center">
                         <Link href="/" className='font-bold text-gray-800'>
                             <img src={company.company_logo} className='h-20' alt="" />
                         </Link>
@@ -174,12 +174,12 @@ export default function Header() {
                             <>
                                 <button type="button" className='flex md:hidden w-9 h-9 rounded-lg border border-gray-300 justify-center items-center relative group'>
                                     <BsSearch className=' text-lg ' onClick={() => setinputvisible(!inputvisible)} />
-                                    <div className={`absolute top-full rounded-lg ps-1.5 border w-[250px] h-[30px] group-hover:block ${inputvisible ? "block" : "hidden"}`}>
+                                    <div className={`absolute top-full rounded-lg ps-1.5 border w-62 h-7 group-hover:block ${inputvisible ? "block" : "hidden"}`}>
                                         <input type="text" name="" id="" placeholder='Search Product...' className='w-full h-full focus:outline-0' />
                                     </div>
                                 </button>
 
-                                <div className="hidden md:flex items-center border border-gray-200 rounded-md w-[250px]">
+                                <div className="hidden md:flex items-center border border-gray-200 rounded-md w-62">
                                     <input type="text" placeholder='Search product...' className='text-sm w-[95%] px-2 py-2.5 rounded-md focus:outline-0' />
                                     <button type="button" className='pe-2 text-center'>
                                         <BsSearch className=' text-md' />
@@ -193,12 +193,12 @@ export default function Header() {
                                     <FaHeart className='text-lg' />
                                 </Link>
                             </div>
-                            <div className="border border-gray-200 rounded-sm flex gap-[10px] items-center px-2 relative">
+                            <div className="border border-gray-200 rounded-sm flex gap-2 items-center px-2 relative">
                                 <Link href="/cart" className="text-black rounded-sm p-3 group hover:text-[#c09578] transition-all duration-300">
                                     <FaShoppingCart className='text-lg' />
                                 </Link>
 
-                                <div className="absolute top-[50%] left-[-8px] bg-[#c09578] w-[25px] h-[25px] flex justify-center items-center p-2 rounded-full translate-y-[-50%]">{mycartlength.length}</div>
+                                <div className="absolute top-[50%] -left-2 bg-[#c09578] w-6.2 h-6.2 flex justify-center items-center p-2 rounded-full translate-y-[-50%]">{mycartlength.length}</div>
                             </div>
 
                         </div>
@@ -214,12 +214,12 @@ export default function Header() {
                             <>
                                 <button type="button" className='flex md:hidden w-9 h-9 rounded-lg border border-gray-300 justify-center items-center relative group'>
                                     <BsSearch className=' text-lg ' onClick={() => setinputvisible(!inputvisible)} />
-                                    <div className={`absolute top-full rounded-lg ps-1.5 border w-[250px] h-[30px] group-hover:block ${inputvisible ? "block" : "hidden"}`}>
+                                    <div className={`absolute top-full rounded-lg ps-1.5 border w-62 h-7 group-hover:block ${inputvisible ? "block" : "hidden"}`}>
                                         <input type="text" name="" id="" placeholder='Search Product...' className='w-full h-full focus:outline-0' />
                                     </div>
                                 </button>
 
-                                <div className="hidden md:flex items-center border border-gray-200 rounded-md w-[250px]">
+                                <div className="hidden md:flex items-center border border-gray-200 rounded-md w-62">
                                     <input type="text" placeholder='Search product...' className='text-sm w-[95%] px-2 py-2.5 rounded-md focus:outline-0' />
                                     <button type="button" className='pe-2 text-center'>
                                         <BsSearch className=' text-md' />
@@ -232,16 +232,16 @@ export default function Header() {
                                     <FaHeart className='text-lg' />
                                 </Link>
                             </div>
-                            <div className="border border-gray-200 rounded-sm flex gap-[10px] items-center px-2 relative">
+                            <div className="border border-gray-200 rounded-sm flex gap-2.5 items-center px-2 relative">
                                 <Link href="/cart" className="text-black rounded-sm p-3 group hover:text-[#c09578] transition-all duration-300">
                                     <FaShoppingCart className='text-lg' />
                                 </Link>
 
-                                <div className="absolute top-[50%] left-[-8px] bg-[#c09578] w-[25px] h-[25px] flex justify-center items-center p-2 rounded-full translate-y-[-50%]">{mycartlength.length}</div>
+                                <div className="absolute top-[50%] -left-2 bg-[#c09578] w-6.2 h-6.2 flex justify-center items-center p-2 rounded-full translate-y-[-50%]">{mycartlength.length}</div>
                             </div>
 
                         </div>
-                        <div className="w-[30px] h-[30px] flex justify-center items-center" onClick={() => setcount(true)}>
+                        <div className="w-7 h-7 flex justify-center items-center" onClick={() => setcount(true)}>
                             <FaBarsStaggered className='text-black text-2xl' />
                         </div>
                     </div>
@@ -251,7 +251,7 @@ export default function Header() {
             <>
 
                 <div className="block md:hidden">
-                    <div className={` ${count == true ? "fixed top-0 left-0 w-[70%] pt-[30px] bg-white h-[100%] border border-black z-99" : "hidden"} `}>
+                    <div className={` ${count == true ? "fixed top-0 left-0 w-[70%] pt-7 bg-white h-full border border-black z-99" : "hidden"} `}>
                         <RxCross1 className='text-black text-3xl absolute top-1.5 right-1.5' onClick={() => setcount(false)} />
                         <ul className='w-full relative grid grid-cols-1 p-5 gap-3 justify-center text-sm font-semibold text-gray-600'>
                             <li className='text-[#c09578] '><Link href="/">HOME</Link></li>
@@ -262,7 +262,7 @@ export default function Header() {
                                         (sub) => sub.parent_category_id === category._id
                                     );
                                     return (
-                                        <li key={category._id} className='flex flex-col gap-[3px] cursor-pointer'>
+                                        <li key={category._id} className='flex flex-col gap-0.75 cursor-pointer'>
                                             <div className="flex items-center">
                                                 <span className='py-2 w-full' onClick={() => setshow(category._id)}>{category.name}</span>
                                                 {
@@ -295,7 +295,7 @@ export default function Header() {
 
                                                                         {
                                                                             matchedSubSubCategories.length > 0 &&
-                                                                            <ul className={` ${showsubsubcat == subcat._id ? "flex flex-col gap-1.5 overflow-scroll h-[150px] py-2" : "hidden"}`}>
+                                                                            <ul className={` ${showsubsubcat == subcat._id ? "flex flex-col gap-1.5 overflow-scroll h-37.5 py-2" : "hidden"}`}>
                                                                                 {
                                                                                     matchedSubSubCategories.map((subsubcat) => {
                                                                                         return (
@@ -355,7 +355,7 @@ export default function Header() {
                     </div>
                 </div>
                 <div className="border-b border-gray-200 bg-white hidden md:block">
-                    <ul className='max-w-[1320px] mx-auto relative text-center flex justify-center items-center lg:gap-[40px] sm:gap-[20px] text-sm font-semibold text-gray-600'>
+                    <ul className='max-w-330 mx-auto relative text-center flex justify-center items-center lg:gap-10 sm:gap-5 text-sm font-semibold text-gray-600'>
                         <li className='text-[#c09578] py-5'><Link href="/">HOME</Link></li>
                         {categories.length > 0 &&
                             categories.map((category) => {
@@ -366,15 +366,15 @@ export default function Header() {
                                 return (
                                     <li
                                         key={category._id}
-                                        className="py-5 group flex gap-[5px] items-center justify-center relative cursor-pointer"
+                                        className="py-5 group flex gap-1.25 items-center justify-center relative cursor-pointer"
                                     >
                                         <span>{category.name}</span>
                                         <MdKeyboardArrowDown className="text-md" />
 
                                         {/* Submenu Dropdown Box */}
                                         {matchedSubcategories.length > 0 && (
-                                            <div className="absolute border top-[100%] z-50 lg:w-[500px] sm:w-[300px] -left-10 bg-white shadow-lg hidden group-hover:block p-4">
-                                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-[1320px] mx-auto">
+                                            <div className="absolute border top-full z-50 lg:w-125 sm:w-75  -left-10 bg-white shadow-lg hidden group-hover:block p-4">
+                                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-330 mx-auto">
                                                     {matchedSubcategories.map((subItem) => {
                                                         // Current subcategory se match hone wale sub-subcategories filter karein
                                                         const matchedSubSubCategories = subsubcategory.filter(
@@ -415,8 +415,8 @@ export default function Header() {
                                     </li>
                                 );
                             })}
-                        <li className='py-5 group relative'><Link href="#" className='flex gap-[5px]'>PAGES <MdKeyboardArrowDown className='text-lg' /></Link>
-                            <div className="absolute top-[100%] z-50 p-5 w-[200px] left-0 border bg-white hidden group-hover:block">
+                        <li className='py-5 group relative'><Link href="#" className='flex gap-1.25'>PAGES <MdKeyboardArrowDown className='text-lg' /></Link>
+                            <div className="absolute top-full z-50 p-5 w-50 left-0 border bg-white hidden group-hover:block">
 
                                 <ul className='flex flex-col gap-2'>
                                     <li className='hover:text-[#c09578]'>

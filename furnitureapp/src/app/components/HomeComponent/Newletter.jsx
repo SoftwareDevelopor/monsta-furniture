@@ -28,7 +28,7 @@ export default function Newletter() {
         <>
 
             <section className="bg-[#f8f9f9] text-gray-800 py-9">
-                <div className="max-w-[900px] mx-auto">
+                <div className="max-w-225 mx-auto">
                     <div className="grid grid-cols-1 items-center gap-7 text-center">
                         <h1 className='text-3xl font-extrabold'>Our Newsletter</h1>
                         <p>Get E-mail updates about our latest shop and special offers.</p>

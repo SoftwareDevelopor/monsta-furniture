@@ -12,7 +12,7 @@ export default function WishlistComponent() {
 
     return (
         <div className="w-full py-8 bg-white">
-            <div className="max-w-[1320px] mx-auto px-4">
+            <div className="max-w-330 mx-auto px-4">
                 <h1 className="text-3xl font-semibold text-center text-black">
                     Wishlist Cart
                 </h1>
@@ -95,28 +95,28 @@ export default function WishlistComponent() {
                                     {wishlistitems.map((items) => {
                                         console.log(items)
                                         return (
-                                            <tr key={items._id} className="bg-white text-center border">
+                                            <tr key={items?._id} className="bg-white text-center border">
                                                 <td
                                                     scope="col"
                                                     className=" flex items-center justify-center" 
                                                 >
-                                                    <RiDeleteBin6Fill onClick={()=>dispatch(deleteWisthlist({_id:items._id}))} className="text-red-500 text-2xl cursor-pointer"  />
+                                                    <RiDeleteBin6Fill onClick={()=>dispatch(deleteWisthlist({_id:items?._id}))} className="text-red-500 text-2xl cursor-pointer"  />
                                                 </td>
                                                 <td scope="col" className="border p-2 text-center">
                                                     <img
-                                                        src={items.image}
-                                                        alt={items.name} title={items.name}
-                                                        className="max-w-[110px] mx-auto"
+                                                        src={items?.image}
+                                                        alt={items?.name} title={items?.name}
+                                                        className="max-w-27 mx-auto"
                                                     />
                                                 </td>
                                                 <td scope="col" className="border-e p-2 text-center">
-                                                    {items.name}
+                                                    {items?.name}
                                                 </td>
                                                 <td scope="col" className="border-e p-2 text-center">
-                                                    Rs. {items.sell_price}
+                                                    Rs. {items?.sell_price}
                                                 </td>
                                                 <td scope="col" className="p-4.5 border-e flex items-center gap-4 justify-center">
-                                                    {items.stocks < 3 ? "Out of Stocks" : items.stocks}
+                                                    {items?.stocks < 3 ? "Out of Stocks" : items?.stocks}
                                                 </td>
                                             </tr>
                                 );

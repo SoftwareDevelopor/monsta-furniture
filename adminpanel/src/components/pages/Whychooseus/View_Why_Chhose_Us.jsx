@@ -232,21 +232,21 @@ export default function View_Why_Chhose_Us() {
                                                     type="checkbox"
                                                     name=""
                                                     id=""
-                                                    onChange={() => singleCheck(item._id)}
+                                                    onChange={() => singleCheck(item?._id)}
                                                     checked={
-                                                        checkedvalue.includes(item._id) ? "checked" : ""
+                                                        checkedvalue.includes(item?._id) ? "checked" : ""
                                                     }
                                                 />
-                                                {item.title}
+                                                {item?.title}
                                             </td>
                                             <td class=" py-4" scope='col'>
-                                                {item.description?.length >= 30 ? item.description.substring(0, 35) + "..." : item.description}
+                                                {item?.description.length >= 30 ? item?.description.substring(0, 35) + "..." : item?.description}
                                             </td>
-                                            <td class=" py-4" scope='col'>{item.order}</td>
+                                            <td class=" py-4" scope='col'>{item?.order}</td>
                                             <td class=" py-4" scope='col'>
 
                                                 {
-                                                    item.status == true ?
+                                                    item?.status == true ?
 
                                                         <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-red-600 text-white'> "Deactivate"
                                                         </button>
@@ -261,7 +261,7 @@ export default function View_Why_Chhose_Us() {
 
                                             <td class=" py-4" scope='col'>
                                                 <Link
-                                                    to={`/why-choose-us/update/${item._id}`}
+                                                    to={`/why-choose-us/update/${item?._id}`}
                                                     class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-10 h-10 rounded-full border hover:underline"
                                                 >
                                                     <FaPen />

@@ -26,13 +26,6 @@ export default function AddTestimonial() {
       })
   }, [id])
   let handlechangeimage = async (e) => {
-    // if (e.target.files[0].size <= 150000) {
-    //   setimage(e.target.files[0])
-    // }
-    // else {
-    //   setimage("")
-    // }
-    // setpreview(URL.createObjectURL(e.target.files[0]))
     const file = e.target.files[0]
     try {
       const compressedfile = await config(file)
@@ -98,7 +91,7 @@ export default function AddTestimonial() {
             </div>
             {
               preview ?
-                <img src={preview} alt={image.name} title={image.name} className='my-3' />
+                <img src={preview} alt={image?.name} title={image?.name} className='my-3' />
                 :
                 id &&
                 <img src={testimonial?.image} alt={"Testimonial Image"} title={"Testimonial Image"} className='my-3' />

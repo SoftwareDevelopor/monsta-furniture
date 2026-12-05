@@ -129,7 +129,7 @@ export default function AddSubSubCategory() {
                     categories.length > 0 ?
                       categories.map((items, index) => {
                         return (
-                          <option key={index} value={items._id} selected={SubSubCategoryDetails?.parent_category_id?._id == items._id ? "selected" : ""} >{items.name}</option>
+                          <option key={index} value={items?._id} selected={SubSubCategoryDetails?.parent_category_id?._id == items?._id ? "selected" : ""} >{items?.name}</option>
                         )
                       })
                       :
@@ -149,7 +149,7 @@ export default function AddSubSubCategory() {
 
                       subcategories.map((item, i) => {
                         return (
-                          <option key={i} value={item._id} selected={SubSubCategoryDetails?.sub_category_id?._id == item._id ? "selected" : ""}>{item.name}</option>
+                          <option key={i} value={item?._id} selected={SubSubCategoryDetails?.sub_category_id?._id == item?._id ? "selected" : ""}>{item?.name}</option>
 
                         )
                       })
@@ -164,7 +164,7 @@ export default function AddSubSubCategory() {
                 <input
                   type="number"
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
-                  name="order" defaultValue={SubSubCategoryDetails.order}
+                  name="order" defaultValue={SubSubCategoryDetails?.order}
                   id=""
                   placeholder="Sub Sub Category Order"
                 />
@@ -175,7 +175,7 @@ export default function AddSubSubCategory() {
                   type="text"
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="name"
-                  id="" defaultValue={SubSubCategoryDetails.name}
+                  id="" defaultValue={SubSubCategoryDetails?.name}
                   placeholder="Sub Sub Category Name"
                 />
               </div>

@@ -86,7 +86,7 @@ export default function AddMaterial() {
             <label>Material Name</label>
             <input
               type="text"
-              defaultValue={materialdetails.name}
+              defaultValue={materialdetails?.name}
               className="w-full py-3 capitalize text-gray-800 shadow-sm rounded-lg border ps-4"
               name="Name"
 
@@ -95,7 +95,7 @@ export default function AddMaterial() {
           <div className="grid p-3 col items-center gap-1">
             <label>Order</label>
             <input
-              type="number" defaultValue={materialdetails.order}
+              type="number" defaultValue={materialdetails?.order}
               className="w-full py-3 text-gray-800 shadow-sm rounded-lg border ps-4"
               name="Order"
               min={0}

@@ -58,11 +58,11 @@ export default function Header() {
             <div className='flex items-center gap-4 relative group'>
                 {
                     user != {} ?
-                        <img src={user?.image} alt="Logo" className='w-[30px] h-[30px] rounded-full' />
+                        <img src={user?.image} alt="Logo" className='w-7.5 h-7.5 rounded-full' />
                         :
                         <p className='text-sm font-semibold text-black'>Hey User !</p>
                 }
-                <div className="absolute top-[30px] right-0 bg-white shadow-lg rounded-lg w-[170px] px-4 py-5 hidden group-hover:block">
+                <div className="absolute top-7.5 right-0 bg-white shadow-lg rounded-lg w-42 px-4 py-5 hidden group-hover:block">
                     <Link to={'/admin-profile'}>
                         <h2 className=' cursor-pointer text-sm font-semibold flex gap-2 items-center'><CgProfile /> Profile</h2>
                     </Link>

@@ -88,7 +88,7 @@ export default function Tabing() {
 
     if (changeContent == 1) {
         content = (
-            <div className="max-w-[1320px] mx-auto grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4 p-5" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div className="max-w-330 mx-auto grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4 p-5" id="profile" role="tabpanel" aria-labelledby="profile-tab">
 
                 {
                     featured.map((items, index) => {
@@ -96,25 +96,25 @@ export default function Tabing() {
                         return (
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items?.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
-                                    <p className='text-center lg:text-xl text-lg font-bold text-gray-800 hover:text-[#c09578] playfair-display'>{items.name}</p>
-                                    <span className="text-md font-bold text-gray-900">Rs. {items.sell_price}</span>
+                                    <p className='text-center lg:text-xl text-lg font-bold text-gray-800 hover:text-[#c09578] playfair-display'>{items?.name}</p>
+                                    <span className="text-md font-bold text-gray-900">Rs. {items?.sell_price}</span>
 
                                     <div className="flex items-center justify-between gap-4">
-                                        <span className='w-[40px] h-[40px] rounded-lg text-black flex items-center justify-center'>
+                                        <span className='w-10 h-10 rounded-lg text-black flex items-center justify-center'>
                                             {
-                                                wishlistcartitems.find((v) => v._id == items._id) ?
+                                                wishlistcartitems?.find((v) => v._id == items?._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
                                                     <FaRegHeart className='text-lg' onClick={() => AddToWishlist(items)} />
                                             }
                                         </span>
                                         {
-                                            cartitems.find((cartitem) => cartitem._id == items._id) ?
-                                                <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
+                                            cartitems?.find((cartitem) => cartitem._id == items?._id) ?
+                                                <button type='button' onClick={() => dispatch(deleteCart({ _id: items?._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
                                                 <button type='button' onClick={() => addToCart(items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>
@@ -132,7 +132,7 @@ export default function Tabing() {
     }
     else if (changeContent == 2) {
         content = (
-            <div className="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4 max-w-[1320px] mx-auto p-5" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div className="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4 max-w-330 mx-auto p-5" id="profile" role="tabpanel" aria-labelledby="profile-tab">
 
                 {
                     newarrival.map((items, index) => {
@@ -140,24 +140,24 @@ export default function Tabing() {
 
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items?.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
-                                    <p className='text-center lg:text-xl text-lg font-bold text-gray-800 hover:text-[#c09578] playfair-display'>{items.name}</p>
-                                    <span className="text-md font-bold text-gray-900">Rs. {items.sell_price}</span>
+                                    <p className='text-center lg:text-xl text-lg font-bold text-gray-800 hover:text-[#c09578] playfair-display'>{items?.name}</p>
+                                    <span className="text-md font-bold text-gray-900">Rs. {items?.sell_price}</span>
 
                                     <div className="flex items-center justify-between gap-4">
-                                        <span className='w-[40px] h-[40px] rounded-lg text-black flex items-center justify-center'>
+                                        <span className='w-10 h-10 rounded-lg text-black flex items-center justify-center'>
                                             {
-                                                wishlistcartitems.find((v) => v._id == items._id) ?
+                                                wishlistcartitems?.find((v) => v._id == items?._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
                                                     <FaRegHeart onClick={()=>AddToWishlist(items)} className='text-lg' />
                                             }
                                         </span>
                                         {
-                                            cartitems.find((cartitem) => cartitem._id == items._id) ?
+                                            cartitems?.find((cartitem) => cartitem._id == items?._id) ?
                                                 <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
@@ -176,24 +176,24 @@ export default function Tabing() {
 
     else if (changeContent == 3) {
         content = (
-            <div className="p-5 max-w-[1320px] mx-auto grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div className="p-5 max-w-330 mx-auto grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 items-center justify-between gap-4" id="profile" role="tabpanel" aria-labelledby="profile-tab">
 
                 {
                     onsale.map((items, index) => {
                         return (
                             <div key={index} className="w-full text-center max-w-sm bg-white rounded-lg shadow-md text-black">
                                 <Link href="#">
-                                    <img className="rounded-t-lg" src={items.image} alt="product image" />
+                                    <img className="rounded-t-lg" src={items?.image} alt="product image" />
                                 </Link>
                                 <div className="py-3 flex flex-col items-center gap-4">
                                     <h5 className="lg:text-lg text-md font-semibold text-gray-900">{items?.sub_sub_category_ids.map((i) => i.name)}</h5>
                                     <p className='text-center lg:text-xl text-lg font-bold text-gray-800 hover:text-[#c09578] playfair-display'>{items?.name}</p>
-                                    <span className="text-md font-bold text-gray-900">Rs. {items.sell_price}</span>
+                                    <span className="text-md font-bold text-gray-900">Rs. {items?.sell_price}</span>
 
                                     <div className="flex items-center justify-between gap-4">
-                                        <span className='lg:w-[40px] w-[25px] h-[25px] lg:h-[40px] rounded-lg text-black flex items-center justify-center'>
+                                        <span className='lg:w-10 w-6.2 h-6.2 lg:h-10 rounded-lg text-black flex items-center justify-center'>
                                             {
-                                                wishlistcartitems.find((v) => v._id == items._id) ?
+                                                wishlistcartitems?.find((v) => v._id == items?._id) ?
                                                     <FaHeart className='text-red-500 text-lg' />
                                                     :
                                                     <FaRegHeart onClick={()=>AddToWishlist(items)} className='text-lg' />
@@ -201,8 +201,8 @@ export default function Tabing() {
 
                                         </span>
                                         {
-                                            cartitems.find((cartitem) => cartitem._id == items._id) ?
-                                                <button type='button' onClick={() => dispatch(deleteCart({ _id: items._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
+                                            cartitems?.find((cartitem) => cartitem._id == items?._id) ?
+                                                <button type='button' onClick={() => dispatch(deleteCart({ _id: items?._id }))} className="bg-red-600 text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center">Delete Cart Item</button>
                                                 :
 
                                                 <button type='button' onClick={() => addToCart(items)} className="bg-gray-400 text-black font-medium rounded-lg text-sm px-5 py-2.5 text-center">Add to cart</button>

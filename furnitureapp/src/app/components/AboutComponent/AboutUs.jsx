@@ -39,14 +39,14 @@ export default function AboutUs() {
                                 return (
                                     <div>
                                         <div className="flex flex-col items-center text-center my-8 justify-center gap-3">
-                                            <p>{item.description}</p>
+                                            <p>{item?.description}</p>
                                             <figure>
-                                                <img src={item.image} alt="" />
+                                                <img src={item?.image} alt="" />
                                             </figure>
                                             <figcaption>
-                                                {item.name}
+                                                {item?.name}
                                             </figcaption>
-                                            <h6>{item.designation}</h6>
+                                            <h6>{item?.designation}</h6>
                                         </div>
                                     </div>
                                 )

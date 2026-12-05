@@ -10,7 +10,7 @@ export default function page() {
     <>
 
       <div className="py-6 text-black">
-        <div className="max-w-[1320px] mx-auto px-3">
+        <div className="max-w-330 mx-auto px-3">
           <h1 className='text-3xl font-bold text-center'>My Account</h1>
           <nav className="flex justify-center items-center border-b py-5" aria-label="Breadcrumb">
             <ul className="inline-flex items-center space-x-2 rtl:space-x-reverse list-none">

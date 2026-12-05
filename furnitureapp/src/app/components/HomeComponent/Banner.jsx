@@ -45,7 +45,7 @@ export default function Banner() {
                                 return (
 
                                     <div key={id}>
-                                        <img src={items?.image} alt={items?.title} title={items.title} className='w-full lg:h-[550px] md:h-[500px] sm:h-[400px]' />
+                                        <img src={items?.image} alt={items?.title} title={items?.title} className='w-full lg:h-137 md:h-125 sm:h-100' />
                                     </div>
                                 )
                             })
@@ -56,7 +56,7 @@ export default function Banner() {
                 </Slider>
             </div>
             <div className='w-full border-t bg-white  px-3 py-5'>
-                <div className='max-w-[900px] mx-auto grid grid-cols-1 gap-5 mt-3 md:grid-cols-2 items-center justify-between'>
+                <div className='max-w-225 mx-auto grid grid-cols-1 gap-5 mt-3 md:grid-cols-2 items-center justify-between'>
                     <Link href={'/top-rated'}>
                         <figure className='relative group overflow-hidden'>
                             <img src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/home-page/124ad5ba-005d-4b47-a707-a9a87033833a-1670180400.webp" alt="" className='w-full h-full group-hover:scale-110 duration-300' />

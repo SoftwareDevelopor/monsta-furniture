@@ -135,7 +135,7 @@ export default function HomePageBestSellingProducts() {
     return (
 
 
-        <div className="slider-container overflow-hidden my-5 max-w-[1320px] mx-auto p-3 text-black bestsell">
+        <div className="slider-container overflow-hidden my-5 max-w-330 mx-auto p-3 text-black bestsell">
             <h1 className='lg:text-3xl text-md font-extralight mb-5'>Best Selling Products</h1>
             <Slider key={bestsellingproducts.length} {...settings}>
 
@@ -146,32 +146,32 @@ export default function HomePageBestSellingProducts() {
 
                         return (
 
-                            <div key={items._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md my-1.5 lg:my-0">
-                                <Link href={`/product-details/${items.slug}`}>
-                                    <img className="rounded-base w-full" src={items.image} alt="product image" />
+                            <div key={items?._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md my-1.5 lg:my-0">
+                                <Link href={`/product-details/${items?.slug}`}>
+                                    <img className="rounded-base w-full" src={items?.image} alt="product image" />
                                 </Link>
                                 <div className='p-2 mt-2 flex flex-col gap-3 items-center'>
                                     <h2 className='text-gray-500 lg:text-lg text-xs'>{items?.sub_sub_category_ids.map(i => i.name)}</h2>
-                                    <Link href={`/product-details/${items.slug}`}>
+                                    <Link href={`/product-details/${items?.slug}`}>
                                         <h5 className="lg:text-[16px] text-xs text-heading font-bold tracking-tight">{items?.name}</h5>
                                     </Link>
                                     <div className="w-[90%] border h-0.5 border-gray-200"></div>
                                     <div className="flex items-center justify-between ">
-                                        <span className="lg:text-lg text-sm text-heading line-through font-semibold">Rs. {items.actual_price}</span>
-                                        <span className="lg:text-xl text-sm text-[#ca9578] font-bold text-heading">Rs. {items.sell_price}</span>
+                                        <span className="lg:text-lg text-sm text-heading line-through font-semibold">Rs. {items?.actual_price}</span>
+                                        <span className="lg:text-xl text-sm text-[#ca9578] font-bold text-heading">Rs. {items?.sell_price}</span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <div className="lg:w-[30px] w-[25px] lg:h-[30px] h-[25px] flex justify-center items-center rounded-sm">
+                                        <div className="lg:w-7 w-6.2 lg:h-7 h-6.2 flex justify-center items-center rounded-sm">
                                             {
-                                                wishlistcartitems.find((v)=>v._id==items._id) ?
+                                                wishlistcartitems?.find((v)=>v._id==items?._id) ?
                                                 <FaHeart className='text-red-500 text-lg'/>
                                                 :
                                                 <FaRegHeart onClick={() => AddToWishlist(items)} className='lg:text-xl text-sm' />
                                             }
                                         </div>
                                         {
-                                            cartitems.find((cartitem) => cartitem._id == items._id) ?
-                                                <button type="button" onClick={() => dispatch(deleteCart({ _id: items._id }))} className='bg-red-600 lg:text-xl text-sm px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
+                                            cartitems?.find((cartitem) => cartitem._id == items?._id) ?
+                                                <button type="button" onClick={() => dispatch(deleteCart({ _id: items?._id }))} className='bg-red-600 lg:text-xl text-sm px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                 :
                                                 <button onClick={() => addToCart(items)} type="button" className='bg-gray-400 lg:text-xl text-sm px-4 py-2 rounded-sm'>Add To Cart</button>
                                         }
@@ -182,8 +182,6 @@ export default function HomePageBestSellingProducts() {
                         )
                     })
                 }
-
-
 
             </Slider>
         </div>

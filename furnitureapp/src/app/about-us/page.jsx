@@ -11,7 +11,7 @@ export default function page() {
     <>
 
       <div className="py-6">
-        <div className="max-w-[1320px] mx-auto px-5">
+        <div className="max-w-330 mx-auto px-5">
           <h1 className='text-3xl font-bold text-center'>About Us</h1>
 
           <nav className="flex justify-center items-center border-b py-5" aria-label="Breadcrumb">

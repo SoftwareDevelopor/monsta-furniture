@@ -66,15 +66,15 @@ export default function ContactUsComponent() {
                     <div className="flex items-center gap-1 py-3.5 border-b border-b-[#cfcdcd] text-sm text-[#939393]">
                         <PiAddressBook className='text-md' />
                         <p className='text-md font-semibold'>Address: </p>
-                        <p className='text-md'>{company.post_office},{company.district}-{company.PIN_Code},{company.state},{company.country}</p>
+                        <p className='text-md'>{company?.post_office},{company?.district}-{company?.PIN_Code},{company?.state},{company?.country}</p>
                     </div>
                     <div className="flex items-center gap-2 py-3.5 border-b border-b-[#cfcdcd] text-sm text-[#939393]">
                         <FaPhoneAlt className='text-md' />
-                        <p className='text-md'> {company.mobile_number} </p>
+                        <p className='text-md'> {company?.mobile_number} </p>
                     </div>
                     <div className="flex items-center gap-2 py-3.5 text-sm text-[#939393]">
                         <MdOutlineEmail className='text-md' />
-                        <p className='text-md'> {company.email} </p>
+                        <p className='text-md'> {company?.email} </p>
                     </div>
 
                 </div>
@@ -106,7 +106,7 @@ export default function ContactUsComponent() {
                             <textarea name="message" className='border resize-none w-full py-3 ps-2 border-[#d2d1d1] focus:outline-0 rounded' id="" rows="6"></textarea>
                         </div>
 
-                        <button type="submit" className='py-2 w-[130px] rounded-4xl bg-red-900 text-center dark:bg-orange-400'>Send Message</button>
+                        <button type="submit" className='py-2 w-32 rounded-4xl bg-red-900 text-center dark:bg-orange-400'>Send Message</button>
 
                     </form>
 

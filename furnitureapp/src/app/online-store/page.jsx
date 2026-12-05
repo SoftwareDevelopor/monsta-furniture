@@ -8,7 +8,7 @@ export default async function page() {
 
     return (
         <>
-            <nav className=" mx-auto text-center flex justify-center items-center max-w-[1320px] border-b border-b-gray-200 py-[30px] bg-white text-black" aria-label="Breadcrumb">
+            <nav className=" mx-auto text-center flex justify-center items-center max-w-330 border-b border-b-gray-200 py-7.5 bg-white text-black" aria-label="Breadcrumb">
                 <ul className="inline-flex items-center space-x-2 rtl:space-x-reverse list-none ">
                     <li className="inline-flex items-center">
                         <Link href="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-[#c09578] dark:text-gray-400">

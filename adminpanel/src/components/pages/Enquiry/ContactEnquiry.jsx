@@ -226,8 +226,8 @@ export default function ContactEnquiry() {
                                         id=""
                                         onChange={checkeddAll}
                                         checked={
-                                            checkedvalue.length == contactEnquiry.length &&
-                                                contactEnquiry.length > 0
+                                            checkedvalue.length == contactEnquiry?.length &&
+                                                contactEnquiry?.length > 0
                                                 ? "checked"
                                                 : ""
                                         }
@@ -271,21 +271,21 @@ export default function ContactEnquiry() {
                                                         type="checkbox"
                                                         name=""
                                                         id=""
-                                                        onChange={() => singleCheck(item._id)}
+                                                        onChange={() => singleCheck(item?._id)}
                                                         checked={
-                                                            checkedvalue.includes(item._id) ? "checked" : ""
+                                                            checkedvalue.includes(item?._id) ? "checked" : ""
                                                         }
                                                     />
-                                                    {item.name}
+                                                    {item?.name}
                                                 </td>
                                                 <td class=" py-4" scope='col'>
-                                                    {item.email}
+                                                    {item?.email}
                                                 </td>
                                                 <td class=" py-4" scope='col'>
-                                                    {item.phone_number}
+                                                    {item?.phone_number}
                                                 </td>
-                                                <td class=" py-4" scope='col'>{item.subject}</td>
-                                                <td class=" py-4" scope='col'>{item.message}</td>
+                                                <td class=" py-4" scope='col'>{item?.subject}</td>
+                                                <td class=" py-4" scope='col'>{item?.message}</td>
                                                 <td class=" py-4" scope='col'>
 
                                                     {
@@ -299,7 +299,7 @@ export default function ContactEnquiry() {
 
                                                 <td class=" py-4 px-3" className='flex flex-col items-center gap-1'>
                                                     <textarea onInput={(e) => setreplysendmessage(e.target.value)} name="replymessage" id="" cols="15" rows="3" className='border resize-none border-neutral-400 focus:outline-0 p-1'></textarea>
-                                                    <button onClick={() => sendReplyMessage(item._id)} type="button" className='border bg-orange-800 p-1.5 rounded-md text-white mb-1.5'>Send Reply</button>
+                                                    <button onClick={() => sendReplyMessage(item?._id)} type="button" className='border bg-orange-800 p-1.5 rounded-md text-white mb-1.5'>Send Reply</button>
                                                 </td>
                                             </tr>
                                         );

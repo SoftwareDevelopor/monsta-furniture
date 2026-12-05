@@ -178,8 +178,8 @@ export default function ViewSubCategory() {
               {parentcategories.length > 0 ? (
                 parentcategories.map((item, index) => {
                   return (
-                    <option value={item._id} key={index}>
-                      {item.name}
+                    <option value={item?._id} key={index}>
+                      {item?.name}
                     </option>
                   );
                 })
@@ -274,21 +274,21 @@ export default function ViewSubCategory() {
                 >
                   <div class="flex items-center gap-3">
                     <input
-                      onChange={() => singleCheck(item._id)}
-                      checked={checkedvalue.includes(item._id) ? "checked" : ""}
+                      onChange={() => singleCheck(item?._id)}
+                      checked={checkedvalue.includes(item?._id) ? "checked" : ""}
                       id="react-checkbox"
                       type="checkbox"
                       value=""
                       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
                     />
                     <label class="w-full p-3 text-sm font-medium text-gray-900 dark:text-gray-300">
-                      {item.parent_category_id.name}
+                      {item?.parent_category_id.name}
                     </label>
                   </div>
 
                   <ul className="grid grid-cols-5 text-md capitalize">
-                    <li>{item.name}</li>
-                    <li>{item.order}</li>
+                    <li>{item?.name}</li>
+                    <li>{item?.order}</li>
                     <li>
                       <button
                         type="button"

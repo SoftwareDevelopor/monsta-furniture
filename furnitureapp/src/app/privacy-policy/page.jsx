@@ -25,10 +25,10 @@ export default function page() {
                 </ol>
             </nav>
 
-            <div className="max-w-[1320px] mx-auto px-3 py-5 grid grid-cols-1 gap-6 text-black">
+            <div className="max-w-330 mx-auto px-3 py-5 grid grid-cols-1 gap-6 text-black">
                 <ol>
                     <li>Who We Are.</li>
-                    <p>I'm the furniture products based store. Our Website is available at <Link href={'/'} className='text-[#c09578] group hover:underline'>http://localhost:3000</Link></p>
+                    <p>I'm the furniture products based store. Our Website is available at</p>
                     <li>What personal data we collect and why we collect it
                         <ul className='ms-5'>
                             <li>Comments: When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.

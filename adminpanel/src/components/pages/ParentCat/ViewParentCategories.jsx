@@ -202,8 +202,8 @@ export default function ViewParentCategories() {
                 type="checkbox"
                 onChange={checkeddAll}
                 checked={
-                  checkedvalue.length === categories.length &&
-                  categories.length > 0
+                  checkedvalue.length === categories?.length &&
+                  categories?.length > 0
                     ? "checked"
                     : ""
                 }
@@ -233,9 +233,9 @@ export default function ViewParentCategories() {
                 >
                   <div class="flex items-center gap-9">
                     <input
-                      onChange={() => singleCheck(categ._id)}
+                      onChange={() => singleCheck(categ?._id)}
                       checked={
-                        checkedvalue.includes(categ._id) ? "checked" : ""
+                        checkedvalue.includes(categ?._id) ? "checked" : ""
                       }
                       id="react-checkbox"
                       type="checkbox"
@@ -246,12 +246,12 @@ export default function ViewParentCategories() {
                       
                       class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
                     >
-                      {categ.name}
+                      {categ?.name}
                     </label>
                   </div>
 
                   <ul className="grid grid-cols-4 text-md col justify-between items-center">
-                    <li>{categ.order}</li>
+                    <li>{categ?.order}</li>
                     <li>
                       <button
                         type="button"
@@ -261,7 +261,7 @@ export default function ViewParentCategories() {
                       </button>
                     </li>
                     <li>
-                      <Link to={`/category/update/${categ._id}`}>
+                      <Link to={`/category/update/${categ?._id}`}>
                         <button
                           type="button"
                           className="bg-blue-800 w-15 h-15 rounded-full flex justify-center items-center"

@@ -8,7 +8,7 @@ export default function page() {
     return (
         <>
 
-            <div className="max-w-[1320px] mx-auto ">
+            <div className="max-w-330 mx-auto ">
                 <h1 className='text-3xl font-semibold text-center'>Frequently Questions</h1>
                 <nav className="flex justify-center items-center border-b py-3" aria-label="Breadcrumb">
                     <ol className="inline-flex items-center space-x-2 rtl:space-x-reverse">

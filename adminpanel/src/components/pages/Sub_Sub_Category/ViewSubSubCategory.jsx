@@ -201,8 +201,8 @@ export default function ViewSubSubCategory() {
               {parentcategories.length > 0 ? (
                 parentcategories.map((item, index) => {
                   return (
-                    <option value={item._id} key={index}>
-                      {item.name}
+                    <option value={item?._id} key={index}>
+                      {item?.name}
                     </option>
                   );
                 })
@@ -221,8 +221,8 @@ export default function ViewSubSubCategory() {
               {subcategories.length > 0 ? (
                 subcategories.map((item, index) => {
                   return (
-                    <option value={item._id} key={index}>
-                      {item.name}
+                    <option value={item?._id} key={index}>
+                      {item?.name}
                     </option>
                   );
                 })
@@ -333,25 +333,25 @@ export default function ViewSubSubCategory() {
                           type="checkbox"
                           name=""
                           id=""
-                          onChange={() => singleCheck(item._id)}
+                          onChange={() => singleCheck(item?._id)}
                           checked={
-                            checkedvalue.includes(item._id) ? "checked" : ""
+                            checkedvalue.includes(item?._id) ? "checked" : ""
                           }
                         />
-                        {item.name}
+                        {item?.name}
                       </td>
-                      <td class="px-6 py-4">{item.sub_category_id ? item.sub_category_id.name : 'nothing'}</td>
+                      <td class="px-6 py-4">{item?.sub_category_id ? item?.sub_category_id.name : 'nothing'}</td>
                       <td class="px-6 py-4">
-                        {item.parent_category_id
-                          ? item.parent_category_id.name
+                        {item?.parent_category_id
+                          ? item?.parent_category_id.name
                           : "Nothing"}
                       </td>
-                      <td class="px-6 py-4">{item.order}</td>
+                      <td class="px-6 py-4">{item?.order}</td>
                       <td class="px-6 py-4">Active</td>
 
                       <td class="px-6 py-4">
                         <Link
-                          to={`/category/sub-category/sub-sub-category/update/${item._id}`}
+                          to={`/category/sub-category/sub-sub-category/update/${item?._id}`}
                           class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-10 h-10 rounded-full border hover:underline"
                         >
                           <FaPen />

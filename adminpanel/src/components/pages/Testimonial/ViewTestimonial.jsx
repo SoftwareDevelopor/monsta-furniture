@@ -246,24 +246,24 @@ export default function ViewTestimonial() {
                                                     type="checkbox"
                                                     name=""
                                                     id=""
-                                                    onChange={() => singleCheck(item._id)}
+                                                    onChange={() => singleCheck(item?._id)}
                                                     checked={
-                                                        checkedvalue.includes(item._id) ? "checked" : ""
+                                                        checkedvalue.includes(item?._id) ? "checked" : ""
                                                     }
                                                 />
-                                                {item.name}
+                                                {item?.name}
                                             </td>
                                             <td class="py-4" scope='col'>
-                                                <img src={item.image} alt="" className='w-8 h-8 rounded-lg' />
+                                                <img src={item?.image} alt="" className='w-8 h-8 rounded-lg' />
                                             </td>
-                                            <td class=" py-4" scope='col'>{item.description?.length > 30 ? item.description.substring(0,17) + "..." : item.description}</td>
-                                            <td class=" py-4" scope='col'>{item.rating}</td>
-                                            <td class=" py-4" scope='col'>{item.designation}</td>
-                                            <td class=" py-4" scope='col'>{item.order}</td>
+                                            <td class=" py-4" scope='col'>{item?.description.length > 30 ? item?.description.substring(0,17) + "..." : item?.description}</td>
+                                            <td class=" py-4" scope='col'>{item?.rating}</td>
+                                            <td class=" py-4" scope='col'>{item?.designation}</td>
+                                            <td class=" py-4" scope='col'>{item?.order}</td>
                                             <td class=" py-4" scope='col'>
 
                                                 {
-                                                    item.status == true ?
+                                                    item?.status == true ?
 
                                                         <button type="button" className='border py-2 px-3 w-30 rounded-lg bg-red-600 text-white'> "Deactivate"
                                                         </button>
@@ -278,7 +278,7 @@ export default function ViewTestimonial() {
 
                                             <td class=" py-4" scope='col'>
                                                 <Link
-                                                    to={`/Testimonial/update/${item._id}`}
+                                                    to={`/Testimonial/update/${item?._id}`}
                                                     class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-10 h-10 rounded-full border hover:underline"
                                                 >
                                                     <FaPen />
@@ -299,72 +299,6 @@ export default function ViewTestimonial() {
                         </tbody>
                     </table>
                 </div>
-
-
-                {/* <ul class="text-sm font-medium bg-white dark:bg-gray-700 dark:text-white">
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-2 justify-between items-center">
-                        <div class="flex items-center gap-3 ">
-                            <input id="vue-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <label for="vue-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Name</label>
-                        </div>
-
-                        <ul className='grid grid-cols-6 text-md gap-7 col justify-between items-center'>
-                            <li>Image</li>
-                            <li>Designation</li>
-                            <li>Ratings</li>
-                            <li>Order</li>
-                            <li>Status</li>
-                            <li>Action</li>
-                        </ul>
-
-                    </li>
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-2 justify-between items-center gap-9">
-                        <div class="flex items-center gap-9">
-                            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Neil Sims</label>
-                        </div>
-
-                        <ul className='grid grid-cols-6 text-md justify-center items-center gap-5'>
-                            <li>
-                                <img src="https://packshifts.in/images/iso.png" alt="Material" className='w-16 h-16' />
-                            </li>
-                            <li>CEO of SunPark</li>
-                            <li>5</li>
-                            <li>1</li>
-                            <li>
-                                <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
-                            </li>
-                            <li>
-                                <button type="button" className='bg-blue-800 w-[50px] h-[50px] rounded-full flex justify-center items-center'><FaPen className='text-xl text-white' /></button>
-                            </li>
-                        </ul>
-
-                    </li>
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-2 justify-between items-center gap-9">
-                        <div class="flex items-center gap-9">
-                            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Neil Sims</label>
-                        </div>
-
-                        <ul className='grid grid-cols-6 text-md justify-center items-center'>
-                            <li>
-                                <img src="https://packshifts.in/images/iso.png" alt="Material" className='w-16 h-16' />
-                            </li>
-                            <li>CEO of SunPark</li>
-                            <li>5</li>
-                            <li>1</li>
-                            <li>
-                                <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
-                            </li>
-                            <li>
-                                <button type="button" className='bg-blue-800 w-[50px] h-[50px] rounded-full flex justify-center items-center'><FaPen className='text-xl text-white' /></button>
-                            </li>
-                        </ul>
-
-                    </li>
-
-
-                </ul> */}
             </div>
 
             <div className="flex items-center justify-center gap-3 my-6">

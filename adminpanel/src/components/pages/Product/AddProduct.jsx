@@ -256,7 +256,7 @@ export default function AddProduct() {
                 type="text"
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="name"
-                defaultValue={productdetail.name}
+                defaultValue={productdetail?.name}
                 id=""
               />
             </div>
@@ -274,14 +274,14 @@ export default function AddProduct() {
                     return (
                       <option
                         key={i}
-                        value={item._id}
+                        value={item?._id}
                         selected={
-                          productdetail?.sub_category_ids?.find(value => value._id == item._id)
+                          productdetail?.sub_category_ids?.find(value => value._id == item?._id)
                             ? "selected"
                             : ""
                         }
                       >
-                        {item.name}
+                        {item?.name}
                       </option>
                     );
                   })
@@ -299,8 +299,8 @@ export default function AddProduct() {
                 {materials.length > 0
                   ? materials.map((item, i) => {
                     return (
-                      <option key={i} value={item._id} selected={productdetail?.material_ids?.find(value => value._id == item._id) ? "selected" : ""}>
-                        {item.name}
+                      <option key={i} value={item?._id} selected={productdetail?.material_ids?.find(value => value._id == item?._id) ? "selected" : ""}>
+                        {item?.name}
                       </option>
                     );
                   })
@@ -328,13 +328,13 @@ export default function AddProduct() {
               >
                 <option
                   value="1"
-                  selected={productdetail.is_top_rated == 1 ? "selected" : ""}
+                  selected={productdetail?.is_top_rated == 1 ? "selected" : ""}
                 >
                   Yes
                 </option>
                 <option
                   value="0"
-                  selected={productdetail.is_top_rated == 0 ? "selected" : ""}
+                  selected={productdetail?.is_top_rated == 0 ? "selected" : ""}
                 >
                   No
                 </option>
@@ -344,7 +344,7 @@ export default function AddProduct() {
               <label htmlFor="Prices">Actual Price</label>
               <input
                 type="number"
-                defaultValue={productdetail.actual_price} min={1}
+                defaultValue={productdetail?.actual_price} min={1}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="actual_price"
                 id=""
@@ -354,7 +354,7 @@ export default function AddProduct() {
               <label htmlFor="Prices">Product Code</label>
               <input
                 type="text"
-                defaultValue={productdetail.product_code}
+                defaultValue={productdetail?.product_code}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="product_code"
                 id=""
@@ -364,7 +364,7 @@ export default function AddProduct() {
               <label htmlFor="Stocks">Total In Stocks</label>
               <input
                 type="number"
-                defaultValue={productdetail.stocks} min={0}
+                defaultValue={productdetail?.stocks} min={0}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="stocks"
                 id=""
@@ -374,7 +374,7 @@ export default function AddProduct() {
               <label htmlFor="Prices">Product Estimate Delivery Days</label>
               <input
                 type="text"
-                defaultValue={productdetail.estimate_delivery_days}
+                defaultValue={productdetail?.estimate_delivery_days}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="estimate_delivery_days"
                 id=""
@@ -395,12 +395,12 @@ export default function AddProduct() {
                     return (
                       <option
                         key={i}
-                        value={item._id}
+                        value={item?._id}
                         selected={
-                          productdetail?.parent_category_ids?.find(ids => ids._id == item._id) ? "selected" : ""
+                          productdetail?.parent_category_ids?.find(ids => ids._id == item?._id) ? "selected" : ""
                         }
                       >
-                        {item.name}
+                        {item?.name}
                       </option>
                     );
                   })
@@ -420,14 +420,14 @@ export default function AddProduct() {
                     return (
                       <option
                         key={i}
-                        value={item._id}
+                        value={item?._id}
                         selected={
-                          productdetail?.sub_sub_category_ids?.find(value => value._id == item._id)
+                          productdetail?.sub_sub_category_ids?.find(value => value._id == item?._id)
                             ? "selected"
                             : ""
                         }
                       >
-                        {item.name}
+                        {item?.name}
                       </option>
                     );
                   })
@@ -448,14 +448,14 @@ export default function AddProduct() {
                     return (
                       <option
                         key={i}
-                        value={item._id}
+                        value={item?._id}
                         selected={
-                          productdetail?.color_ids?.find(value => value._id == item._id)
+                          productdetail?.color_ids?.find(value => value._id == item?._id)
                             ? "selected"
                             : ""
                         }
                       >
-                        {item.name}
+                        {item?.name}
                       </option>
                     );
                   })
@@ -472,7 +472,7 @@ export default function AddProduct() {
                 <option
                   value="1"
                   selected={
-                    productdetail.is_best_selling == 1 ? "selected" : ""
+                    productdetail?.is_best_selling == 1 ? "selected" : ""
                   }
                 >
                   Yes
@@ -480,7 +480,7 @@ export default function AddProduct() {
                 <option
                   value="0"
                   selected={
-                    productdetail.is_best_selling == 0 ? "selected" : ""
+                    productdetail?.is_best_selling == 0 ? "selected" : ""
                   }
                 >
                   No
@@ -496,13 +496,13 @@ export default function AddProduct() {
               >
                 <option
                   value="1"
-                  selected={productdetail.is_up_sell == 1 ? "selected" : ""}
+                  selected={productdetail?.is_up_sell == 1 ? "selected" : ""}
                 >
                   Yes
                 </option>
                 <option
                   value="0"
-                  selected={productdetail.is_up_sell == 0 ? "selected" : ""}
+                  selected={productdetail?.is_up_sell == 0 ? "selected" : ""}
                 >
                   No
                 </option>
@@ -512,7 +512,7 @@ export default function AddProduct() {
               <label htmlFor="Prices">Sell Price</label>
               <input
                 type="number"
-                defaultValue={productdetail.sell_price} min={1}
+                defaultValue={productdetail?.sell_price} min={1}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="sell_price"
                 id=""
@@ -522,7 +522,7 @@ export default function AddProduct() {
               <label htmlFor="Prices">Order</label>
               <input
                 type="number" min={1}
-                defaultValue={productdetail.order}
+                defaultValue={productdetail?.order}
                 className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                 name="order"
                 id=""
@@ -534,7 +534,7 @@ export default function AddProduct() {
               <div className="flex gap-3 items-center">
                 <input
                   type="number"
-                  defaultValue={productdetail.product_length} min={0}
+                  defaultValue={productdetail?.product_length} min={0}
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="product_length"
                   id=""
@@ -542,7 +542,7 @@ export default function AddProduct() {
                 <p>Length</p>
                 <input
                   type="number"
-                  defaultValue={productdetail.product_width} min={0}
+                  defaultValue={productdetail?.product_width} min={0}
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="product_width"
                   id=""
@@ -550,7 +550,7 @@ export default function AddProduct() {
                 <p>Width</p>
                 <input
                   type="number"
-                  defaultValue={productdetail.product_height} min={0}
+                  defaultValue={productdetail?.product_height} min={0}
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="product_height"
                   id=""
@@ -565,7 +565,7 @@ export default function AddProduct() {
           <label htmlFor="Prices">Short Description</label>
           <input
             type="text"
-            defaultValue={productdetail.short_description}
+            defaultValue={productdetail?.short_description}
             className="w-full py-4 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
             name="short_description"
             id=""
@@ -578,7 +578,7 @@ export default function AddProduct() {
         <textarea
           name="long_description"
           id=""
-          defaultValue={productdetail.long_description}
+          defaultValue={productdetail?.long_description}
           className="border w-[95%] resize-none my-3 mx-3 text-gray-400 shadow-sm rounded-lg ps-4"
           rows={7}
         ></textarea>

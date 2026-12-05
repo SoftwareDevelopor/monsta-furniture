@@ -26,7 +26,7 @@ export default function Cart() {
   return (
     <>
       <div className="w-full py-8 bg-white">
-        <div className="max-w-[1320px] mx-auto px-4">
+        <div className="max-w-330 mx-auto px-4">
           <h1 className="text-3xl font-semibold text-center text-black">
             Shopping Cart
           </h1>
@@ -111,35 +111,35 @@ export default function Cart() {
                   <tbody>
                     {cartitems.map((items) => {
                       return (
-                        <tr key={items._id} className="bg-white text-center border">
+                        <tr key={items?._id} className="bg-white text-center border">
                           <td
                             scope="col"
                             className=" flex items-center justify-center"
                           >
-                            <RiDeleteBin6Fill className="text-red-500 text-2xl cursor-pointer" onClick={() => dispatch(deleteCart({ _id: items._id }))} />
+                            <RiDeleteBin6Fill className="text-red-500 text-2xl cursor-pointer" onClick={() => dispatch(deleteCart({ _id: items?._id }))} />
                           </td>
                           <td scope="col" className="border p-2 text-center">
                             <img
-                              src={items.image}
-                              alt={"Product Image"} title={items.name}
-                              className="max-w-[120px] mx-auto"
+                              src={items?.image}
+                              alt={"Product Image"} title={items?.name}
+                              className="max-w-30 mx-auto"
                             />
                           </td>
                           <td scope="col" className="border-e p-1 text-center">
-                            {items.name}
+                            {items?.name}
                           </td>
                           <td scope="col" className="border-e p-2 text-center">
-                            Rs. {items.sell_price}
+                            Rs. {items?.sell_price}
                           </td>
                           <td scope="col" className="p-4.5 border-e flex items-center gap-4 justify-center">
-                            <div className="w-[35px] h-[35px] border rounded-sm flex justify-center items-center">{items.qty}</div>
+                            <div className="w-8.75 h-8.75 border rounded-sm flex justify-center items-center">{items?.qty}</div>
                             <div className="flex flex-col">
-                              <span onClick={() => dispatch(increaseQty({ _id: items._id, qty: items.qty ? items.qty : 1 }))}><CiSquarePlus className="text-3xl " /></span>
-                              <span onClick={()=>dispatch(decreaseQty({_id:items._id,qty: items.qty}))}><CiSquareMinus className="text-3xl" /></span>
+                              <span onClick={() => dispatch(increaseQty({ _id: items?._id, qty: items?.qty ? items?.qty : 1 }))}><CiSquarePlus className="text-3xl " /></span>
+                              <span onClick={()=>dispatch(decreaseQty({_id:items?._id,qty: items?.qty}))}><CiSquareMinus className="text-3xl" /></span>
                             </div>
                           </td>
                           <td scope="col" className=" p-2 text-center">
-                            Rs. {items.sell_price * items.qty}
+                            Rs. {items?.sell_price * items?.qty}
                           </td>
                         </tr>
                       );

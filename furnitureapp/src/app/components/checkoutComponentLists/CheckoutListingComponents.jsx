@@ -172,7 +172,7 @@ export default function CheckoutListingComponents({ count, setcount }) {
                     <div className="flex gap-2 items-center text-red-600 py-2">
                         <input
                             type="checkbox"
-                            className='border w-[15px] h-[15px]'
+                            className='border w-3.5 h-3.5'
                             onChange={(e) => setsameasbilling(e.target.checked)}
                         />
                         <h2>Same as for Shipping Address</h2>
@@ -223,7 +223,7 @@ export default function CheckoutListingComponents({ count, setcount }) {
 
                 {/* STEP 3: ORDERED PRODUCTS */}
                 {count === 3 && (
-                    <div className="overflow-x-auto shadow-xs rounded-sm border my-[25px]">
+                    <div className="overflow-x-auto shadow-xs rounded-sm border my-6.2">
                         <table className="w-full text-sm text-left">
                             <thead className="text-lg bg-neutral-400 text-white">
                                 <tr>
@@ -238,12 +238,12 @@ export default function CheckoutListingComponents({ count, setcount }) {
                                 {cartobject.map((item, i) => (
                                     <tr key={i} className="border-t">
                                         <td className='px-6 py-4'>
-                                            <img src={item?.image} alt="" className='w-[100px]' />
+                                            <img src={item?.image} alt="" className='w-25' />
                                         </td>
-                                        <td className="px-6 py-4 font-medium">{item.name}</td>
-                                        <td className="px-6 py-4">{item.qty}</td>
-                                        <td className="px-6 py-4">{item.sell_price}</td>
-                                        <td className="px-6 py-4">{item.qty * item.sell_price}</td>
+                                        <td className="px-6 py-4 font-medium">{item?.name}</td>
+                                        <td className="px-6 py-4">{item?.qty}</td>
+                                        <td className="px-6 py-4">{item?.sell_price}</td>
+                                        <td className="px-6 py-4">{item?.qty * item?.sell_price}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -260,13 +260,13 @@ export default function CheckoutListingComponents({ count, setcount }) {
                     )}
 
                     {count === 1 && (
-                        <button type="button" className='py-3 px-[25px] bg-[#c09578] text-white rounded-sm cursor-pointer' onClick={() => setcount(sameasbilling ? 3 : 2)}>
+                        <button type="button" className='py-3 px-6.2 bg-[#c09578] text-white rounded-sm cursor-pointer' onClick={() => setcount(sameasbilling ? 3 : 2)}>
                             Proceed to Shipping
                         </button>
                     )}
 
                     {count === 2 && (
-                        <button type="button" className='py-3 px-[25px] bg-[#c09578] text-white rounded-sm cursor-pointer' onClick={() => setcount(3)}>
+                        <button type="button" className='py-3 px-6.2 bg-[#c09578] text-white rounded-sm cursor-pointer' onClick={() => setcount(3)}>
                             Proceed to Ordered Products
                         </button>
                     )}

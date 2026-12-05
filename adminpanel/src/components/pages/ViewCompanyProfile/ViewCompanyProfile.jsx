@@ -149,7 +149,7 @@ export default function AdminProfile() {
                                     <div className="space-y-1.5 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                                                {companydetails.name}
+                                                {companydetails?.name}
                                             </h2>
                                             <span className="text-xs px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-md font-mono">
                                                 {/* {companyData.companyType} */}Private
@@ -196,18 +196,18 @@ export default function AdminProfile() {
                                         <div className="space-y-3 text-sm">
                                             <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/60">
                                                 <span className="text-slate-500">Industry</span>
-                                                <span className="font-medium text-slate-800 dark:text-slate-200">{companydetails.company_industry}</span>
+                                                <span className="font-medium text-slate-800 dark:text-slate-200">{companydetails?.company_industry}</span>
                                             </div>
                                             <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/60">
                                                 <span className="text-slate-500">Company Size</span>
                                                 <span className="font-medium text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                     <UserGroupIcon className="w-4 h-4 text-slate-400" />
-                                                    {companydetails.company_size==0 ? '0-100' : companydetails.company_size ==1 ? '100-200' : companydetails.company_size==2 ? '200-300' : companydetails.company_size==3 ? '300-400' : companydetails.company_size==4 ? '400-500' : '500-600'}
+                                                    {companydetails?.company_size==0 ? '0-100' : companydetails?.company_size ==1 ? '100-200' : companydetails?.company_size==2 ? '200-300' : companydetails?.company_size==3 ? '300-400' : companydetails?.company_size==4 ? '400-500' : '500-600'}
                                                 </span>
                                             </div>
                                             <div className="flex justify-between py-1.5">
                                                 <span className="text-slate-500">Established Year</span>
-                                                <span className="font-medium text-slate-800 dark:text-slate-200">{new Date(companydetails.created_at).getFullYear()}</span>
+                                                <span className="font-medium text-slate-800 dark:text-slate-200">{new Date(companydetails?.created_at).getFullYear()}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -221,21 +221,21 @@ export default function AdminProfile() {
                                         <div className="space-y-3 text-sm">
                                             <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                                                 <EnvelopeIcon className="w-4 h-4 text-slate-400 shrink-0" />
-                                                <span>{companydetails.email}</span>
+                                                <span>{companydetails?.email}</span>
                                             </div>
                                             <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                                                 <PhoneIcon className="w-4 h-4 text-slate-400 shrink-0" />
-                                                <span>{companydetails.mobile_number}</span>
+                                                <span>{companydetails?.mobile_number}</span>
                                             </div>
                                             <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
                                                 <GlobeAltIcon className="w-4 h-4 text-slate-400 shrink-0" />
-                                                <a href={companydetails.company_website} target="_blank" rel="noreferrer" className=" hover:underline">
+                                                <a href={companydetails?.company_website} target="_blank" rel="noreferrer" className=" hover:underline">
                                                     Company Website
                                                 </a>
                                             </div>
                                             <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 leading-relaxed">
                                                 <span className="font-semibold block text-slate-700 dark:text-slate-300 mb-0.5">Registered Office:</span>
-                                                {companydetails.village}, {companydetails.post_office}, {companydetails.district}, {companydetails.state} - {companydetails.PIN_Code}, {companydetails.country}
+                                                {companydetails?.village}, {companydetails?.post_office}, {companydetails?.district}, {companydetails?.state} - {companydetails?.PIN_Code}, {companydetails?.country}
                                             </div>
                                         </div>
                                     </div>
@@ -256,7 +256,7 @@ export default function AdminProfile() {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                                         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 space-y-1">
                                             <span className="text-xs font-semibold text-slate-400 uppercase">GSTIN Number</span>
-                                            <p className="text-sm font-mono font-bold text-slate-800 dark:text-slate-200">{companydetails.gstin_taxid}</p>
+                                            <p className="text-sm font-mono font-bold text-slate-800 dark:text-slate-200">{companydetails?.gstin_taxid}</p>
                                         </div>
                                         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 space-y-1">
                                             <span className="text-xs font-semibold text-slate-400 uppercase">Tax Id</span>

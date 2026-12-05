@@ -8,8 +8,8 @@ export default function TrendingCollection() {
     let route = useRouter()
     return (
         <>
-            <section className="py-[110px] px-5 text-gray-900" style={{ backgroundImage: `url(${backgroundImage.src})`, backgroundRepeat: 'no-repeat', backgroundPosition: 'center', backgroundSize: 'cover' }}>
-                <div className="max-w-[1320px] mx-auto grid grid-cols-1 gap-5 ">
+            <section className="py-27 px-5 text-gray-900" style={{ backgroundImage: `url(${backgroundImage.src})`, backgroundRepeat: 'no-repeat', backgroundPosition: 'center', backgroundSize: 'cover' }}>
+                <div className="max-w-330 mx-auto grid grid-cols-1 gap-5 ">
                     <div className="">
                         <h1 className='text-4xl font-bold'>New Trending Collection</h1>
                         <p>We Believe That Good Thing Is Always In Season</p>

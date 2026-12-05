@@ -75,7 +75,7 @@ export default function AddParentCategories() {
                 <label>Category Name</label>
                 <input
                   type="text"
-                  defaultValue={categorydetail._data?.name}
+                  defaultValue={categorydetail?._data?.name}
                   className="w-full py-3 capitalize text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="name"
                   id=""
@@ -85,7 +85,7 @@ export default function AddParentCategories() {
                 <label>Order</label>
                 <input
                   type="number"
-                  defaultValue={categorydetail._data?.order}
+                  defaultValue={categorydetail?._data?.order}
                   className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4 my-3"
                   name="order"
                   id=""

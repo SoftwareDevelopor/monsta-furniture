@@ -96,7 +96,7 @@ export default function AddColor() {
               type="text"
               autoComplete="off"
               className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4"
-              defaultValue={colordetails.name}
+              defaultValue={colordetails?.name}
               name="name"
               id=""
             />
@@ -105,7 +105,7 @@ export default function AddColor() {
             <label htmlFor="Color">Color Picker</label>
             <div className="flex items-center ">
               <input
-                type="color" defaultValue={colordetails.code}
+                type="color" defaultValue={colordetails?.code}
                 className="w-10 h-10 rounded-lg border border-gray-300"
                 name="code"
               />
@@ -114,7 +114,7 @@ export default function AddColor() {
           <div className="grid p-3 col items-center gap-1">
             <label htmlFor="Color">Order</label>
             <input
-              type="number" defaultValue={colordetails.order}
+              type="number" defaultValue={colordetails?.order}
               className="w-full py-3 text-gray-400 shadow-sm rounded-lg border ps-4"
               name="order"
               id=""

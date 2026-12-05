@@ -177,7 +177,7 @@ export default function CompanyProfile() {
               {
                 preview ?
                   <figure className='max-w-50 p-3  border border-gray-100'>
-                    <img src={preview} alt={image.name} className='w-full rounded-lg' />
+                    <img src={preview} alt={image?.name} className='w-full rounded-lg' />
                   </figure>
                   :
                   name &&
@@ -225,7 +225,7 @@ export default function CompanyProfile() {
                 company_size.length > 0 &&
                 company_size.map((items, index) => {
                   return (
-                    <option key={index} value={items.id} selected={companydetails?.company_size==items.id ? "selected" : ""}>{items.id} {'-->'} {items.list}</option>
+                    <option key={index} value={items?.id} selected={companydetails?.company_size==items?.id ? "selected" : ""}>{items?.id} {'-->'} {items?.list}</option>
                   )
                 })
               }

@@ -143,8 +143,8 @@ export default function Newsletter() {
                                         id=""
                                         onChange={checkeddAll}
                                         checked={
-                                            checkedvalue.length == newsletter.length &&
-                                                newsletter.length > 0
+                                            checkedvalue.length == newsletter?.length &&
+                                                newsletter?.length > 0
                                                 ? "checked"
                                                 : ""
                                         }
@@ -173,12 +173,12 @@ export default function Newsletter() {
                                                         type="checkbox"
                                                         name=""
                                                         id=""
-                                                        onChange={() => singleCheck(item._id)}
+                                                        onChange={() => singleCheck(item?._id)}
                                                         checked={
-                                                            checkedvalue.includes(item._id) ? "checked" : ""
+                                                            checkedvalue.includes(item?._id) ? "checked" : ""
                                                         }
                                                     />
-                                                    {item.email}
+                                                    {item?.email}
                                                 </td>
                                                 <td class=" py-4" scope='col'>
                                                     "Activated"

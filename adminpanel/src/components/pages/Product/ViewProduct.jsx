@@ -209,7 +209,7 @@ export default function ViewProduct() {
               categories.length > 0 ?
                 categories.map((category, index) => {
                   return (
-                    <option key={index} value={category._id}>{category.name}</option>
+                    <option key={index} value={category?._id}>{category?.name}</option>
                   )
                 })
                 :
@@ -223,7 +223,7 @@ export default function ViewProduct() {
               materials.length > 0 ?
                 materials.map((material, index) => {
                   return (
-                    <option key={index} value={material._id}>{material.name}</option>
+                    <option key={index} value={material?._id}>{material?.name}</option>
                   )
                 })
                 :
@@ -237,7 +237,7 @@ export default function ViewProduct() {
               color.length > 0 ?
                 color.map((color, index) => {
                   return (
-                    <option key={index} value={color._id}>{color.name}</option>
+                    <option key={index} value={color?._id}>{color?.name}</option>
                   )
                 })
                 :
@@ -308,8 +308,8 @@ export default function ViewProduct() {
                     id=""
                     onChange={checkeddAll}
                     checked={
-                      checkedvalue.length == products.length &&
-                        products.length > 0
+                      checkedvalue.length == products?.length &&
+                        products?.length > 0
                         ? "checked"
                         : ""
                     }
@@ -370,29 +370,29 @@ export default function ViewProduct() {
                           type="checkbox"
                           name=""
                           id=""
-                          onChange={() => singleCheck(item._id)}
+                          onChange={() => singleCheck(item?._id)}
                           checked={
-                            checkedvalue.includes(item._id) ? "checked" : ""
+                            checkedvalue.includes(item?._id) ? "checked" : ""
                           }
                         />
-                        <p className="text-wrap">{item.name}</p>
+                        <p className="text-wrap">{item?.name}</p>
                       </td>
                       <td className="">
                         <img
-                          src={item.image}
+                          src={item?.image}
                           alt="Image"
                           className="w-10 h-10 "
                         />
                       </td>
                       <td className=" py-4">
-                        {item.parent_category_ids?.[0]?.name ?? "No Category"}
+                        {item?.parent_category_ids?.[0]?.name ?? "No Category"}
                       </td>
                       <td className=" py-4">
                         {
-                          item.sub_category_ids?.length > 0 ?
-                            item.sub_category_ids.map((value, index) => {
+                          item?.sub_category_ids?.length > 0 ?
+                            item?.sub_category_ids.map((value, index) => {
                               return (
-                                <h1 key={index}>{value.name}</h1>
+                                <h1 key={index}>{value?.name}</h1>
                               )
                             })
                             :
@@ -401,20 +401,20 @@ export default function ViewProduct() {
                         }
                       </td>
                       <td className=" py-4">
-                        {item.sub_sub_category_ids?.[0]?.name ?? "No Sub Sub Category"}
+                        {item?.sub_sub_category_ids?.[0]?.name ?? "No Sub Sub Category"}
                       </td>
-                      <td className=" py-4">{item.material_ids?.[0]?.name}</td>
-                      <td className=" py-4">{item.color_ids?.[0]?.name}</td>
-                      <td className=" py-4">{item.order}</td>
-                      <td className=" py-4">{item.stocks}</td>
-                      <td className=" py-4">{item.actual_price}</td>
-                      <td className=" py-4">{item.sell_price}</td>
+                      <td className=" py-4">{item?.material_ids?.[0]?.name}</td>
+                      <td className=" py-4">{item?.color_ids?.[0]?.name}</td>
+                      <td className=" py-4">{item?.order}</td>
+                      <td className=" py-4">{item?.stocks}</td>
+                      <td className=" py-4">{item?.actual_price}</td>
+                      <td className=" py-4">{item?.sell_price}</td>
                       <td className=" py-4">
-                        {item.status == true ? "Deactive" : "Active"}
+                        {item?.status == true ? "Deactive" : "Active"}
                       </td>
                       <td className=" py-4">
                         <Link
-                          to={`/Product/update/${item._id}`}
+                          to={`/Product/update/${item?._id}`}
                           className="font-medium hover:underline"
                         >
                           <FaPen className="text-md w-10 h-10 border border-gray-400 p-1.5 rounded-full text-center" />

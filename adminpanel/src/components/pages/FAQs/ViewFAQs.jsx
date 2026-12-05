@@ -195,8 +195,8 @@ export default function ViewFAQs() {
                                         id=""
                                         onChange={checkeddAll}
                                         checked={
-                                            checkedvalue.length == faqs.length &&
-                                                faqs.length > 0
+                                            checkedvalue.length == faqs?.length &&
+                                                faqs?.length > 0
                                                 ? "checked"
                                                 : ""
                                         }
@@ -234,24 +234,24 @@ export default function ViewFAQs() {
                                                         type="checkbox"
                                                         name=""
                                                         id=""
-                                                        onChange={() => singleCheck(item._id)}
+                                                        onChange={() => singleCheck(item?._id)}
                                                         checked={
-                                                            checkedvalue.includes(item._id) ? "checked" : ""
+                                                            checkedvalue.includes(item?._id) ? "checked" : ""
                                                         }
                                                     />
-                                                    {item.question}
+                                                    {item?.question}
                                                 </td>
                                                 <td class=" py-3" scope='col' >
-                                                    {item.answer}
+                                                    {item?.answer}
                                                 </td>
 
                                                 <td class=" py-3" scope='col'>
-                                                    {item.order}
+                                                    {item?.order}
                                                 </td>
                                                 <td class=" py-3" scope='col'>
 
                                                     {
-                                                        item.status == true ?
+                                                        item?.status == true ?
                                                             <button type="button" className='bg-red-500 px-3 py-1 rounded-lg text-white'>"Deactivate"</button>
                                                             :
                                                             <button type="button" className='bg-green-500 px-3 py-1 rounded-lg text-white'>Activate</button>
@@ -261,7 +261,7 @@ export default function ViewFAQs() {
 
                                                 <td class=" p-3 " className='flex flex-col items-center gap-1'>
                                                     <Link
-                                                        to={`/faq/update/${item._id}`}
+                                                        to={`/faq/update/${item?._id}`}
                                                         class="font-medium text-blue-600 dark:text-blue-500 flex items-center justify-center w-8 h-8 rounded-full border"
                                                     >
                                                         <FaPen />
@@ -282,68 +282,6 @@ export default function ViewFAQs() {
                         </tbody>
                     </table>
                 </div>
-
-                {/* <ul class="text-sm font-medium bg-white dark:bg-gray-700 dark:text-white">
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-[30%_auto] items-center gap-9">
-                        <div class="flex items-center gap-3 ">
-                            <input id="vue-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <label for="vue-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Question</label>
-                        </div>
-
-                        <ul className='grid grid-cols-4 text-md gap-7 justify-between items-center'>
-                            <li>Answer</li>
-
-                            <li>Order</li>
-                            <li>Status</li>
-                            <li>Action</li>
-                        </ul>
-
-                    </li>
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-[30%_auto] items-center gap-9">
-                        <div class="flex items-center gap-9">
-                            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
-                        </div>
-
-                        <ul className='grid grid-cols-4 text-md justify-center items-center'>
-                            <li className='text-gray-400'>
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. A repellendus sunt animi adipisci? Nulla ex tempore dolores incidunt, ipsam sapiente nam animi molestiae? Debitis consequuntur sit ea cupiditate. Enim, labore!
-                            </li>
-
-                            <li>1</li>
-                            <li>
-                                <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
-                            </li>
-                            <li>
-                                <button type="button" className='bg-blue-800 w-[60px] h-[60px] rounded-full flex justify-center items-center'><FaPen className='text-2xl text-white' /></button>
-                            </li>
-                        </ul>
-
-                    </li>
-                    <li class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-[30%_auto] items-center gap-9">
-                        <div class="flex items-center gap-9">
-                            <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                            <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Neil Sims</label>
-                        </div>
-
-                        <ul className='grid grid-cols-4 text-md justify-center items-center'>
-                            <li className='text-gray-400'>
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, animi placeat. Sunt nemo explicabo impedit alias iste magnam dolore aperiam error, inventore, minus soluta recusandae nihil earum sit quia odio!
-                            </li>
-
-                            <li>1</li>
-                            <li>
-                                <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
-                            </li>
-                            <li>
-                                <button type="button" className='bg-blue-800 w-[60px] h-[60px] rounded-full flex justify-center items-center'><FaPen className='text-2xl text-white' /></button>
-                            </li>
-                        </ul>
-
-                    </li>
-
-
-                    </ul> */}
 
             </div>
 

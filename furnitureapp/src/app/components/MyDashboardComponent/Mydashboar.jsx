@@ -109,19 +109,19 @@ export default function Mydashboar() {
         <form className="border p-4 rounded-sm border-gray-300" onSubmit={handleUpdateUserProfile}>
           <div className="">
             <label htmlFor="">Full Name</label>
-            <input type="text" name="name" defaultValue={token || user ? user.name : 'guest'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
+            <input type="text" name="name" defaultValue={token || user ? user?.name : 'guest'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
           </div>
           <div className="mt-4">
             <label htmlFor="">Email Address</label>
-            <input type="email" name="email" defaultValue={token || user ? user.email : 'guest@gmail.com'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
+            <input type="email" name="email" defaultValue={token || user ? user?.email : 'guest@gmail.com'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
           </div>
           <div className="mt-4">
             <label htmlFor="">Mobile Number</label>
-            <input type="tel" name="mobile_number" defaultValue={token || user ? user.mobile_number : '1234567890'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
+            <input type="tel" name="mobile_number" defaultValue={token || user ? user?.mobile_number : '1234567890'} className="w-full border border-gray-300 rounded-sm p-2 mt-1" />
           </div>
           <div className="mt-4">
             <label htmlFor="">Address</label>
-            <input type="text" name="user_address" defaultValue={token || user ? user.user_address : 'Your Address Info..'} className="w-full border border-gray-300 rounded-sm p-3 mt-1" />
+            <input type="text" name="user_address" defaultValue={token || user ? user?.user_address : 'Your Address Info..'} className="w-full border border-gray-300 rounded-sm p-3 mt-1" />
           </div>
           <button type="submit" className="mt-4 bg-[#c09578] text-white rounded-4xl px-4 py-2">Update Profile</button>
         </form>
@@ -158,7 +158,7 @@ export default function Mydashboar() {
   return (
     <>
       <div className="max-w-full  text-black">
-        <div className="max-w-[1320px] mx-auto">
+        <div className="max-w-330 mx-auto">
           <h1 className="text-3xl font-semibold text-center">My Dashboard</h1>
           <nav
             className="flex justify-center items-center border-b py-3 bg-white"

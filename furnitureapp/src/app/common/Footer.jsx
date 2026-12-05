@@ -59,13 +59,13 @@ export default function Footer() {
     <>
 
       <footer className="w-full py-9 px-3 bg-white">
-        <div className="max-w-[1320px] mx-auto">
+        <div className="max-w-330 mx-auto">
           <div className="grid lg:grid-cols-4 grid-cols-1 justify-between border-b border-gray-300 text-black pb-5">
             <div>
               <h1 className='font-bold text-2xl mb-3'>Contact Us</h1>
-              <p className='text-gray-500 mt-2 text-wrap'>Address: {company.post_office},{company.district}-{company.PIN_Code},{company.state},{company.country}</p>
-              <p className='text-gray-500 mt-2'>Phone: {company.mobile_number}</p>
-              <p className='text-gray-500 mt-2'>Email: {company.email}</p>
+              <p className='text-gray-500 mt-2 text-wrap'>Address: {company?.post_office},{company?.district}-{company?.PIN_Code},{company?.state},{company?.country}</p>
+              <p className='text-gray-500 mt-2'>Phone: {company?.mobile_number}</p>
+              <p className='text-gray-500 mt-2'>Email: {company?.email}</p>
               <div className="flex gap-2 my-3">
                 <Link href={''}>
                 <div className="w-10 h-10 rounded-full border flex justify-center border-gray-300 items-center">
@@ -131,8 +131,8 @@ export default function Footer() {
 
                     return (
 
-                      <Link key={toprateditem._id} href={`/product-details/${toprateditem?.slug}`} className="flex items-center bg-neutral-primary-soft p-2 rounded-base shadow-sm w-[350px] h-[120px] gap-3 md:gap-0">
-                        <img className="rounded-base w-[100px]" src={toprateditem?.image} alt={"Top Rated Image"} title={"Top Rated Image"} />
+                      <Link key={toprateditem._id} href={`/product-details/${toprateditem?.slug}`} className="flex items-center bg-neutral-primary-soft p-2 rounded-base shadow-sm w-87 h-30 gap-3 md:gap-0">
+                        <img className="rounded-base w-25" src={toprateditem?.image} alt={"Top Rated Image"} title={"Top Rated Image"} />
                         <div className="flex flex-col justify-between md:p-4 leading-normal">
                           <h5 className="text-base font-light tracking-tight ">{toprateditem?.sub_sub_category_ids.map(v => v.name)}</h5>
                           <p className="text-lg text-[#1c65b3] hover:text-[#c09578] font-semibold playfair-display">{toprateditem?.name}</p>

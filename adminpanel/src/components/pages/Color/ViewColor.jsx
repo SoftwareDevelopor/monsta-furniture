@@ -180,7 +180,7 @@ export default function ViewColor() {
               <input
                 onChange={checkedall}
                 checked={
-                  checkedvalue.length === color.length && color.length > 0
+                  checkedvalue.length === color?.length && color?.length > 0
                     ? "checked"
                     : ""
                 }
@@ -210,31 +210,31 @@ export default function ViewColor() {
               >
                 <div className="flex items-center gap-9">
                   <input
-                    onChange={() => singlecheck(item._id)}
-                    checked={checkedvalue.includes(item._id) ? "checked" : ""}
+                    onChange={() => singlecheck(item?._id)}
+                    checked={checkedvalue.includes(item?._id) ? "checked" : ""}
                     type="checkbox"
                     value=""
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
                   />
                   <label className="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                    {item.name}
+                    {item?.name}
                   </label>
                 </div>
 
                 <ul className="grid grid-cols-4 text-md col justify-between items-center">
-                  <li>{item.code}</li>
-                  <li>{item.order}</li>
+                  <li>{item?.code}</li>
+                  <li>{item?.order}</li>
                   <li>
                     <span
                       className={`py-3 px-8 rounded-md text-md text-white font-semibold ${
-                        item.status == true ? "bg-green-400" : "bg-red-400"
+                        item?.status == true ? "bg-green-400" : "bg-red-400"
                       }`}
                     >
-                      {item.status == true ? "Active" : "Deactive"}
+                      {item?.status == true ? "Active" : "Deactive"}
                     </span>
                   </li>
                   <li>
-                    <Link to={`/color/update/${item._id}`}>
+                    <Link to={`/color/update/${item?._id}`}>
                       <button
                         type="button"
                         className="bg-blue-800 w-15 h-15 rounded-full cursor-pointer flex justify-center items-center"

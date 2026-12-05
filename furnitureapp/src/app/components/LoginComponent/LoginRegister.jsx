@@ -22,18 +22,41 @@ export default function LoginRegister() {
     const [preview, setPreview] = useState(null);
 
     const [bannerFile, setBannerFile] = useState(null);
+    
+    const onDrop = async (acceptedFiles) => {
+        if (!acceptedFiles.length) return;
 
+        try {
+            const file = acceptedFiles[0];
+            let finalFile = file;
 
-    const onDrop = async(acceptedFiles) => {
-        if (acceptedFiles.length > 0) {
-            const file = acceptedFiles[0]
-            const compressedfile=await webConfig(file)
-            setBannerFile(compressedfile);
+            // Compress only if image is above 100 KB
+            if (file.size > 100 * 1024) {
+                const compressedFile = await webConfig(file);
+
+                if (!(compressedFile instanceof Blob)) {
+                    throw new Error("Compression function did not return a valid File/Blob");
+                }
+
+                finalFile = compressedFile;
+            }
+
+            setBannerFile(finalFile);
+
             const reader = new FileReader();
+
             reader.onload = () => {
                 setPreview(reader.result);
             };
-            reader.readAsDataURL(compressedfile);
+
+            reader.onerror = () => {
+                console.error("FileReader error:", reader.error);
+            };
+
+            reader.readAsDataURL(finalFile);
+
+        } catch (error) {
+            console.error("Image processing error:", error);
         }
     };
 

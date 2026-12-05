@@ -31,7 +31,7 @@ export default function ResetPassword() {
     }
     return (
         <>
-            <div className="grid grid-cols-1 max-w-md w-full border rounded-lg border-gray-300 mx-auto items-center justify-center p-[30px] my-[60px]">
+            <div className="grid grid-cols-1 max-w-md w-full border rounded-lg border-gray-300 mx-auto items-center justify-center p-7.5 my-15">
                 <h1 className='text-lg font-bold mb-3'>Reset Password</h1>
                 <form action="" onSubmit={handleresetpassword}>
                     <div className='mb-4'>

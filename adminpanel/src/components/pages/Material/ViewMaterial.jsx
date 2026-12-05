@@ -208,7 +208,7 @@ export default function ViewMaterial() {
                 id="vue-checkbox"
                 onChange={checkedall}
                 checked={
-                  checkedvalue.length === material.length && material.length > 0
+                  checkedvalue.length === material?.length && material?.length > 0
                     ? "checked"
                     : ""
                 }
@@ -238,19 +238,19 @@ export default function ViewMaterial() {
                   <div className="flex items-center gap-9">
                     <input
                       id="react-checkbox"
-                      onChange={() => singlecheck(item._id)}
-                      checked={checkedvalue.includes(item._id) ? "checked" : ""}
+                      onChange={() => singlecheck(item?._id)}
+                      checked={checkedvalue.includes(item?._id) ? "checked" : ""}
                       type="checkbox"
                       value=""
                       className="w-4 h-4 text-blue-600 bg-blue-100 border-blue-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-blue-700 dark:focus:ring-offset-blue-700 focus:ring-2 dark:bg-blue-600 dark:border-blue-500"
                     />
                     <label className="w-full capitalize py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                      {item.name}
+                      {item?.name}
                     </label>
                   </div>
 
                   <ul className="grid grid-cols-3 text-md col justify-between items-center">
-                    <li>{item.order}</li>
+                    <li>{item?.order}</li>
                     <li>
                       <button
                         type="button"
@@ -260,7 +260,7 @@ export default function ViewMaterial() {
                       </button>
                     </li>
                     <li>
-                      <Link to={`/material/update/${item._id}`}>
+                      <Link to={`/material/update/${item?._id}`}>
                         <button
                           type="button"
                           className="bg-blue-800 w-15 h-15 rounded-full flex justify-center items-center"

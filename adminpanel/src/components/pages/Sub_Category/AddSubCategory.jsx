@@ -99,8 +99,8 @@ export default function AddSubCategory() {
                 >
                   <option value="">Select Parent Category</option>
                   {categories.map((val, k) => (
-                    <option key={k} value={val._id}>
-                      {val.name}
+                    <option key={k} value={val?._id}>
+                      {val?.name}
                     </option>
                   ))}
                 </select>

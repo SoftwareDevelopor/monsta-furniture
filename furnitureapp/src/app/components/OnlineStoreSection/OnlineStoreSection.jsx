@@ -211,10 +211,9 @@ export default function OnlineStoreSection({ subsubcateg }) {
         }
     };
 
-    let addToCart = (imagepath, product) => {
+    let addToCart = (product) => {
         let { _id, image, name, sell_price,slug,estimate_delivery_days } = product
         let cartobj = {
-            imagepath,
             _id,
             name,
             slug,
@@ -230,11 +229,10 @@ export default function OnlineStoreSection({ subsubcateg }) {
     let wishlilstcartitem = useSelector((store) => store.wishlist.wishlist)
 
     let component
-    let addToWishlist = (imagepath, product) => {
+    let addToWishlist = (product) => {
         let { _id, image, name, sell_price, stocks } = product
         let wishlistcartobj = {
             _id,
-            imagepath,
             image,
             name,
             sell_price,
@@ -262,24 +260,24 @@ export default function OnlineStoreSection({ subsubcateg }) {
                         products && products.length > 0 ?
                             products.map((item) => {
                                 return (
-                                    <div key={item._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
-                                        <Link href={`/product-details/${item.slug}`}>
-                                            <img className="rounded-base w-full" src={item.image} alt="product image" />
+                                    <div key={item?._id} className="w-full bg-neutral-primary-soft rounded-sm shadow-md">
+                                        <Link href={`/product-details/${item?.slug}`}>
+                                            <img className="rounded-base w-full" src={item?.image} alt="product image" />
                                         </Link>
                                         <div className='p-2 mt-3 flex flex-col gap-3 items-center'>
                                             <h2 className='text-gray-500'>{subsubcategproductdetails?.name}</h2>
-                                            <Link href={`/product-details/${item.slug}`}>
+                                            <Link href={`/product-details/${item?.slug}`}>
                                                 <h5 className="text-lg text-heading font-bold tracking-tight">{item?.name}</h5>
                                             </Link>
                                             <div className="w-[90%] m-1.5 border h-0.5 border-gray-200"></div>
                                             <div className="flex items-center gap-5 mt-2">
-                                                <span className="text-lg text-heading line-through font-semibold">Rs. {item.actual_price}</span>
-                                                <span className="text-xl text-[#ca9578] font-bold text-heading">Rs. {item.sell_price}</span>
+                                                <span className="text-lg text-heading line-through font-semibold">Rs. {item?.actual_price}</span>
+                                                <span className="text-xl text-[#ca9578] font-bold text-heading">Rs. {item?.sell_price}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <div className="lg:w-[40px] w-[25px] lg:h-[40px] h-[25px] flex justify-center items-center rounded-sm">
+                                                <div className="lg:w-10 w-6.2 lg:h-10 h-6.2 flex justify-center items-center rounded-sm">
                                                     {
-                                                        wishlilstcartitem.find((v) => v._id == item._id) ?
+                                                        wishlilstcartitem?.find((v) => v._id == item?._id) ?
                                                             <FaHeart className='text-2xl text-red-600' />
                                                             :
                                                             <FaRegHeart onClick={() => addToWishlist(item)} className='text-2xl text-black' />
@@ -287,8 +285,8 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                 </div>
 
                                                 {
-                                                    cartitems.find((cartitem) => cartitem._id == item._id) ?
-                                                        <button onClick={() => dispatch(deleteCart({ _id: item._id }))} type="button" className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
+                                                    cartitems?.find((cartitem) => cartitem._id == item?._id) ?
+                                                        <button onClick={() => dispatch(deleteCart({ _id: item?._id }))} type="button" className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                         :
                                                         <button onClick={() => addToCart(item)} type="button" className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
                                                 }
@@ -301,24 +299,24 @@ export default function OnlineStoreSection({ subsubcateg }) {
                             storeproducts && storeproducts.length > 0 &&
                             storeproducts.map((storeproduct) => {
                                 return (
-                                    <div key={storeproduct._id} class="w-full bg-neutral-primary-soft rounded-sm shadow-md">
-                                        <Link href={`/product-details/${storeproduct.slug}`}>
-                                            <img className="rounded-base w-full  " src={storeproduct.image} alt="product image" />
+                                    <div key={storeproduct?._id} class="w-full bg-neutral-primary-soft rounded-sm shadow-md">
+                                        <Link href={`/product-details/${storeproduct?.slug}`}>
+                                            <img className="rounded-base w-full  " src={storeproduct?.image} alt="product image" />
                                         </Link>
                                         <div className='p-2 mt-3 flex flex-col gap-3 items-center'>
                                             <h2 className='text-gray-500'>{storeproduct?.sub_sub_category_ids?.map(subsubitem => subsubitem.name)}</h2>
-                                            <Link href={`/product-details/${storeproduct.slug}`}>
+                                            <Link href={`/product-details/${storeproduct?.slug}`}>
                                                 <h5 className="text-lg text-heading font-bold tracking-tight">{storeproduct?.name}</h5>
                                             </Link>
                                             <div className="w-[90%] m-1.5 border h-0.5 border-gray-200"></div>
                                             <div className="flex items-center gap-5 mt-2">
-                                                <span className="text-lg text-heading line-through font-semibold">Rs. {storeproduct.actual_price}</span>
-                                                <span className="text-xl text-[#ca9578] font-bold text-heading">Rs. {storeproduct.sell_price}</span>
+                                                <span className="text-lg text-heading line-through font-semibold">Rs. {storeproduct?.actual_price}</span>
+                                                <span className="text-xl text-[#ca9578] font-bold text-heading">Rs. {storeproduct?.sell_price}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <div className="lg:w-[40px] lg:h-[40px] w-[25px] h-[25px] flex justify-center items-center rounded-sm">
+                                                <div className="lg:w-10 lg:h-10 w-6.2 h-6.2 flex justify-center items-center rounded-sm">
                                                     {
-                                                        wishlilstcartitem.find((v) => v._id == storeproduct._id) ?
+                                                        wishlilstcartitem?.find((v) => v._id == storeproduct?._id) ?
                                                             <FaHeart className='text-2xl text-red-600' />
                                                             :
                                                             <FaRegHeart onClick={() => addToWishlist(storeproduct)} className='text-2xl text-black' />
@@ -326,8 +324,8 @@ export default function OnlineStoreSection({ subsubcateg }) {
                                                 </div>
 
                                                 {
-                                                    cartitems.find((cartitem) => cartitem._id == storeproduct._id) ?
-                                                        <button type="button" onClick={() => deleteCart({ _id: storeproduct._id })} className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
+                                                    cartitems?.find((cartitem) => cartitem._id == storeproduct?._id) ?
+                                                        <button type="button" onClick={() => deleteCart({ _id: storeproduct?._id })} className='bg-red-600 text-xl px-4 py-2 rounded-sm text-white'>Delete Cart Item</button>
                                                         :
                                                         <button type="button" onClick={() => addToCart(storeproduct)} className='bg-gray-400 text-xl px-4 py-2 rounded-sm'>Add To Cart</button>
                                                 }
@@ -375,27 +373,27 @@ export default function OnlineStoreSection({ subsubcateg }) {
 
     return (
 
-        <section className="max-w-[1320px] mx-auto grid bg-white grid-cols-1 md:grid-cols-[20%_auto] flex-wrap-reverse p-3 gap-3 text-black">
+        <section className="max-w-330 mx-auto grid bg-white grid-cols-1 md:grid-cols-[20%_auto] flex-wrap-reverse p-3 gap-3 text-black">
             <div className="flex flex-col ">
-                <div className='h-[500px] border-b overflow-y-scroll border-b-gray-200 mb-[30px] scrollprop'>
+                <div className='h-125 border-b overflow-y-scroll border-b-gray-200 mb-7.5 scrollprop'>
                     <h1 className='text-2xl font-bold'>Categories</h1>
 
                     {
                         subcategory.length > 0 &&
                         subcategory.map((items, index) => {
-                            let getallsubsubcate = subsubcategory.filter((subsubcat) => subsubcat?.parent_category_id?._id == items?.parent_category_id && subsubcat?.sub_category_id?._id == items?._id)
+                            let getallsubsubcate = subsubcategory?.filter((subsubcat) => subsubcat?.parent_category_id?._id == items?.parent_category_id && subsubcat?.sub_category_id?._id == items?._id)
 
                             return (
                                 <>
 
-                                    <p className='my-5 text-xl font-semibold'>{items.name}</p>
+                                    <p className='my-5 text-xl font-semibold'>{items?.name}</p>
 
                                     {
                                         getallsubsubcate.map((subsub, id) => {
                                             return (
                                                 <div key={id} className='flex items-center gap-3 mb-3 pb-4 text-lg'>
-                                                    <input onChange={() => singlecategorycheck(subsub._id)} type="checkbox" name="" id="" className='w-[17px] h-[17px]' />
-                                                    <p>{subsub.name}</p>
+                                                    <input onChange={() => singlecategorycheck(subsub?._id)} type="checkbox" name="" id="" className='w-4.2 h-4.2' />
+                                                    <p>{subsub?.name}</p>
                                                 </div>
                                             )
                                         })
@@ -406,7 +404,7 @@ export default function OnlineStoreSection({ subsubcateg }) {
                     }
 
                 </div>
-                <div className="mb-[30px]">
+                <div className="mb-7.2">
                     <h1 className='text-2xl font-bold'>Materials</h1>
 
                     {
@@ -416,15 +414,15 @@ export default function OnlineStoreSection({ subsubcateg }) {
                             return (
 
                                 <div key={i} className='flex items-center gap-3 my-4 text-lg'>
-                                    <input type="checkbox" onChange={() => singlematerialcheck(item._id)} name="" id="" className='w-[17px] h-[17px]' />
-                                    <p>{item.name}</p>
+                                    <input type="checkbox" onChange={() => singlematerialcheck(item?._id)} name="" id="" className='w-4.2 h-4.2' />
+                                    <p>{item?.name}</p>
                                 </div>
                             )
                         })
                     }
 
                 </div>
-                <div className="mb-[30px]">
+                <div className="mb-7.5">
                     <h1 className='text-2xl font-bold'>Colors</h1>
 
 
@@ -433,19 +431,19 @@ export default function OnlineStoreSection({ subsubcateg }) {
                         colors.map((item, index) => {
                             return (
                                 <div key={index} className='flex items-center gap-3 my-4 text-lg'>
-                                    <input type="checkbox" onChange={() => singlecolorcheck(item._id)} name="" id="" className='w-[17px] h-[17px]' />
-                                    <p>{item.name}</p>
+                                    <input type="checkbox" onChange={() => singlecolorcheck(item?._id)} name="" id="" className='w-4.2 h-4.2' />
+                                    <p>{item?.name}</p>
                                 </div>
                             )
                         })
                     }
 
                 </div>
-                <div className="mb-[30px]">
+                <div className="mb-7.5">
 
                     <h1 className='text-2xl font-bold '>Filter By Price Range</h1>
                     <div>
-                        <input onInput={sliderinput} type="range" name="progressinput" className='w-full text-[#c09578] rounded-full h-1.5 my-[30px] bg-[#c09578] progressbar' id="movingProgress" min={0} max={100000} />
+                        <input onInput={sliderinput} type="range" name="progressinput" className='w-full text-[#c09578] rounded-full h-1.5 my-7.5 bg-[#c09578] progressbar' id="movingProgress" min={0} max={100000} />
                         <p className='text-lg font-sans'>Rs. 0 - Rs. {value} </p>
                     </div>
 

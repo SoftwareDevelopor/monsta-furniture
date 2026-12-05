@@ -87,12 +87,12 @@ export default function User() {
                                     <li key={index} class="w-full border-gray-200 rounded-t-lg dark:border-gray-600 py-3 px-4 grid grid-cols-[20%_auto] items-center">
                                         <div class="flex items-center gap-9">
                                             <input id="react-checkbox" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                                            <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">{user.name}</label>
+                                            <label for="react-checkbox" class="w-full py-3 ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">{user?.name}</label>
                                         </div>
 
                                         <ul className='grid grid-cols-4 gap-5 text-sm items-center justify-between text-center'>
-                                            <li className='text-wrap'>{user.email}</li>
-                                            <li className='text-wrap'>{user.mobile_number}</li>
+                                            <li className='text-wrap'>{user?.email}</li>
+                                            <li className='text-wrap'>{user?.mobile_number}</li>
                                             <li>
                                                 <button type="button" className='bg-green-400 py-3 px-8 rounded-md text-md'>Active</button>
                                             </li>

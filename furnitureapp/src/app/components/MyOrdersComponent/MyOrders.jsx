@@ -53,7 +53,7 @@ export default function MyOrders() {
                                         <tr key={order.order_number} className="border-b text-center">
                                             <td className="p-4">
                                                 <Link href={`/product-details/${items?.slug}`}>
-                                                    <img src={items?.image} alt="" className="w-[100px]" />
+                                                    <img src={items?.image} alt="" className="w-25" />
                                                 </Link>
                                             </td>
                                             <td className="p-5">

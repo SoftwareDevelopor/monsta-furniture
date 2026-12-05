@@ -55,17 +55,17 @@ export default function CheckoutComponent() {
                     </li>
                 </ol>
             </nav>
-            <div className=" max-w-[1100px] w-full mx-auto p-3">
+            <div className=" max-w-275 w-full mx-auto p-3">
                 <ol className="flex items-center gap-3 flex-wrap text-sm font-medium text-center sm:p-4 ">
                     <li className="flex items-center gap-2 text-[18px] cursor-pointer text-gray-600 active:visible">
-                        <span className='w-[50px] h-[50px] border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
+                        <span className='w-12 h-12 border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
                             <IoReceipt className='text-3xl text-[#c09578] hover:text-[#bb6f3b]' />
                         </span>
                         Billing Info
                         <svg className="w-5 h-5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m7 16 4-4-4-4m6 8 4-4-4-4" /></svg>
                     </li>
                     <li className="flex items-center gap-2 text-[18px] text-gray-600 cursor-pointer" >
-                        <span className='w-[50px] h-[50px] border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
+                        <span className='w-12 h-12 border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
                             <LiaShippingFastSolid className='text-3xl text-[#c09578] hover:text-[#bb6f3b]' />
                         </span>
                         Shipping Info
@@ -73,7 +73,7 @@ export default function CheckoutComponent() {
                     </li>
                     <li className="flex items-center gap-2 text-gray-600 cursor-pointer text-[18px]" >
 
-                        <span className='w-[50px] h-[50px] border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
+                        <span className='w-12 h-12 border rounded-full flex items-center justify-center border-gray-400 hover:border-gray-500'>
 
                             <RiInfoCardLine className='text-3xl text-[#c09578] hover:text-[#bb6f3b]' />
                         </span>

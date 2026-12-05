@@ -30,10 +30,10 @@ export default function FAQ() {
                         faqdata.map((items, index) => {
                             return (
                                 <div className='border rounded-md shadow-md ' key={index}>
-                                    <h2 className='text-xl text-white font-semibold bg-[#654110] p-2 cursor-pointer relative' onClick={() => setShow(items._id)}>{items.question}
-                                        <span className='absolute right-5 '>{items._id == show ? '-' : '+'}</span>
+                                    <h2 className='text-xl text-white font-semibold bg-[#654110] p-2 cursor-pointer relative' onClick={() => setShow(items?._id)}>{items?.question}
+                                        <span className='absolute right-5 '>{items?._id == show ? '-' : '+'}</span>
                                     </h2>
-                                    <p className={`text-gray-600 mt-2 p-2 ${items._id == show ? 'block' : 'hidden'}`}>{items.answer}</p>
+                                    <p className={`text-gray-600 mt-2 p-2 ${items?._id == show ? 'block' : 'hidden'}`}>{items?.answer}</p>
                                 </div>
 
                             )
