@@ -170,7 +170,7 @@ export default function ViewFAQs() {
                     <BsSearch className="text-xl" />
                 </button>
             </form>
-            <div className="border border-gray-300 rounded-lg m-7">
+            <div className="border border-gray-300 rounded-lg m-2">
                 <div className="grid grid-cols-[70%_auto] items-center justify-center bg-gray-200 py-4">
                     <h2 className='text-2xl font-semibold'>View FAQ</h2>
                     <div className="flex items-center justify-between gap-1.5 mx-3">
