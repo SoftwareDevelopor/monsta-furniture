@@ -46,35 +46,35 @@ export default function page() {
           <section className="py-4">
             <h1 className='text-2xl font-bold text-center'>Why Choose Us ?</h1>
             <div className="grid grid-cols-1 lg:grid-cols-3 sm:grid-cols-2 gap-6 mt-6">
-              <div className="max-w-sm bg-white rounded-lg shadow-sm dark:bg-gray-400 flex items-center justify-center p-4 flex-col gap-3 ">
+              <div className="max-w-sm rounded-lg shadow-sm bg-gray-100 flex items-center justify-center p-4 flex-col gap-3 ">
                 <FaRegFaceSmile className='text-[#c09578] text-5xl' />
                 <h5 className=" text-sm font-bold tracking-tight text-gray-900 dark:text-white">Creative Design</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
               </div>
-              <div className="max-w-sm bg-white rounded-lg shadow-sm dark:bg-gray-400 flex p-4 items-center justify-center gap-3 flex-col  ">
+              <div className="max-w-sm rounded-lg shadow-sm bg-gray-100 flex p-4 items-center justify-center gap-3 flex-col  ">
                 <BsHouseDoor className='text-[#c09578] text-5xl ' />
                 <h5 className="text-sm font-bold tracking-tight text-gray-900 dark:text-white">100% Money Back Guarantee</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
               </div>
-              <div className=" bg-white rounded-lg shadow-sm dark:bg-gray-400 flex flex-col items-center justify-center gap-3 p-4 ">
+              <div className=" rounded-lg shadow-sm bg-gray-100 flex flex-col items-center justify-center gap-3 p-4 ">
                 <FiUsers className='text-5xl text-[#c09578]' />
                 <h5 className="text-sm font-bold tracking-tight text-gray-900 dark:text-white">Online Support 24/7</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 sm:grid-cols-2 gap-6 mt-6">
-              <div className="max-w-sm bg-white rounded-lg shadow-sm dark:bg-gray-400 flex items-center justify-center p-4 flex-col gap-3 ">
+              <div className="max-w-sm  rounded-lg shadow-sm bg-gray-100 flex items-center justify-center p-4 flex-col gap-3 ">
                 <img src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/home-page/dbfbc372-1550-40ef-a372-19566e1776b2-1671213170.jpg" className='' alt="" />
                 <h5 className=" text-sm font-bold tracking-tight text-gray-900 dark:text-white">What Do We Do</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
               </div>
 
-              <div className="max-w-sm bg-white rounded-lg shadow-sm dark:bg-gray-400 flex p-4 items-center justify-center gap-3 flex-col  ">
+              <div className="max-w-sm  rounded-lg shadow-sm bg-gray-100 flex p-4 items-center justify-center gap-3 flex-col  ">
                 <img src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/home-page/0eb1dffc-23c4-4a66-bb02-f5028e3658d3-1671213170.jpg" alt="" />
                 <h5 className="text-sm font-bold tracking-tight text-gray-900 dark:text-white">Our Mission</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
               </div>
-              <div className=" bg-white rounded-lg shadow-sm dark:bg-gray-400 flex flex-col items-center justify-center gap-3 p-4 ">
+              <div className="  rounded-lg shadow-sm bg-gray-400 flex flex-col items-center justify-center gap-3 p-4 ">
                 <img src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/home-page/028a3c98-0fb9-4fc0-8e7c-0076d254de41-1671213170.jpg" alt="" />
                 <h5 className="text-sm font-bold tracking-tight text-gray-900 dark:text-white">History of Us</h5>
                 <p className="font-normal text-gray-700 dark:text-gray-400 text-center">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>
