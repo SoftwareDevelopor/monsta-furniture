@@ -223,7 +223,7 @@ let emailordertempl = (order) => {
         currency: "INR"
     }).format(Number(amount) || 0);
     const orderDate = new Date(order.order_date).toLocaleDateString("en-IN");
-    const orderUrl = `${process.env.WEBSITE_FRONTEND_URL}my-dashboard/#orders`;
+    const orderUrl = `${process.env.WEBSITE_FRONTEND_URL}/my-dashboard/#orders`;
     const productRows = (order.product_info).map((item) => {
         const imageUrl = `${item.image}`;
         return `
@@ -235,7 +235,7 @@ let emailordertempl = (order) => {
     }).join("");
 
     return `
-        <div style="width: 100%; padding: 12px; margin: 12px; background: #f0f4f9; color: black; border-radius: 8px;">
+        <div style="width: 100%; padding: 8px; margin: 5px; background: #f0f4f9; color: black; border-radius: 8px;">
             <h1>You have ordered these products</h1>
             ${productRows}
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
